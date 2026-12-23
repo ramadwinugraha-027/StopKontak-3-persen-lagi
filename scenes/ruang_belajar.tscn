@@ -1,0 +1,173 @@
+[gd_scene format=3 uid="uid://bih4n1tw27x3b"]
+
+[ext_resource type="PackedScene" uid="uid://bkqms7a0w68fd" path="res://assets/models/rena/rak_buku.glb" id="1_a13da"]
+[ext_resource type="PackedScene" uid="uid://2ta10e0mywai" path="res://assets/models/rena/meja_belajar.glb" id="2_aak5e"]
+[ext_resource type="PackedScene" uid="uid://cm2thioqrp6vs" path="res://assets/models/rena/lampu_meja.glb" id="3_jvba6"]
+[ext_resource type="PackedScene" uid="uid://jwnl265wcnx3" path="res://assets/models/rena/charger.glb" id="4_j4kao"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mm1fe"]
+albedo_color = Color(0.54901963, 0.41568628, 0.2901961, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tmtup"]
+albedo_color = Color(0.9098039, 0.8745098, 0.80784315, 1)
+roughness = 0.85
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bnhjg"]
+size = Vector3(1.04, 1.66, 0.4)
+
+[sub_resource type="Environment" id="Environment_mm1fe"]
+background_mode = 1
+background_color = Color(0.14901961, 0.13725491, 0.2, 1)
+ambient_light_color = Color(0.3529412, 0.3137255, 0.40784314, 1)
+ambient_light_energy = 0.45
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_mm1fe"]
+size = Vector3(0.12, 0.12, 0.04)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6vdr3"]
+size = Vector3(0.35, 0.35, 0.25)
+
+[node name="RuangBelajar" type="Node3D" unique_id=465777448]
+
+[node name="Struktur" type="Node3D" parent="." unique_id=240889397]
+
+[node name="Lantai" type="CSGBox3D" parent="Struktur" unique_id=1090144900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+use_collision = true
+size = Vector3(6, 0.2, 6)
+material = SubResource("StandardMaterial3D_mm1fe")
+
+[node name="DindingBelakang" type="CSGBox3D" parent="Struktur" unique_id=572635728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0024206638, 1.5047355, -2.901432)
+use_collision = true
+size = Vector3(6, 3, 0.2)
+material = SubResource("StandardMaterial3D_tmtup")
+
+[node name="DindingKiri" type="CSGBox3D" parent="Struktur" unique_id=1350937873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, 0)
+use_collision = true
+size = Vector3(0.2, 3, 6)
+material = SubResource("StandardMaterial3D_tmtup")
+
+[node name="DindingKiri2" type="CSGBox3D" parent="Struktur" unique_id=1515184456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 0)
+use_collision = true
+size = Vector3(0.2, 3, 6)
+material = SubResource("StandardMaterial3D_tmtup")
+
+[node name="DindingDepanKiri" type="CSGBox3D" parent="Struktur" unique_id=1931994778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.5, 2.9)
+use_collision = true
+size = Vector3(2.4, 3, 0.2)
+material = SubResource("StandardMaterial3D_tmtup")
+
+[node name="DindingDepanKanan" type="CSGBox3D" parent="Struktur" unique_id=1782198251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.5, 2.9)
+use_collision = true
+size = Vector3(2.4, 3, 0.2)
+material = SubResource("StandardMaterial3D_tmtup")
+
+[node name="DindingAtasPintu" type="CSGBox3D" parent="Struktur" unique_id=361043554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 2.9)
+use_collision = true
+size = Vector3(1.2, 0.8, 0.2)
+material = SubResource("StandardMaterial3D_tmtup")
+
+[node name="DindingAtasPintu2" type="CSGBox3D" parent="Struktur" unique_id=13773776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+use_collision = true
+size = Vector3(6, 0.2, 6)
+material = SubResource("StandardMaterial3D_tmtup")
+
+[node name="Furnitur" type="Node3D" parent="." unique_id=597291733]
+
+[node name="rak_buku" parent="Furnitur" unique_id=773923675 instance=ExtResource("1_a13da")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.69, 0, 0.2)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Furnitur/rak_buku" unique_id=6549660]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furnitur/rak_buku/StaticBody3D" unique_id=1455871523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("BoxShape3D_bnhjg")
+
+[node name="rak_buku4" parent="Furnitur" unique_id=1544116031 instance=ExtResource("1_a13da")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.69, 0, -0.84)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Furnitur/rak_buku4" unique_id=1640351544]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furnitur/rak_buku4/StaticBody3D" unique_id=1139792971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("BoxShape3D_bnhjg")
+
+[node name="rak_buku2" parent="Furnitur" unique_id=1857940258 instance=ExtResource("1_a13da")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.695, 0, -1.88)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Furnitur/rak_buku2" unique_id=234000911]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furnitur/rak_buku2/StaticBody3D" unique_id=483959078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("BoxShape3D_bnhjg")
+
+[node name="rak_buku3" parent="Furnitur" unique_id=1755623759 instance=ExtResource("1_a13da")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2.48)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Furnitur/rak_buku3" unique_id=649608690]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furnitur/rak_buku3/StaticBody3D" unique_id=1648978361]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("BoxShape3D_bnhjg")
+
+[node name="meja_belajar" parent="Furnitur" unique_id=1254240372 instance=ExtResource("2_aak5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -2.35)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Furnitur/meja_belajar" unique_id=1269997021]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furnitur/meja_belajar/StaticBody3D" unique_id=185294540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+shape = SubResource("BoxShape3D_bnhjg")
+
+[node name="lampu_meja" parent="Furnitur" unique_id=181393503 instance=ExtResource("3_jvba6")]
+transform = Transform3D(-0.8660254, 0, -0.49999997, 0, 1, 0, 0.49999997, 0, -0.8660254, 1.94, 0.755, -2.45)
+
+[node name="charger" parent="Furnitur" unique_id=1012401499 instance=ExtResource("4_j4kao")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0, -2.8)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=124187462]
+environment = SubResource("Environment_mm1fe")
+
+[node name="LampuRuangan" type="OmniLight3D" parent="." unique_id=1823194043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+light_color = Color(1, 0.84705883, 0.65882355, 1)
+light_energy = 0.6
+omni_range = 8.0
+
+[node name="CahayaLampuMeja" type="SpotLight3D" parent="." unique_id=148210399]
+transform = Transform3D(0.90630776, -0.38302225, 0.17860618, 0, 0.42261824, 0.9063078, -0.42261827, -0.8213938, 0.3830222, 1.85, 1.05, -2.35)
+light_color = Color(1, 0.72156864, 0.3019608, 1)
+light_energy = 4.5
+shadow_enabled = true
+spot_angle = 55.0
+
+[node name="Interactables" type="Node3D" parent="." unique_id=1840692117]
+
+[node name="Stopkontak05" type="StaticBody3D" parent="Interactables" unique_id=1187471621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0.24, -2.79)
+collision_layer = 4
+
+[node name="Visual" type="MeshInstance3D" parent="Interactables/Stopkontak05" unique_id=1430090473]
+mesh = SubResource("BoxMesh_mm1fe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Stopkontak05" unique_id=1148413926]
+shape = SubResource("BoxShape3D_6vdr3")
+
+[node name="Stopkontak06" type="StaticBody3D" parent="Interactables" unique_id=875875265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.24, -2.79)
+collision_layer = 4
+
+[node name="Visual" type="MeshInstance3D" parent="Interactables/Stopkontak06" unique_id=1967466304]
+mesh = SubResource("BoxMesh_mm1fe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Stopkontak06" unique_id=1806344659]
+shape = SubResource("BoxShape3D_6vdr3")
