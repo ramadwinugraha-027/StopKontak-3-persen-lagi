@@ -1,39 +1,84 @@
 [gd_scene format=3 uid="uid://cmp7jtc6sgilj"]
 
-[ext_resource type="PackedScene" uid="uid://8k58k3lxbtr1" path="res://assets/eksternal/school-corridor-lockers.glb" id="1_lorong"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dinding_krem"]
+albedo_color = Color(0.9, 0.86, 0.76, 1)
 
 [sub_resource type="Environment" id="Environment_8i3ij"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qnwvq"]
 albedo_color = Color(0.55, 0.57, 0.6, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dinding_krem"]
-albedo_color = Color(0.9, 0.86, 0.76, 1)
-
 [node name="Main" type="Node3D" unique_id=2091754773]
 
 [node name="RuangKelas" type="Node3D" parent="." unique_id=1239359400]
 
 [node name="DindingKiri" type="CSGBox3D" parent="RuangKelas" unique_id=986408185]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.18, 1.7, 4.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 1.7, 5.2)
 use_collision = true
-size = Vector3(0.2, 3.4, 6.6)
+size = Vector3(0.2, 3.4, 8)
 material = SubResource("StandardMaterial3D_dinding_krem")
 
 [node name="DindingKanan" type="CSGBox3D" parent="RuangKelas" unique_id=556222294]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39, 1.7, 4.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.7, 5.2)
 use_collision = true
-size = Vector3(0.2, 3.4, 6.6)
+size = Vector3(0.2, 3.4, 8)
 material = SubResource("StandardMaterial3D_dinding_krem")
 
 [node name="DindingBelakang" type="CSGBox3D" parent="RuangKelas" unique_id=774120311]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.785, 1.7, 7.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 1.7, 9.1)
 use_collision = true
-size = Vector3(9.0, 3.4, 0.2)
+size = Vector3(12.6, 3.4, 0.2)
 material = SubResource("StandardMaterial3D_dinding_krem")
 
-[node name="School Corridor and Lockers" parent="." unique_id=1181850349 instance=ExtResource("1_lorong")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+[node name="Lorong" type="Node3D" parent="." unique_id=1759275780]
+
+[node name="DindingLorongBelakang" type="CSGBox3D" parent="Lorong" unique_id=1147850678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.7, -2.7)
+use_collision = true
+size = Vector3(38, 3.4, 0.2)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="DindingUjungKiri" type="CSGBox3D" parent="Lorong" unique_id=1888026665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 1.7, -0.7)
+use_collision = true
+size = Vector3(0.2, 3.4, 4.2)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="DindingUjungKanan" type="CSGBox3D" parent="Lorong" unique_id=1994836887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.9, 1.7, -0.7)
+use_collision = true
+size = Vector3(0.2, 3.4, 4.2)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="SekatKiri" type="CSGBox3D" parent="Lorong" unique_id=272514699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.2, 1.7, 1.3)
+use_collision = true
+size = Vector3(5.4, 3.4, 0.2)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="AmbangPintuKiri" type="CSGBox3D" parent="Lorong" unique_id=1979726475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 2.85, 1.3)
+use_collision = true
+size = Vector3(1.6, 1.1, 0.2)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="SekatTengah" type="CSGBox3D" parent="Lorong" unique_id=1042923944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.55, 1.7, 1.3)
+use_collision = true
+size = Vector3(24.9, 3.4, 0.2)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="AmbangPintuKanan" type="CSGBox3D" parent="Lorong" unique_id=983119634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 2.85, 1.3)
+use_collision = true
+size = Vector3(1.6, 1.1, 0.2)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="SekatKanan" type="CSGBox3D" parent="Lorong" unique_id=884380826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.75, 1.7, 1.3)
+use_collision = true
+size = Vector3(4.3, 3.4, 0.2)
+material = SubResource("StandardMaterial3D_dinding_krem")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=742415445]
 environment = SubResource("Environment_8i3ij")
@@ -41,7 +86,7 @@ environment = SubResource("Environment_8i3ij")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=43765046]
 
 [node name="Lantai" type="CSGBox3D" parent="." unique_id=841382434]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, -0.1, 3.2)
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 6, -0.1, 3.2)
 use_collision = true
-size = Vector3(26, 0.2, 12)
+size = Vector3(38, 0.2, 12)
 material = SubResource("StandardMaterial3D_qnwvq")
