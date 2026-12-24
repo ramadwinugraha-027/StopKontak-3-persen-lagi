@@ -8,3 +8,4 @@ Catat setiap aset eksternal (model 3D, tekstur, font, atau audio dari luar) yang
 | 2 | `student_3ssx60.glb` | Karakter 3D + 36 Animasi | *(isi pembuat & URL sumber di sini)* | *(isi lisensi di sini)* | `RuangKelas` (`Main.tscn`) |
 | 3 | `student_mypb0n.glb` | Karakter 3D + 36 Animasi | *(isi pembuat & URL sumber di sini)* | *(isi lisensi di sini)* | *(disiapkan di `assets/eksternal/`)* |
 | 4 | `doorway.glb` | Model 3D (Pintu & Kusen) | Kenney (Doorway) | CC0 / Public Domain | `Lorong` (`Main.tscn`) |
+| 5 | `monitor.glb` | Model 3D (Monitor) | Poly by Google | CC-BY 3.0 | `Kelas2` (`Main.tscn`) |
