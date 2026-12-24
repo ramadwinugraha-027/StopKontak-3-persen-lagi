@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://c3rsmrxl7ndr6" path="res://assets/models/rama/kursi.glb" id="1_kursi"]
 [ext_resource type="PackedScene" uid="uid://b3flpfcr7o8hi" path="res://assets/models/rama/meja_dosen.glb" id="2_meja_dosen"]
 [ext_resource type="PackedScene" uid="uid://bqtwnoxou1rvm" path="res://assets/models/rama/stopkontak.glb" id="4_stopkontak"]
+[ext_resource type="PackedScene" path="res://assets/eksternal/window_small.glb" id="5_jendela"]
+[ext_resource type="PackedScene" uid="uid://b0nivvdrexc22" path="res://assets/eksternal/doorway.glb" id="6_pintu"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dinding_krem"]
 albedo_color = Color(0.9, 0.86, 0.76, 1)
@@ -34,17 +36,84 @@ size = Vector3(1.2, 0.75, 0.6)
 
 [node name="RuangKelas" type="Node3D" parent="." unique_id=1239359400]
 
-[node name="DindingKiri" type="CSGBox3D" parent="RuangKelas" unique_id=986408185]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 1.7, 5.2)
+[node name="DindingKiri" type="Node3D" parent="RuangKelas" unique_id=986408185]
+
+[node name="DindingKiri_Bawah" type="CSGBox3D" parent="RuangKelas/DindingKiri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 0.6, 5.2)
 use_collision = true
-size = Vector3(0.2, 3.4, 8)
+size = Vector3(0.2, 1.2, 8)
 material = SubResource("StandardMaterial3D_dinding_krem")
 
-[node name="DindingKanan" type="CSGBox3D" parent="RuangKelas" unique_id=556222294]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.7, 5.2)
+[node name="DindingKiri_Atas" type="CSGBox3D" parent="RuangKelas/DindingKiri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 3.05, 5.2)
 use_collision = true
-size = Vector3(0.2, 3.4, 8)
+size = Vector3(0.2, 0.7, 8)
 material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="DindingKiri_Depan" type="CSGBox3D" parent="RuangKelas/DindingKiri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 1.95, 7.8)
+use_collision = true
+size = Vector3(0.2, 1.5, 2.8)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="DindingKiri_Belakang" type="CSGBox3D" parent="RuangKelas/DindingKiri"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 1.95, 1.6)
+use_collision = true
+size = Vector3(0.2, 1.5, 0.8)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="JendelaKiri1" parent="RuangKelas/DindingKiri" instance=ExtResource("5_jendela")]
+transform = Transform3D(0, 0, 1.4, 0, 1.21, 0, -1.185, 0, 0, -12.9, 1.2, 2.55)
+
+[node name="JendelaKiri2" parent="RuangKelas/DindingKiri" instance=ExtResource("5_jendela")]
+transform = Transform3D(0, 0, 1.4, 0, 1.21, 0, -1.185, 0, 0, -12.9, 1.2, 3.65)
+
+[node name="JendelaKiri3" parent="RuangKelas/DindingKiri" instance=ExtResource("5_jendela")]
+transform = Transform3D(0, 0, 1.4, 0, 1.21, 0, -1.185, 0, 0, -12.9, 1.2, 4.75)
+
+[node name="JendelaKiri4" parent="RuangKelas/DindingKiri" instance=ExtResource("5_jendela")]
+transform = Transform3D(0, 0, 1.4, 0, 1.21, 0, -1.185, 0, 0, -12.9, 1.2, 5.85)
+
+[node name="DindingKanan" type="Node3D" parent="RuangKelas" unique_id=556222294]
+
+[node name="DindingKanan_Bawah" type="CSGBox3D" parent="RuangKelas/DindingKanan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.6, 5.2)
+use_collision = true
+size = Vector3(0.2, 1.2, 8)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="DindingKanan_Atas" type="CSGBox3D" parent="RuangKelas/DindingKanan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 3.05, 5.2)
+use_collision = true
+size = Vector3(0.2, 0.7, 8)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="DindingKanan_Depan" type="CSGBox3D" parent="RuangKelas/DindingKanan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.95, 8.45)
+use_collision = true
+size = Vector3(0.2, 1.5, 1.5)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="DindingKanan_Belakang" type="CSGBox3D" parent="RuangKelas/DindingKanan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.95, 1.7)
+use_collision = true
+size = Vector3(0.2, 1.5, 1)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="JendelaKanan1" parent="RuangKelas/DindingKanan" instance=ExtResource("5_jendela")]
+transform = Transform3D(0, 0, -1.4, 0, 1.21, 0, 1.185, 0, 0, -0.5, 1.2, 2.75)
+
+[node name="JendelaKanan2" parent="RuangKelas/DindingKanan" instance=ExtResource("5_jendela")]
+transform = Transform3D(0, 0, -1.4, 0, 1.21, 0, 1.185, 0, 0, -0.5, 1.2, 3.85)
+
+[node name="JendelaKanan3" parent="RuangKelas/DindingKanan" instance=ExtResource("5_jendela")]
+transform = Transform3D(0, 0, -1.4, 0, 1.21, 0, 1.185, 0, 0, -0.5, 1.2, 4.95)
+
+[node name="JendelaKanan4" parent="RuangKelas/DindingKanan" instance=ExtResource("5_jendela")]
+transform = Transform3D(0, 0, -1.4, 0, 1.21, 0, 1.185, 0, 0, -0.5, 1.2, 6.05)
+
+[node name="JendelaKanan5" parent="RuangKelas/DindingKanan" instance=ExtResource("5_jendela")]
+transform = Transform3D(0, 0, -1.4, 0, 1.21, 0, 1.185, 0, 0, -0.5, 1.2, 7.15)
 
 [node name="DindingBelakang" type="CSGBox3D" parent="RuangKelas" unique_id=774120311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 1.7, 9.1)
@@ -542,6 +611,12 @@ use_collision = true
 size = Vector3(1.6, 1.1, 0.2)
 material = SubResource("StandardMaterial3D_dinding_krem")
 
+[node name="PintuKelas" parent="Lorong" instance=ExtResource("6_pintu")]
+transform = Transform3D(3.292, 0, 0, 0, 2.278, 0, 0, 0, 2.245, -10.2, 0, 1.2)
+
+[node name="door" parent="Lorong/PintuKelas" index="2"]
+transform = Transform3D(0, 0, 0.682, 0, 1, 0, -1.4664, 0, 0, -0.0725, 0, 0.0232)
+
 [node name="SekatTengah" type="CSGBox3D" parent="Lorong" unique_id=1042923944]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 1.7, 1.3)
 use_collision = true
@@ -553,6 +628,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 2.85, 1.3)
 use_collision = true
 size = Vector3(1.6, 1.1, 0.2)
 material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="PintuKanan" parent="Lorong" instance=ExtResource("6_pintu")]
+transform = Transform3D(3.292, 0, 0, 0, 2.278, 0, 0, 0, 2.245, 20.6, 0, 1.2)
+
+[node name="door" parent="Lorong/PintuKanan" index="2"]
+transform = Transform3D(0, 0, 0.682, 0, 1, 0, -1.4664, 0, 0, -0.0725, 0, 0.0232)
 
 [node name="SekatKanan" type="CSGBox3D" parent="Lorong" unique_id=884380826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.75, 1.7, 1.3)
@@ -570,3 +651,6 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 6,
 use_collision = true
 size = Vector3(38, 0.2, 12)
 material = SubResource("StandardMaterial3D_qnwvq")
+
+[editable path="Lorong/PintuKelas"]
+[editable path="Lorong/PintuKanan"]
