@@ -1,173 +1,1179 @@
 [gd_scene format=3 uid="uid://bih4n1tw27x3b"]
 
-[ext_resource type="PackedScene" uid="uid://bkqms7a0w68fd" path="res://assets/models/rena/rak_buku.glb" id="1_a13da"]
-[ext_resource type="PackedScene" uid="uid://2ta10e0mywai" path="res://assets/models/rena/meja_belajar.glb" id="2_aak5e"]
-[ext_resource type="PackedScene" uid="uid://cm2thioqrp6vs" path="res://assets/models/rena/lampu_meja.glb" id="3_jvba6"]
-[ext_resource type="PackedScene" uid="uid://jwnl265wcnx3" path="res://assets/models/rena/charger.glb" id="4_j4kao"]
+[ext_resource type="PackedScene" uid="uid://bkqms7a0w68fd" path="res://assets/models/rena/rak_buku.glb" id="1_rak_buku"]
+[ext_resource type="PackedScene" uid="uid://ccaldpbccb3sa" path="res://assets/models/rena/meja_belajar_2.glb" id="2_meja_belajar_2"]
+[ext_resource type="PackedScene" uid="uid://cm2thioqrp6vs" path="res://assets/models/rena/lampu_meja.glb" id="3_lampu_meja"]
+[ext_resource type="PackedScene" uid="uid://jwnl265wcnx3" path="res://assets/models/rena/charger.glb" id="4_charger"]
+[ext_resource type="PackedScene" uid="uid://bqtwnoxou1rvm" path="res://assets/models/rama/stopkontak.glb" id="5_stopkontak"]
+[ext_resource type="PackedScene" uid="uid://84615dfoauk8" path="res://assets/models/rama/tumpukan_kardus.glb" id="6_kardus"]
+[ext_resource type="PackedScene" uid="uid://c3rsmrxl7ndr6" path="res://assets/models/rama/kursi.glb" id="7_kursi"]
+[ext_resource type="PackedScene" uid="uid://cjmlcij848kl2" path="res://assets/eksternal/window_small.glb" id="8_jendela"]
+[ext_resource type="PackedScene" uid="uid://dbta8csthhvll" path="res://assets/eksternal/plant/plant1.glb" id="9_plant1"]
+[ext_resource type="PackedScene" uid="uid://fvrx3rd1siy" path="res://assets/eksternal/plant/plant2.glb" id="10_plant2"]
+[ext_resource type="PackedScene" uid="uid://b0nivvdrexc22" path="res://assets/eksternal/doorway.glb" id="11_pintu"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mm1fe"]
-albedo_color = Color(0.54901963, 0.41568628, 0.2901961, 1)
-roughness = 0.75
+[sub_resource type="StandardMaterial3D" id="Mat_LantaiPerpus"]
+albedo_color = Color(0.47, 0.33, 0.21, 1)
+roughness = 0.72
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tmtup"]
-albedo_color = Color(0.9098039, 0.8745098, 0.80784315, 1)
+[sub_resource type="StandardMaterial3D" id="Mat_DindingKrem"]
+albedo_color = Color(0.9, 0.86, 0.76, 1)
 roughness = 0.85
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_bnhjg"]
+[sub_resource type="BoxShape3D" id="Box_RakCol"]
 size = Vector3(1.04, 1.66, 0.4)
 
-[sub_resource type="Environment" id="Environment_mm1fe"]
-background_mode = 1
-background_color = Color(0.14901961, 0.13725491, 0.2, 1)
-ambient_light_color = Color(0.3529412, 0.3137255, 0.40784314, 1)
-ambient_light_energy = 0.45
-glow_enabled = true
+[sub_resource type="BoxShape3D" id="Box_MejaCol"]
+size = Vector3(1.2, 1.5, 0.6)
 
-[sub_resource type="BoxMesh" id="BoxMesh_mm1fe"]
-size = Vector3(0.12, 0.12, 0.04)
+[sub_resource type="BoxShape3D" id="Box_KursiCol"]
+size = Vector3(0.44, 1.2, 0.44)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_6vdr3"]
-size = Vector3(0.35, 0.35, 0.25)
+[sub_resource type="BoxShape3D" id="Box_KardusCol"]
+size = Vector3(1.1, 0.9, 1.1)
 
-[node name="RuangBelajar" type="Node3D" unique_id=465777448]
+[sub_resource type="BoxShape3D" id="Box_PlantCol"]
+size = Vector3(0.5, 1.3, 0.5)
 
-[node name="Struktur" type="Node3D" parent="." unique_id=240889397]
+[sub_resource type="BoxShape3D" id="Box_InteractStopkontak"]
+size = Vector3(0.45, 0.45, 0.35)
 
-[node name="Lantai" type="CSGBox3D" parent="Struktur" unique_id=1090144900]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+[sub_resource type="BoxShape3D" id="Box_PintuCol"]
+size = Vector3(1.6, 2.3, 0.35)
+
+[node name="RuangBelajar" type="Node3D" unique_id=98254968]
+
+[node name="Struktur" type="Node3D" parent="." unique_id=1721424876]
+
+[node name="Lantai" type="CSGBox3D" parent="Struktur" unique_id=22180513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, 0)
 use_collision = true
-size = Vector3(6, 0.2, 6)
-material = SubResource("StandardMaterial3D_mm1fe")
+size = Vector3(62.4, 0.01, 8.2)
+material = SubResource("Mat_LantaiPerpus")
 
-[node name="DindingBelakang" type="CSGBox3D" parent="Struktur" unique_id=572635728]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0024206638, 1.5047355, -2.901432)
+[node name="Plafon" type="CSGBox3D" parent="Struktur" unique_id=434027378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+visible = false
 use_collision = true
-size = Vector3(6, 3, 0.2)
-material = SubResource("StandardMaterial3D_tmtup")
+size = Vector3(62.8, 0.2, 8.6)
+material = SubResource("Mat_DindingKrem")
 
-[node name="DindingKiri" type="CSGBox3D" parent="Struktur" unique_id=1350937873]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1.5, 0)
+[node name="DindingUjungKiri" type="CSGBox3D" parent="Struktur" unique_id=332233238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.3, 1.7, 0)
 use_collision = true
-size = Vector3(0.2, 3, 6)
-material = SubResource("StandardMaterial3D_tmtup")
+size = Vector3(0.2, 3.4, 8.6)
+material = SubResource("Mat_DindingKrem")
 
-[node name="DindingKiri2" type="CSGBox3D" parent="Struktur" unique_id=1515184456]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 0)
+[node name="DindingUjungKanan" type="CSGBox3D" parent="Struktur" unique_id=1517740200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.3, 1.7, 0)
 use_collision = true
-size = Vector3(0.2, 3, 6)
-material = SubResource("StandardMaterial3D_tmtup")
+size = Vector3(0.2, 3.4, 8.6)
+material = SubResource("Mat_DindingKrem")
 
-[node name="DindingDepanKiri" type="CSGBox3D" parent="Struktur" unique_id=1931994778]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.5, 2.9)
+[node name="DindingLorong_UjungKiri" type="CSGBox3D" parent="Struktur" unique_id=1367811734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.6, 1.7, 4.2)
 use_collision = true
-size = Vector3(2.4, 3, 0.2)
-material = SubResource("StandardMaterial3D_tmtup")
+size = Vector3(5.6, 3.4, 0.2)
+material = SubResource("Mat_DindingKrem")
 
-[node name="DindingDepanKanan" type="CSGBox3D" parent="Struktur" unique_id=1782198251]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.5, 2.9)
+[node name="DindingLorong_AtasPintu1" type="CSGBox3D" parent="Struktur" unique_id=540442731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 2.85, 4.2)
 use_collision = true
-size = Vector3(2.4, 3, 0.2)
-material = SubResource("StandardMaterial3D_tmtup")
+size = Vector3(1.6, 1.1, 0.2)
+material = SubResource("Mat_DindingKrem")
 
-[node name="DindingAtasPintu" type="CSGBox3D" parent="Struktur" unique_id=361043554]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 2.9)
+[node name="DindingLorong_Tengah" type="CSGBox3D" parent="Struktur" unique_id=64095640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 4.2)
 use_collision = true
-size = Vector3(1.2, 0.8, 0.2)
-material = SubResource("StandardMaterial3D_tmtup")
+size = Vector3(48.4, 3.4, 0.2)
+material = SubResource("Mat_DindingKrem")
 
-[node name="DindingAtasPintu2" type="CSGBox3D" parent="Struktur" unique_id=13773776]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+[node name="DindingLorong_AtasPintu2" type="CSGBox3D" parent="Struktur" unique_id=1067696918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 2.85, 4.2)
 use_collision = true
-size = Vector3(6, 0.2, 6)
-material = SubResource("StandardMaterial3D_tmtup")
+size = Vector3(1.6, 1.1, 0.2)
+material = SubResource("Mat_DindingKrem")
 
-[node name="Furnitur" type="Node3D" parent="." unique_id=597291733]
+[node name="DindingLorong_UjungKanan" type="CSGBox3D" parent="Struktur" unique_id=980013028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.6, 1.7, 4.2)
+use_collision = true
+size = Vector3(5.6, 3.4, 0.2)
+material = SubResource("Mat_DindingKrem")
 
-[node name="rak_buku" parent="Furnitur" unique_id=773923675 instance=ExtResource("1_a13da")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.69, 0, 0.2)
+[node name="DindingLuarUtara" type="Node3D" parent="Struktur" unique_id=1364276947]
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Furnitur/rak_buku" unique_id=6549660]
+[node name="DindingUtara_Bawah" type="CSGBox3D" parent="Struktur/DindingLuarUtara" unique_id=971521667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -4.2)
+use_collision = true
+size = Vector3(62.8, 1.2, 0.2)
+material = SubResource("Mat_DindingKrem")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Furnitur/rak_buku/StaticBody3D" unique_id=1455871523]
+[node name="DindingUtara_Atas" type="CSGBox3D" parent="Struktur/DindingLuarUtara" unique_id=224371723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, -4.2)
+use_collision = true
+size = Vector3(62.8, 0.7, 0.2)
+material = SubResource("Mat_DindingKrem")
+
+[node name="Pilar1" type="CSGBox3D" parent="Struktur/DindingLuarUtara" unique_id=863301680]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.525, 1.95, -4.2)
+use_collision = true
+size = Vector3(5.75, 1.5, 0.2)
+material = SubResource("Mat_DindingKrem")
+
+[node name="Pilar2" type="CSGBox3D" parent="Struktur/DindingLuarUtara" unique_id=798079024]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.95, -4.2)
+use_collision = true
+size = Vector3(8.7, 1.5, 0.2)
+material = SubResource("Mat_DindingKrem")
+
+[node name="Pilar3" type="CSGBox3D" parent="Struktur/DindingLuarUtara" unique_id=385791375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.95, -4.2)
+use_collision = true
+size = Vector3(8.7, 1.5, 0.2)
+material = SubResource("Mat_DindingKrem")
+
+[node name="Pilar4" type="CSGBox3D" parent="Struktur/DindingLuarUtara" unique_id=506142534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.95, -4.2)
+use_collision = true
+size = Vector3(8.7, 1.5, 0.2)
+material = SubResource("Mat_DindingKrem")
+
+[node name="Pilar5" type="CSGBox3D" parent="Struktur/DindingLuarUtara" unique_id=1182637333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.95, -4.2)
+use_collision = true
+size = Vector3(8.7, 1.5, 0.2)
+material = SubResource("Mat_DindingKrem")
+
+[node name="Pilar6" type="CSGBox3D" parent="Struktur/DindingLuarUtara" unique_id=1655902481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.525, 1.95, -4.2)
+use_collision = true
+size = Vector3(5.75, 1.5, 0.2)
+material = SubResource("Mat_DindingKrem")
+
+[node name="Jendela01" parent="Struktur/DindingLuarUtara" unique_id=151257149 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, -25.1, 1.2, -4.2)
+
+[node name="Jendela02" parent="Struktur/DindingLuarUtara" unique_id=434140623 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, -24, 1.2, -4.2)
+
+[node name="Jendela03" parent="Struktur/DindingLuarUtara" unique_id=836093868 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, -22.9, 1.2, -4.2)
+
+[node name="Jendela04" parent="Struktur/DindingLuarUtara" unique_id=827092893 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, -13.1, 1.2, -4.2)
+
+[node name="Jendela05" parent="Struktur/DindingLuarUtara" unique_id=1236333014 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, -12, 1.2, -4.2)
+
+[node name="Jendela06" parent="Struktur/DindingLuarUtara" unique_id=1721631949 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, -10.9, 1.2, -4.2)
+
+[node name="Jendela07" parent="Struktur/DindingLuarUtara" unique_id=837610439 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, -1.1, 1.2, -4.2)
+
+[node name="Jendela08" parent="Struktur/DindingLuarUtara" unique_id=715371154 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, 0, 1.2, -4.2)
+
+[node name="Jendela09" parent="Struktur/DindingLuarUtara" unique_id=1114065756 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, 1.1, 1.2, -4.2)
+
+[node name="Jendela10" parent="Struktur/DindingLuarUtara" unique_id=1233482600 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, 10.9, 1.2, -4.2)
+
+[node name="Jendela11" parent="Struktur/DindingLuarUtara" unique_id=896534520 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, 12, 1.2, -4.2)
+
+[node name="Jendela12" parent="Struktur/DindingLuarUtara" unique_id=1771712169 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, 13.1, 1.2, -4.2)
+
+[node name="Jendela13" parent="Struktur/DindingLuarUtara" unique_id=513608477 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, 22.9, 1.2, -4.2)
+
+[node name="Jendela14" parent="Struktur/DindingLuarUtara" unique_id=517846224 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, 24, 1.2, -4.2)
+
+[node name="Jendela15" parent="Struktur/DindingLuarUtara" unique_id=597802693 instance=ExtResource("8_jendela")]
+transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, 25.1, 1.2, -4.2)
+
+[node name="LabirinRak" type="Node3D" parent="." unique_id=1286052299]
+
+[node name="RakLobby_1" parent="LabirinRak" unique_id=1566166064 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 0, 1.1)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/RakLobby_1" unique_id=409609694]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/RakLobby_1/Col" unique_id=1042193137]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
-shape = SubResource("BoxShape3D_bnhjg")
+shape = SubResource("Box_RakCol")
 
-[node name="rak_buku4" parent="Furnitur" unique_id=1544116031 instance=ExtResource("1_a13da")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.69, 0, -0.84)
+[node name="RakLobby_2" parent="LabirinRak" unique_id=807590572 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0, 1.1)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Furnitur/rak_buku4" unique_id=1640351544]
+[node name="Col" type="StaticBody3D" parent="LabirinRak/RakLobby_2" unique_id=1738238287]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Furnitur/rak_buku4/StaticBody3D" unique_id=1139792971]
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/RakLobby_2/Col" unique_id=2048594503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
-shape = SubResource("BoxShape3D_bnhjg")
+shape = SubResource("Box_RakCol")
 
-[node name="rak_buku2" parent="Furnitur" unique_id=1857940258 instance=ExtResource("1_a13da")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.695, 0, -1.88)
+[node name="RakLobby_3" parent="LabirinRak" unique_id=1054859023 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.1)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Furnitur/rak_buku2" unique_id=234000911]
+[node name="Col" type="StaticBody3D" parent="LabirinRak/RakLobby_3" unique_id=846862820]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Furnitur/rak_buku2/StaticBody3D" unique_id=483959078]
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/RakLobby_3/Col" unique_id=464444925]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
-shape = SubResource("BoxShape3D_bnhjg")
+shape = SubResource("Box_RakCol")
 
-[node name="rak_buku3" parent="Furnitur" unique_id=1755623759 instance=ExtResource("1_a13da")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2.48)
+[node name="RakLobby_4" parent="LabirinRak" unique_id=1256418767 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0, 1.1)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Furnitur/rak_buku3" unique_id=649608690]
+[node name="Col" type="StaticBody3D" parent="LabirinRak/RakLobby_4" unique_id=1238510260]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Furnitur/rak_buku3/StaticBody3D" unique_id=1648978361]
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/RakLobby_4/Col" unique_id=1812097834]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
-shape = SubResource("BoxShape3D_bnhjg")
+shape = SubResource("Box_RakCol")
 
-[node name="meja_belajar" parent="Furnitur" unique_id=1254240372 instance=ExtResource("2_aak5e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -2.35)
+[node name="RakLobby_5" parent="LabirinRak" unique_id=1034533289 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0, 1.1)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Furnitur/meja_belajar" unique_id=1269997021]
+[node name="Col" type="StaticBody3D" parent="LabirinRak/RakLobby_5" unique_id=1829595935]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Furnitur/meja_belajar/StaticBody3D" unique_id=185294540]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
-shape = SubResource("BoxShape3D_bnhjg")
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/RakLobby_5/Col" unique_id=81740928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
 
-[node name="lampu_meja" parent="Furnitur" unique_id=181393503 instance=ExtResource("3_jvba6")]
-transform = Transform3D(-0.8660254, 0, -0.49999997, 0, 1, 0, 0.49999997, 0, -0.8660254, 1.94, 0.755, -2.45)
+[node name="SekatKiri1_1" parent="LabirinRak" unique_id=1346036355 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9, 0, -3.55)
 
-[node name="charger" parent="Furnitur" unique_id=1012401499 instance=ExtResource("4_j4kao")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0, -2.8)
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri1_1" unique_id=997865344]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=124187462]
-environment = SubResource("Environment_mm1fe")
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri1_1/Col" unique_id=577923254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
 
-[node name="LampuRuangan" type="OmniLight3D" parent="." unique_id=1823194043]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
-light_color = Color(1, 0.84705883, 0.65882355, 1)
-light_energy = 0.6
-omni_range = 8.0
+[node name="SekatKiri1_2" parent="LabirinRak" unique_id=880806498 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9, 0, -2.5)
 
-[node name="CahayaLampuMeja" type="SpotLight3D" parent="." unique_id=148210399]
-transform = Transform3D(0.90630776, -0.38302225, 0.17860618, 0, 0.42261824, 0.9063078, -0.42261827, -0.8213938, 0.3830222, 1.85, 1.05, -2.35)
-light_color = Color(1, 0.72156864, 0.3019608, 1)
-light_energy = 4.5
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri1_2" unique_id=1163040456]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri1_2/Col" unique_id=735688461]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri1_3" parent="LabirinRak" unique_id=1505521989 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9, 0, -1.45)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri1_3" unique_id=1105689244]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri1_3/Col" unique_id=1802210601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri1_4" parent="LabirinRak" unique_id=591588904 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9, 0, -0.4)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri1_4" unique_id=1974142296]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri1_4/Col" unique_id=1959292420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri1_5" parent="LabirinRak" unique_id=571716820 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9, 0, 0.65)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri1_5" unique_id=138591703]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri1_5/Col" unique_id=1989736302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri1_6" parent="LabirinRak" unique_id=642041237 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9, 0, 1.7)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri1_6" unique_id=781757896]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri1_6/Col" unique_id=558890881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri2_1" parent="LabirinRak" unique_id=15130919 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -16, 0, 3.55)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri2_1" unique_id=389676530]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri2_1/Col" unique_id=333573130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri2_2" parent="LabirinRak" unique_id=1157397711 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -16, 0, 2.5)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri2_2" unique_id=624490784]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri2_2/Col" unique_id=1520547229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri2_3" parent="LabirinRak" unique_id=408505134 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -16, 0, 1.45)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri2_3" unique_id=1727596702]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri2_3/Col" unique_id=1209725683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri2_4" parent="LabirinRak" unique_id=724159063 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -16, 0, 0.4)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri2_4" unique_id=345044217]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri2_4/Col" unique_id=216850273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri2_5" parent="LabirinRak" unique_id=1605648353 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -16, 0, -0.65)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri2_5" unique_id=2066478559]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri2_5/Col" unique_id=1359821016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri2_6" parent="LabirinRak" unique_id=869262590 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -16, 0, -1.7)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri2_6" unique_id=374442530]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri2_6/Col" unique_id=612367407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri3_1" parent="LabirinRak" unique_id=1180298540 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23, 0, -3.55)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri3_1" unique_id=171123524]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri3_1/Col" unique_id=832264387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri3_2" parent="LabirinRak" unique_id=846942018 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23, 0, -2.5)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri3_2" unique_id=739732981]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri3_2/Col" unique_id=1663432295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri3_3" parent="LabirinRak" unique_id=1919306172 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23, 0, -1.45)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri3_3" unique_id=1452072282]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri3_3/Col" unique_id=1215222293]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri3_4" parent="LabirinRak" unique_id=11612147 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23, 0, -0.4)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri3_4" unique_id=1067744232]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri3_4/Col" unique_id=871659992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri3_5" parent="LabirinRak" unique_id=469522333 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23, 0, 0.65)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri3_5" unique_id=1320886655]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri3_5/Col" unique_id=547443627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKiri3_6" parent="LabirinRak" unique_id=1324547606 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -23, 0, 1.7)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKiri3_6" unique_id=1992110081]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKiri3_6/Col" unique_id=1135341337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatBuntuKiri_1" parent="LabirinRak" unique_id=1652681659 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -1)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatBuntuKiri_1" unique_id=2047671054]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatBuntuKiri_1/Col" unique_id=19846884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatBuntuKiri_2" parent="LabirinRak" unique_id=619861884 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.45, 0, -1)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatBuntuKiri_2" unique_id=1123894636]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatBuntuKiri_2/Col" unique_id=103677858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan1_1" parent="LabirinRak" unique_id=1140496886 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9, 0, -3.55)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan1_1" unique_id=328417724]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan1_1/Col" unique_id=1289031596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan1_2" parent="LabirinRak" unique_id=155043685 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9, 0, -2.5)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan1_2" unique_id=1262414722]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan1_2/Col" unique_id=14962195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan1_3" parent="LabirinRak" unique_id=167938773 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9, 0, -1.45)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan1_3" unique_id=2029732046]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan1_3/Col" unique_id=1453372237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan1_4" parent="LabirinRak" unique_id=1199885481 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9, 0, -0.4)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan1_4" unique_id=1752184293]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan1_4/Col" unique_id=665665181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan1_5" parent="LabirinRak" unique_id=1825079816 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9, 0, 0.65)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan1_5" unique_id=387266140]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan1_5/Col" unique_id=1234931244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan1_6" parent="LabirinRak" unique_id=1045424123 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9, 0, 1.7)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan1_6" unique_id=495504853]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan1_6/Col" unique_id=1505833166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan2_1" parent="LabirinRak" unique_id=1220897965 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17, 0, 3.55)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan2_1" unique_id=394740198]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan2_1/Col" unique_id=381141776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan2_2" parent="LabirinRak" unique_id=923169710 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17, 0, 2.5)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan2_2" unique_id=446188201]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan2_2/Col" unique_id=847484878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan2_3" parent="LabirinRak" unique_id=208969738 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17, 0, 1.45)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan2_3" unique_id=958687437]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan2_3/Col" unique_id=94666570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan2_4" parent="LabirinRak" unique_id=349717219 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17, 0, 0.4)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan2_4" unique_id=1633797749]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan2_4/Col" unique_id=1688442798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan2_5" parent="LabirinRak" unique_id=302913857 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17, 0, -0.65)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan2_5" unique_id=766371443]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan2_5/Col" unique_id=1560985373]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan2_6" parent="LabirinRak" unique_id=1911828956 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17, 0, -1.7)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan2_6" unique_id=1046217030]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan2_6/Col" unique_id=211650037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan3_1" parent="LabirinRak" unique_id=1432092203 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 24.5, 0, -3.55)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan3_1" unique_id=1731259237]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan3_1/Col" unique_id=432780810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan3_2" parent="LabirinRak" unique_id=560958101 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 24.5, 0, -2.5)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan3_2" unique_id=2103136448]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan3_2/Col" unique_id=1794800187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan3_3" parent="LabirinRak" unique_id=958706636 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 24.5, 0, -1.45)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan3_3" unique_id=42047624]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan3_3/Col" unique_id=553257622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan3_4" parent="LabirinRak" unique_id=511239508 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 24.5, 0, -0.4)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan3_4" unique_id=1773326254]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan3_4/Col" unique_id=1178166970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan3_5" parent="LabirinRak" unique_id=2045996042 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 24.5, 0, 0.65)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan3_5" unique_id=1220352065]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan3_5/Col" unique_id=1590517643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatKanan3_6" parent="LabirinRak" unique_id=1345943499 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 24.5, 0, 1.7)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatKanan3_6" unique_id=1275908308]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatKanan3_6/Col" unique_id=208403123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatBuntuKanan_1" parent="LabirinRak" unique_id=649561344 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.2, 0, 1.4)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatBuntuKanan_1" unique_id=1128729239]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatBuntuKanan_1/Col" unique_id=188123384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="SekatBuntuKanan_2" parent="LabirinRak" unique_id=77464601 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13.25, 0, 1.4)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/SekatBuntuKanan_2" unique_id=992058400]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/SekatBuntuKanan_2/Col" unique_id=1960295805]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="RakDindingSelatan_1" parent="LabirinRak" unique_id=834322154 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5.5, 0, 3.88)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/RakDindingSelatan_1" unique_id=1953882043]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/RakDindingSelatan_1/Col" unique_id=1044577012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="RakDindingSelatan_2" parent="LabirinRak" unique_id=1346873747 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.45, 0, 3.88)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/RakDindingSelatan_2" unique_id=1208974623]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/RakDindingSelatan_2/Col" unique_id=841136106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="RakDindingSelatan_3" parent="LabirinRak" unique_id=1267085929 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.45, 0, 3.88)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/RakDindingSelatan_3" unique_id=673321787]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/RakDindingSelatan_3/Col" unique_id=754158767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="RakDindingSelatan_4" parent="LabirinRak" unique_id=1491735112 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.5, 0, 3.88)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/RakDindingSelatan_4" unique_id=1417640546]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/RakDindingSelatan_4/Col" unique_id=1842059058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="RakDindingBarat_1" parent="LabirinRak" unique_id=1546312890 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.98, 0, 1.4)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/RakDindingBarat_1" unique_id=558773981]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/RakDindingBarat_1/Col" unique_id=860405747]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="RakDindingBarat_2" parent="LabirinRak" unique_id=1302507425 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -30.98, 0, 2.45)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/RakDindingBarat_2" unique_id=4604781]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/RakDindingBarat_2/Col" unique_id=310073398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="RakDindingTimur_1" parent="LabirinRak" unique_id=2033302324 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.98, 0, 1.4)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/RakDindingTimur_1" unique_id=1373614246]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/RakDindingTimur_1/Col" unique_id=524464521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="RakDindingTimur_2" parent="LabirinRak" unique_id=942448539 instance=ExtResource("1_rak_buku")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 30.98, 0, 2.45)
+
+[node name="Col" type="StaticBody3D" parent="LabirinRak/RakDindingTimur_2" unique_id=758792125]
+
+[node name="Shape" type="CollisionShape3D" parent="LabirinRak/RakDindingTimur_2/Col" unique_id=1279785598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
+shape = SubResource("Box_RakCol")
+
+[node name="MejaDanKursiBelajar" type="Node3D" parent="." unique_id=1522897163]
+
+[node name="MejaBerlampu_Tujuan" parent="MejaDanKursiBelajar" unique_id=989468635 instance=ExtResource("2_meja_belajar_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -3.4)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/MejaBerlampu_Tujuan" unique_id=134488478]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/MejaBerlampu_Tujuan/Col" unique_id=1463548335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Box_MejaCol")
+
+[node name="KursiTujuan_1" parent="MejaDanKursiBelajar" unique_id=1138327900 instance=ExtResource("7_kursi")]
+transform = Transform3D(-0.95, 0, -0.31, 0, 1, 0, 0.31, 0, -0.95, -28.45, 0, -2.65)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiTujuan_1" unique_id=846855288]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiTujuan_1/Col" unique_id=1202675665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="KursiTujuan_2" parent="MejaDanKursiBelajar" unique_id=1682322930 instance=ExtResource("7_kursi")]
+transform = Transform3D(-0.9, 0, 0.43, 0, 1, 0, -0.43, 0, -0.9, -27.45, 0, -2.6)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiTujuan_2" unique_id=2048603132]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiTujuan_2/Col" unique_id=594748265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="LampuMeja_Tujuan" parent="MejaDanKursiBelajar" unique_id=886805008 instance=ExtResource("3_lampu_meja")]
+transform = Transform3D(-0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, -0.866025, -27.6, 0.75, -3.5)
+
+[node name="Charger" parent="MejaDanKursiBelajar" unique_id=1712869180 instance=ExtResource("4_charger")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -4.06)
+
+[node name="MejaBelajar_Tengah1" parent="MejaDanKursiBelajar" unique_id=1594891292 instance=ExtResource("2_meja_belajar_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -1.8)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/MejaBelajar_Tengah1" unique_id=948053104]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/MejaBelajar_Tengah1/Col" unique_id=52591211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Box_MejaCol")
+
+[node name="KursiTengah1_A" parent="MejaDanKursiBelajar" unique_id=681784100 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.52, 0, -1.25)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiTengah1_A" unique_id=403708424]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiTengah1_A/Col" unique_id=1568717738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="KursiTengah1_B" parent="MejaDanKursiBelajar" unique_id=866600582 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.88, 0, -1.25)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiTengah1_B" unique_id=1053660731]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiTengah1_B/Col" unique_id=363491365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="MejaBelajar_Tengah2" parent="MejaDanKursiBelajar" unique_id=1436737127 instance=ExtResource("2_meja_belajar_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -1.8)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/MejaBelajar_Tengah2" unique_id=534734970]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/MejaBelajar_Tengah2/Col" unique_id=1997763471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Box_MejaCol")
+
+[node name="KursiTengah2_A" parent="MejaDanKursiBelajar" unique_id=889952025 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 1.88, 0, -1.25)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiTengah2_A" unique_id=2099345870]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiTengah2_A/Col" unique_id=842637290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="KursiTengah2_B" parent="MejaDanKursiBelajar" unique_id=1468087555 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2.52, 0, -1.25)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiTengah2_B" unique_id=406984083]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiTengah2_B/Col" unique_id=769555165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="MejaBelajar_Kiri1" parent="MejaDanKursiBelajar" unique_id=1989874452 instance=ExtResource("2_meja_belajar_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, 1.6)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/MejaBelajar_Kiri1" unique_id=2130302569]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/MejaBelajar_Kiri1/Col" unique_id=215702237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Box_MejaCol")
+
+[node name="KursiKiri1_A" parent="MejaDanKursiBelajar" unique_id=957215360 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -12.82, 0, 2.15)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKiri1_A" unique_id=613047080]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKiri1_A/Col" unique_id=1381278572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="KursiKiri1_B" parent="MejaDanKursiBelajar" unique_id=1736906783 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -12.18, 0, 2.15)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKiri1_B" unique_id=511898340]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKiri1_B/Col" unique_id=1615011436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="MejaBelajar_Kiri2" parent="MejaDanKursiBelajar" unique_id=797660968 instance=ExtResource("2_meja_belajar_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -3.1)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/MejaBelajar_Kiri2" unique_id=799584836]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/MejaBelajar_Kiri2/Col" unique_id=1358969264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Box_MejaCol")
+
+[node name="KursiKiri2_A" parent="MejaDanKursiBelajar" unique_id=1285749835 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -12.82, 0, -2.55)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKiri2_A" unique_id=1480410982]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKiri2_A/Col" unique_id=480238521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="KursiKiri2_B" parent="MejaDanKursiBelajar" unique_id=812784076 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -12.18, 0, -2.55)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKiri2_B" unique_id=2005625866]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKiri2_B/Col" unique_id=931711302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="MejaBelajar_Kiri3" parent="MejaDanKursiBelajar" unique_id=1188083510 instance=ExtResource("2_meja_belajar_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, -2.3)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/MejaBelajar_Kiri3" unique_id=2096630874]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/MejaBelajar_Kiri3/Col" unique_id=1389377628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Box_MejaCol")
+
+[node name="KursiKiri3_A" parent="MejaDanKursiBelajar" unique_id=796856791 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19.82, 0, -1.75)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKiri3_A" unique_id=523056931]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKiri3_A/Col" unique_id=701458573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="KursiKiri3_B" parent="MejaDanKursiBelajar" unique_id=1118014198 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19.18, 0, -1.75)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKiri3_B" unique_id=287221263]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKiri3_B/Col" unique_id=1222968392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="MejaBelajar_Kiri4" parent="MejaDanKursiBelajar" unique_id=2139250325 instance=ExtResource("2_meja_belajar_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, 0, 1.1)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/MejaBelajar_Kiri4" unique_id=1062590169]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/MejaBelajar_Kiri4/Col" unique_id=810284544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Box_MejaCol")
+
+[node name="KursiKiri4_A" parent="MejaDanKursiBelajar" unique_id=579789627 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19.82, 0, 1.65)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKiri4_A" unique_id=1243982]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKiri4_A/Col" unique_id=1228585472]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="KursiKiri4_B" parent="MejaDanKursiBelajar" unique_id=1234693246 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -19.18, 0, 1.65)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKiri4_B" unique_id=68450534]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKiri4_B/Col" unique_id=1013967732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="MejaBelajar_Kanan1" parent="MejaDanKursiBelajar" unique_id=59585406 instance=ExtResource("2_meja_belajar_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -2.4)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/MejaBelajar_Kanan1" unique_id=1283885237]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/MejaBelajar_Kanan1/Col" unique_id=966872376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Box_MejaCol")
+
+[node name="KursiKanan1_A" parent="MejaDanKursiBelajar" unique_id=1811915887 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.68, 0, -1.85)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKanan1_A" unique_id=2146730073]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKanan1_A/Col" unique_id=326019177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="KursiKanan1_B" parent="MejaDanKursiBelajar" unique_id=282315253 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13.32, 0, -1.85)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKanan1_B" unique_id=2133136494]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKanan1_B/Col" unique_id=2051041956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="MejaBelajar_Kanan2" parent="MejaDanKursiBelajar" unique_id=1503779530 instance=ExtResource("2_meja_belajar_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 0, -2.3)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/MejaBelajar_Kanan2" unique_id=2102193286]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/MejaBelajar_Kanan2/Col" unique_id=927364336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Box_MejaCol")
+
+[node name="KursiKanan2_A" parent="MejaDanKursiBelajar" unique_id=1641830009 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20.48, 0, -1.75)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKanan2_A" unique_id=1569538888]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKanan2_A/Col" unique_id=1503099523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="KursiKanan2_B" parent="MejaDanKursiBelajar" unique_id=1678203502 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 21.12, 0, -1.75)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKanan2_B" unique_id=1302777315]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKanan2_B/Col" unique_id=988629001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="MejaBelajar_Kanan3" parent="MejaDanKursiBelajar" unique_id=531610790 instance=ExtResource("2_meja_belajar_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.8, 0, 1.2)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/MejaBelajar_Kanan3" unique_id=667062835]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/MejaBelajar_Kanan3/Col" unique_id=17655995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Box_MejaCol")
+
+[node name="KursiKanan3_A" parent="MejaDanKursiBelajar" unique_id=1324391599 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20.48, 0, 1.75)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKanan3_A" unique_id=764440580]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKanan3_A/Col" unique_id=1048375088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="KursiKanan3_B" parent="MejaDanKursiBelajar" unique_id=1347213996 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 21.12, 0, 1.75)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKanan3_B" unique_id=988543240]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKanan3_B/Col" unique_id=2068541348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="MejaBelajar_KananUjung" parent="MejaDanKursiBelajar" unique_id=1550134875 instance=ExtResource("2_meja_belajar_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, -3.1)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/MejaBelajar_KananUjung" unique_id=1266262243]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/MejaBelajar_KananUjung/Col" unique_id=244862004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("Box_MejaCol")
+
+[node name="KursiKananUjung_A" parent="MejaDanKursiBelajar" unique_id=792284741 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 27.68, 0, -2.55)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKananUjung_A" unique_id=262937873]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKananUjung_A/Col" unique_id=889269946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="KursiKananUjung_B" parent="MejaDanKursiBelajar" unique_id=1533816386 instance=ExtResource("7_kursi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 28.32, 0, -2.55)
+
+[node name="Col" type="StaticBody3D" parent="MejaDanKursiBelajar/KursiKananUjung_B" unique_id=531095243]
+
+[node name="Shape" type="CollisionShape3D" parent="MejaDanKursiBelajar/KursiKananUjung_B/Col" unique_id=663143901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="LampuMeja_Pengecoh" parent="MejaDanKursiBelajar" unique_id=1530078406 instance=ExtResource("3_lampu_meja")]
+transform = Transform3D(-0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, -0.866025, 2.55, 0.75, -1.9)
+
+[node name="RintanganDanDekorasi" type="Node3D" parent="." unique_id=382732312]
+
+[node name="Kardus_1" parent="RintanganDanDekorasi" unique_id=1481686935 instance=ExtResource("6_kardus")]
+transform = Transform3D(0.95, 0, 0.31, 0, 1, 0, -0.31, 0, 0.95, -6.5, 0, 2.5)
+
+[node name="Col" type="StaticBody3D" parent="RintanganDanDekorasi/Kardus_1" unique_id=849138416]
+
+[node name="Shape" type="CollisionShape3D" parent="RintanganDanDekorasi/Kardus_1/Col" unique_id=2039456692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("Box_KardusCol")
+
+[node name="Kardus_2" parent="RintanganDanDekorasi" unique_id=1727605374 instance=ExtResource("6_kardus")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.2, 0, -3.2)
+
+[node name="Col" type="StaticBody3D" parent="RintanganDanDekorasi/Kardus_2" unique_id=1219655882]
+
+[node name="Shape" type="CollisionShape3D" parent="RintanganDanDekorasi/Kardus_2/Col" unique_id=259649143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("Box_KardusCol")
+
+[node name="Kardus_3" parent="RintanganDanDekorasi" unique_id=1742561551 instance=ExtResource("6_kardus")]
+transform = Transform3D(0.86, 0, -0.5, 0, 1, 0, 0.5, 0, 0.86, -21.2, 0, 3.3)
+
+[node name="Col" type="StaticBody3D" parent="RintanganDanDekorasi/Kardus_3" unique_id=268960454]
+
+[node name="Shape" type="CollisionShape3D" parent="RintanganDanDekorasi/Kardus_3/Col" unique_id=1794139926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("Box_KardusCol")
+
+[node name="Kardus_4" parent="RintanganDanDekorasi" unique_id=1511318273 instance=ExtResource("6_kardus")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 3.1)
+
+[node name="Col" type="StaticBody3D" parent="RintanganDanDekorasi/Kardus_4" unique_id=576162188]
+
+[node name="Shape" type="CollisionShape3D" parent="RintanganDanDekorasi/Kardus_4/Col" unique_id=1565314092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("Box_KardusCol")
+
+[node name="Kardus_5" parent="RintanganDanDekorasi" unique_id=2112809943 instance=ExtResource("6_kardus")]
+transform = Transform3D(0.92, 0, 0.38, 0, 1, 0, -0.38, 0, 0.92, 27.2, 0, 2.2)
+
+[node name="Col" type="StaticBody3D" parent="RintanganDanDekorasi/Kardus_5" unique_id=1881169260]
+
+[node name="Shape" type="CollisionShape3D" parent="RintanganDanDekorasi/Kardus_5/Col" unique_id=1731062968]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("Box_KardusCol")
+
+[node name="KursiRintangan_1" parent="RintanganDanDekorasi" unique_id=59748112 instance=ExtResource("7_kursi")]
+transform = Transform3D(0.7, 0, 0.7, 0, 1, 0, -0.7, 0, 0.7, -7.6, 0, 1.4)
+
+[node name="Col" type="StaticBody3D" parent="RintanganDanDekorasi/KursiRintangan_1" unique_id=894836663]
+
+[node name="Shape" type="CollisionShape3D" parent="RintanganDanDekorasi/KursiRintangan_1/Col" unique_id=2091421079]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="KursiRintangan_2" parent="RintanganDanDekorasi" unique_id=156000017 instance=ExtResource("7_kursi")]
+transform = Transform3D(0.5, 0, -0.86, 0, 1, 0, 0.86, 0, 0.5, 18.5, 0, -1.5)
+
+[node name="Col" type="StaticBody3D" parent="RintanganDanDekorasi/KursiRintangan_2" unique_id=58748281]
+
+[node name="Shape" type="CollisionShape3D" parent="RintanganDanDekorasi/KursiRintangan_2/Col" unique_id=1372805501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("Box_KursiCol")
+
+[node name="Plant_1" parent="RintanganDanDekorasi" unique_id=1057995252 instance=ExtResource("9_plant1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.5, 0, -3.4)
+
+[node name="Col" type="StaticBody3D" parent="RintanganDanDekorasi/Plant_1" unique_id=2087663102]
+
+[node name="Shape" type="CollisionShape3D" parent="RintanganDanDekorasi/Plant_1/Col" unique_id=1383901953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("Box_PlantCol")
+
+[node name="Plant_2" parent="RintanganDanDekorasi" unique_id=1578769284 instance=ExtResource("9_plant1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.5, 0, -3.4)
+
+[node name="Col" type="StaticBody3D" parent="RintanganDanDekorasi/Plant_2" unique_id=255612134]
+
+[node name="Shape" type="CollisionShape3D" parent="RintanganDanDekorasi/Plant_2/Col" unique_id=620812383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+shape = SubResource("Box_PlantCol")
+
+[node name="Plant_3" parent="RintanganDanDekorasi" unique_id=1991382387 instance=ExtResource("10_plant2")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -30.4, 0, 3.4)
+
+[node name="Col" type="StaticBody3D" parent="RintanganDanDekorasi/Plant_3" unique_id=398407488]
+
+[node name="Shape" type="CollisionShape3D" parent="RintanganDanDekorasi/Plant_3/Col" unique_id=41584436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("Box_PlantCol")
+
+[node name="Plant_4" parent="RintanganDanDekorasi" unique_id=683442269 instance=ExtResource("10_plant2")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 30.4, 0, 3.4)
+
+[node name="Col" type="StaticBody3D" parent="RintanganDanDekorasi/Plant_4" unique_id=2036354643]
+
+[node name="Shape" type="CollisionShape3D" parent="RintanganDanDekorasi/Plant_4/Col" unique_id=260173126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("Box_PlantCol")
+
+[node name="Interactables" type="Node3D" parent="." unique_id=1844001645]
+
+[node name="Stopkontak14" type="StaticBody3D" parent="Interactables" unique_id=1551028345]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 31.19, 0.45, -2.3)
+collision_layer = 4
+
+[node name="Model" parent="Interactables/Stopkontak14" unique_id=315836620 instance=ExtResource("5_stopkontak")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Stopkontak14" unique_id=1621722272]
+shape = SubResource("Box_InteractStopkontak")
+
+[node name="Stopkontak15" type="StaticBody3D" parent="Interactables" unique_id=1368521156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.24, -4.09)
+collision_layer = 4
+
+[node name="Model" parent="Interactables/Stopkontak15" unique_id=253027867 instance=ExtResource("5_stopkontak")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Stopkontak15" unique_id=1877182450]
+shape = SubResource("Box_InteractStopkontak")
+
+[node name="PintuAwal_TerkunciPermanen" type="StaticBody3D" parent="Interactables" unique_id=532748688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 4.2)
+collision_layer = 5
+
+[node name="ModelPintu" parent="Interactables/PintuAwal_TerkunciPermanen" unique_id=57330983 instance=ExtResource("11_pintu")]
+transform = Transform3D(-3.292, 0, 0, 0, 2.278, 0, 0, 0, -2.245, -0.8, 0, 0.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/PintuAwal_TerkunciPermanen" unique_id=210736319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.1)
+shape = SubResource("Box_PintuCol")
+
+[node name="PintuAkhir_Perpustakaan" type="StaticBody3D" parent="Interactables" unique_id=675683651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 4.2)
+collision_layer = 5
+
+[node name="ModelPintu" parent="Interactables/PintuAkhir_Perpustakaan" unique_id=2038312725 instance=ExtResource("11_pintu")]
+transform = Transform3D(-3.292, 0, 0, 0, 2.278, 0, 0, 0, -2.245, -0.8, 0, 0.2)
+
+[node name="door" parent="Interactables/PintuAkhir_Perpustakaan/ModelPintu" index="2" unique_id=1561330120]
+transform = Transform3D(-6.408089e-08, 0, 0.682, 0, 1, 0, -1.466, 0, -2.9811165e-08, -0.072, 0, 0.023)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/PintuAkhir_Perpustakaan" unique_id=470299860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.1)
+shape = SubResource("Box_PintuCol")
+
+[node name="Pencahayaan" type="Node3D" parent="." unique_id=2060326586]
+
+[node name="LampuPerpus_1" type="OmniLight3D" parent="Pencahayaan" unique_id=341839191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2.9, 0)
+light_color = Color(1, 0.88, 0.72, 1)
+light_energy = 1.35
+omni_range = 15.0
+
+[node name="LampuPerpus_2" type="OmniLight3D" parent="Pencahayaan" unique_id=1416420096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2.9, 0)
+light_color = Color(1, 0.88, 0.72, 1)
+light_energy = 1.35
+omni_range = 15.0
+
+[node name="LampuPerpus_3" type="OmniLight3D" parent="Pencahayaan" unique_id=2059169453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
+light_color = Color(1, 0.88, 0.72, 1)
+light_energy = 1.35
+omni_range = 15.0
+
+[node name="LampuPerpus_4" type="OmniLight3D" parent="Pencahayaan" unique_id=10632103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.9, 0)
+light_color = Color(1, 0.88, 0.72, 1)
+light_energy = 1.35
+omni_range = 15.0
+
+[node name="LampuPerpus_5" type="OmniLight3D" parent="Pencahayaan" unique_id=283335441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2.9, 0)
+light_color = Color(1, 0.88, 0.72, 1)
+light_energy = 1.35
+omni_range = 15.0
+
+[node name="CahayaLampuMeja_Tujuan" type="SpotLight3D" parent="Pencahayaan" unique_id=285725130]
+transform = Transform3D(0.087131396, -0.9027267, 0.42101467, 0, 0.4225563, 0.9063178, -0.9959157, -0.07897841, 0.036834035, -27.72, 0.97, -3.43)
+light_color = Color(1, 0.74, 0.35, 1)
+light_energy = 4.2
 shadow_enabled = true
-spot_angle = 55.0
+spot_range = 6.0
+spot_attenuation = 2.5
+spot_angle = 47.86
+spot_angle_attenuation = 1.9318726
 
-[node name="Interactables" type="Node3D" parent="." unique_id=1840692117]
+[node name="PendarBohlam_Tujuan" type="OmniLight3D" parent="Pencahayaan" unique_id=774612825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.7, 0.99, -3.44)
+light_color = Color(1, 0.8, 0.45, 1)
+light_energy = 0.65
+omni_range = 1.8
 
-[node name="Stopkontak05" type="StaticBody3D" parent="Interactables" unique_id=1187471621]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0.24, -2.79)
-collision_layer = 4
-
-[node name="Visual" type="MeshInstance3D" parent="Interactables/Stopkontak05" unique_id=1430090473]
-mesh = SubResource("BoxMesh_mm1fe")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Stopkontak05" unique_id=1148413926]
-shape = SubResource("BoxShape3D_6vdr3")
-
-[node name="Stopkontak06" type="StaticBody3D" parent="Interactables" unique_id=875875265]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.24, -2.79)
-collision_layer = 4
-
-[node name="Visual" type="MeshInstance3D" parent="Interactables/Stopkontak06" unique_id=1967466304]
-mesh = SubResource("BoxMesh_mm1fe")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Stopkontak06" unique_id=1806344659]
-shape = SubResource("BoxShape3D_6vdr3")
+[editable path="Interactables/PintuAkhir_Perpustakaan/ModelPintu"]

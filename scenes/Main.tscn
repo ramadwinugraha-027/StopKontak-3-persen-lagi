@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://desbgu3yqluwc" path="res://assets/eksternal/monitor.glb" id="9_monitor"]
 [ext_resource type="PackedScene" uid="uid://bkqms7a0w68fd" path="res://assets/models/rena/rak_buku.glb" id="10_rak_buku"]
 [ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="11_player"]
+[ext_resource type="PackedScene" path="res://scenes/Kelas4.tscn" id="12_kelas4"]
+[ext_resource type="PackedScene" path="res://scenes/Kelas5.tscn" id="13_kelas5"]
+[ext_resource type="PackedScene" path="res://scenes/ruang_belajar.tscn" id="14_ruang_belajar"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dinding_krem"]
 albedo_color = Color(0.9, 0.86, 0.76, 1)
@@ -69,7 +72,24 @@ roughness = 0.7
 albedo_color = Color(0.92, 0.93, 0.95, 1)
 roughness = 0.45
 
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Senja"]
+sky_top_color = Color(0.24, 0.28, 0.42, 1)
+sky_horizon_color = Color(0.78, 0.56, 0.44, 1)
+ground_bottom_color = Color(0.18, 0.16, 0.18, 1)
+ground_horizon_color = Color(0.55, 0.42, 0.36, 1)
+
+[sub_resource type="Sky" id="Sky_Senja"]
+sky_material = SubResource("SkyMat_Senja")
+
 [sub_resource type="Environment" id="Environment_8i3ij"]
+background_mode = 2
+sky = SubResource("Sky_Senja")
+ambient_light_source = 2
+ambient_light_color = Color(0.45, 0.4, 0.42, 1)
+ambient_light_energy = 0.45
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.45
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qnwvq"]
 albedo_color = Color(0.55, 0.57, 0.6, 1)
@@ -658,27 +678,33 @@ shape = SubResource("Box_RakBukuCol")
 [node name="Lorong" type="Node3D" parent="." unique_id=1759275780]
 
 [node name="DindingBelakangKiri" type="CSGBox3D" parent="Lorong" unique_id=1147850678]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05, 1.7, -2.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 1.7, -2.7)
 use_collision = true
-size = Vector3(31.9, 3.4, 0.2)
+size = Vector3(5.5, 3.4, 0.2)
 material = SubResource("StandardMaterial3D_dinding_krem")
 
-[node name="AmbangPintuKanan" type="CSGBox3D" parent="Lorong" unique_id=983119634]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 2.85, -2.7)
+[node name="AmbangPintuPerpusAwal" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 2.85, -2.7)
 use_collision = true
 size = Vector3(1.6, 1.1, 0.2)
 material = SubResource("StandardMaterial3D_dinding_krem")
 
-[node name="PintuKanan" parent="Lorong" unique_id=294100913 instance=ExtResource("6_pintu")]
-transform = Transform3D(-3.292, 0, 0, 0, 2.278, 0, 0, 0, -2.245, 19, 0, -2.6)
+[node name="DindingBelakangTengah" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 1.7, -2.7)
+use_collision = true
+size = Vector3(48.4, 3.4, 0.2)
+material = SubResource("StandardMaterial3D_dinding_krem")
 
-[node name="door" parent="Lorong/PintuKanan" index="2" unique_id=1112187516]
-transform = Transform3D(0, 0, 0.682, 0, 1, 0, -1.4664, 0, 0, -0.0725, 0, 0.0232)
+[node name="AmbangPintuPerpusAkhir" type="CSGBox3D" parent="Lorong" unique_id=983119634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.4, 2.85, -2.7)
+use_collision = true
+size = Vector3(1.6, 1.1, 0.2)
+material = SubResource("StandardMaterial3D_dinding_krem")
 
 [node name="DindingBelakangKanan" type="CSGBox3D" parent="Lorong" unique_id=884380826]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.75, 1.7, -2.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.95, 1.7, -2.7)
 use_collision = true
-size = Vector3(4.3, 3.4, 0.2)
+size = Vector3(5.5, 3.4, 0.2)
 material = SubResource("StandardMaterial3D_dinding_krem")
 
 [node name="DindingUjungKiri" type="CSGBox3D" parent="Lorong" unique_id=1888026665]
@@ -688,7 +714,7 @@ size = Vector3(0.2, 3.4, 4.2)
 material = SubResource("StandardMaterial3D_dinding_krem")
 
 [node name="DindingUjungKanan" type="CSGBox3D" parent="Lorong" unique_id=1994836887]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.9, 1.7, -0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.7, 1.7, -0.7)
 use_collision = true
 size = Vector3(0.2, 3.4, 4.2)
 material = SubResource("StandardMaterial3D_dinding_krem")
@@ -748,34 +774,80 @@ transform = Transform3D(3.292, 0, 0, 0, 2.278, 0, 0, 0, 2.245, 20.6, 0, 1.2)
 transform = Transform3D(0, 0, 0.682, 0, 1, 0, -1.4664, 0, 0, -0.0725, 0, 0.0232)
 
 [node name="SekatDepan3" type="CSGBox3D" parent="Lorong" unique_id=1304526935]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.75, 1.7, 1.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.65, 1.7, 1.3)
 use_collision = true
-size = Vector3(4.3, 3.4, 0.2)
+size = Vector3(6.1, 3.4, 0.2)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="AmbangPintuKelas4" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 2.85, 1.3)
+use_collision = true
+size = Vector3(1.6, 1.1, 0.2)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="PintuKelas4" parent="Lorong" instance=ExtResource("6_pintu")]
+transform = Transform3D(3.292, 0, 0, 0, 2.278, 0, 0, 0, 2.245, 28.3, 0, 1.2)
+
+[node name="door" parent="Lorong/PintuKelas4" index="2"]
+transform = Transform3D(0, 0, 0.682, 0, 1, 0, -1.4664, 0, 0, -0.0725, 0, 0.0232)
+
+[node name="SekatDepan4" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.7, 1.7, 1.3)
+use_collision = true
+size = Vector3(10.8, 3.4, 0.2)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="AmbangPintuKelas5" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.9, 2.85, 1.3)
+use_collision = true
+size = Vector3(1.6, 1.1, 0.2)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="PintuKelas5" parent="Lorong" instance=ExtResource("6_pintu")]
+transform = Transform3D(3.292, 0, 0, 0, 2.278, 0, 0, 0, 2.245, 40.7, 0, 1.2)
+
+[node name="door" parent="Lorong/PintuKelas5" index="2"]
+transform = Transform3D(0, 0, 0.682, 0, 1, 0, -1.4664, 0, 0, -0.0725, 0, 0.0232)
+
+[node name="SekatDepan5" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.2, 1.7, 1.3)
+use_collision = true
+size = Vector3(9, 3.4, 0.2)
 material = SubResource("StandardMaterial3D_dinding_krem")
 
 [node name="JalurLantaiLorong" type="CSGBox3D" parent="Lorong" unique_id=1563527191]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.004, -0.7)
-size = Vector3(37.2, 0.008, 2.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0.004, -0.7)
+size = Vector3(62, 0.008, 2.2)
 material = SubResource("Mat_LantaiLorong")
 
 [node name="PlintBelakangKiri" type="CSGBox3D" parent="Lorong" unique_id=1303105412]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0.06, -2.585)
-size = Vector3(31.8, 0.12, 0.03)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 0.06, -2.585)
+size = Vector3(5.4, 0.12, 0.03)
 material = SubResource("Mat_PlintAbu")
 
 [node name="ListBelakangKiri" type="CSGBox3D" parent="Lorong" unique_id=748939443]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 1.05, -2.5875)
-size = Vector3(31.8, 0.08, 0.025)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 1.05, -2.5875)
+size = Vector3(5.4, 0.08, 0.025)
+material = SubResource("Mat_PlintAbu")
+
+[node name="PlintBelakangTengah" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0.06, -2.585)
+size = Vector3(48.3, 0.12, 0.03)
+material = SubResource("Mat_PlintAbu")
+
+[node name="ListBelakangTengah" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 1.05, -2.5875)
+size = Vector3(48.3, 0.08, 0.025)
 material = SubResource("Mat_PlintAbu")
 
 [node name="PlintBelakangKanan" type="CSGBox3D" parent="Lorong" unique_id=133101916]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7, 0.06, -2.585)
-size = Vector3(4.2, 0.12, 0.03)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.95, 0.06, -2.585)
+size = Vector3(5.4, 0.12, 0.03)
 material = SubResource("Mat_PlintAbu")
 
 [node name="ListBelakangKanan" type="CSGBox3D" parent="Lorong" unique_id=416598775]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7, 1.05, -2.5875)
-size = Vector3(4.2, 0.08, 0.025)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.95, 1.05, -2.5875)
+size = Vector3(5.4, 0.08, 0.025)
 material = SubResource("Mat_PlintAbu")
 
 [node name="PlintDepanKiri" type="CSGBox3D" parent="Lorong" unique_id=747425921]
@@ -804,13 +876,13 @@ size = Vector3(12.2, 0.08, 0.025)
 material = SubResource("Mat_PlintAbu")
 
 [node name="PlintDepan3" type="CSGBox3D" parent="Lorong" unique_id=1956284134]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7, 0.06, 1.185)
-size = Vector3(4.2, 0.12, 0.03)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.65, 0.06, 1.185)
+size = Vector3(6.1, 0.12, 0.03)
 material = SubResource("Mat_PlintAbu")
 
 [node name="ListDepan3" type="CSGBox3D" parent="Lorong" unique_id=427473663]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.7, 1.05, 1.1875)
-size = Vector3(4.2, 0.08, 0.025)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.65, 1.05, 1.1875)
+size = Vector3(6.1, 0.08, 0.025)
 material = SubResource("Mat_PlintAbu")
 
 [node name="PlintUjungKiri" type="CSGBox3D" parent="Lorong" unique_id=1565775081]
@@ -819,12 +891,32 @@ size = Vector3(0.03, 0.12, 3.8)
 material = SubResource("Mat_PlintAbu")
 
 [node name="PlintUjungKanan" type="CSGBox3D" parent="Lorong" unique_id=4189232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.785, 0.06, -0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.585, 0.06, -0.7)
 size = Vector3(0.03, 0.12, 3.8)
 material = SubResource("Mat_PlintAbu")
 
+[node name="PlintDepan4" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.7, 0.06, 1.185)
+size = Vector3(10.8, 0.12, 0.03)
+material = SubResource("Mat_PlintAbu")
+
+[node name="ListDepan4" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.7, 1.05, 1.1875)
+size = Vector3(10.8, 0.08, 0.025)
+material = SubResource("Mat_PlintAbu")
+
+[node name="PlintDepan5" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.2, 0.06, 1.185)
+size = Vector3(9, 0.12, 0.03)
+material = SubResource("Mat_PlintAbu")
+
+[node name="ListDepan5" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.2, 1.05, 1.1875)
+size = Vector3(9, 0.08, 0.025)
+material = SubResource("Mat_PlintAbu")
+
 [node name="PilarBelakang1" type="CSGBox3D" parent="Lorong" unique_id=2116171266]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.7, -2.54)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.7, -2.54)
 use_collision = true
 size = Vector3(0.28, 3.4, 0.12)
 material = SubResource("StandardMaterial3D_dinding_krem")
@@ -873,33 +965,87 @@ material = SubResource("StandardMaterial3D_dinding_krem")
 
 [node name="LampuLorong1" type="OmniLight3D" parent="Lorong" unique_id=810402543]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 3.05, -0.7)
-light_color = Color(0.96, 0.98, 1, 1)
-light_energy = 1.45
-omni_range = 10.5
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.25
+omni_range = 7.0
 
 [node name="LampuLorong2" type="OmniLight3D" parent="Lorong" unique_id=2082037692]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.05, -0.7)
-light_color = Color(0.96, 0.98, 1, 1)
-light_energy = 1.45
-omni_range = 10.5
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.25
+omni_range = 7.0
 
 [node name="LampuLorong3" type="OmniLight3D" parent="Lorong" unique_id=808029322]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 3.05, -0.7)
-light_color = Color(0.96, 0.98, 1, 1)
-light_energy = 1.45
-omni_range = 10.5
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.25
+omni_range = 7.0
 
 [node name="LampuLorong4" type="OmniLight3D" parent="Lorong" unique_id=2022846564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 3.05, -0.7)
-light_color = Color(0.96, 0.98, 1, 1)
-light_energy = 1.45
-omni_range = 10.5
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.25
+omni_range = 7.0
 
 [node name="LampuLorong5" type="OmniLight3D" parent="Lorong" unique_id=436490030]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 3.05, -0.7)
-light_color = Color(0.96, 0.98, 1, 1)
-light_energy = 1.45
-omni_range = 10.5
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.25
+omni_range = 7.0
+
+[node name="LampuLorong6" type="OmniLight3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 3.05, -0.7)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.25
+omni_range = 7.0
+
+[node name="LampuLorong7" type="OmniLight3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5, 3.05, -0.7)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.25
+omni_range = 7.0
+
+[node name="LampuLorong8" type="OmniLight3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 3.05, -0.7)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.25
+omni_range = 7.0
+
+[node name="PilarBelakang5" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1.7, -2.54)
+use_collision = true
+size = Vector3(0.28, 3.4, 0.12)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="PilarBelakang6" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 1.7, -2.54)
+use_collision = true
+size = Vector3(0.28, 3.4, 0.12)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="PilarBelakang7" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 1.7, -2.54)
+use_collision = true
+size = Vector3(0.28, 3.4, 0.12)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="PilarDepan5" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1.7, 1.14)
+use_collision = true
+size = Vector3(0.28, 3.4, 0.12)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="PilarDepan6" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33, 1.7, 1.14)
+use_collision = true
+size = Vector3(0.28, 3.4, 0.12)
+material = SubResource("StandardMaterial3D_dinding_krem")
+
+[node name="PilarDepan7" type="CSGBox3D" parent="Lorong"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.5, 1.7, 1.14)
+use_collision = true
+size = Vector3(0.28, 3.4, 0.12)
+material = SubResource("StandardMaterial3D_dinding_krem")
 
 [node name="Stopkontak03" parent="Lorong" unique_id=1930811738 instance=ExtResource("4_stopkontak")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.45, -2.595)
@@ -2417,17 +2563,31 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.005, 0.85, 2.5)
 environment = SubResource("Environment_8i3ij")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment" unique_id=43765046]
+transform = Transform3D(0.8192, 0.3532, -0.452, 0, 0.788, 0.6157, 0.5736, -0.5044, 0.6455, 0, 12, 0)
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 0.55
+shadow_enabled = true
 
 [node name="Lantai" type="CSGBox3D" parent="." unique_id=841382434]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 6, -0.1, 3.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, -0.1, -1.05)
 use_collision = true
-size = Vector3(38, 0.2, 12)
+size = Vector3(63, 0.2, 20.7)
 material = SubResource("StandardMaterial3D_qnwvq")
+
+[node name="Kelas4" parent="." instance=ExtResource("12_kelas4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.8, 0, 0)
+
+[node name="Kelas5" parent="." instance=ExtResource("13_kelas5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.2, 0, 0)
+
+[node name="RuangBelajar" parent="." instance=ExtResource("14_ruang_belajar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0, -7)
 
 [node name="Player" parent="." unique_id=1800000401 instance=ExtResource("11_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 0.05, 7.8)
 
-[editable path="Lorong/PintuKanan"]
 [editable path="Lorong/PintuKelas"]
 [editable path="Lorong/PintuKelas2"]
 [editable path="Lorong/PintuKelas3"]
+[editable path="Lorong/PintuKelas4"]
+[editable path="Lorong/PintuKelas5"]

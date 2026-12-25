@@ -1,0 +1,44 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://b507i4d3we2nv"
+path.s3tc="res://.godot/imported/binder2_office-binder-file-kit_file-box_AO-office-binder-file-kit_file-box_Roughness-office-binder-file-kit_file-box_Metallic.png-6702b70ac49b795b7c90cfe4f32c1874.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "a8c9e448284b4e5a3cbf8bb6eb7a6131"
+}
+
+[deps]
+
+source_file="res://assets/eksternal/office binder file/binder2_office-binder-file-kit_file-box_AO-office-binder-file-kit_file-box_Roughness-office-binder-file-kit_file-box_Metallic.png"
+dest_files=["res://.godot/imported/binder2_office-binder-file-kit_file-box_AO-office-binder-file-kit_file-box_Roughness-office-binder-file-kit_file-box_Metallic.png-6702b70ac49b795b7c90cfe4f32c1874.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/uastc_level=0
+compress/rdo_quality_loss=0.0
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=8
+roughness/src_normal="res://assets/eksternal/office binder file/binder2_office-binder-file-kit_file-box_Normal.png"
+process/channel_remap/red=0
+process/channel_remap/green=1
+process/channel_remap/blue=2
+process/channel_remap/alpha=3
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0
