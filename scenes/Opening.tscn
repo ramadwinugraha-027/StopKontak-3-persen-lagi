@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/Opening.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/textures/opening/opening_01.jpg" id="2_img1"]
+[ext_resource type="Texture2D" path="res://assets/textures/opening/opening_02.jpg" id="3_img2"]
+[ext_resource type="Texture2D" path="res://assets/textures/opening/opening_03.jpg" id="4_img3"]
+[ext_resource type="Texture2D" path="res://assets/textures/opening/opening_04.jpg" id="5_img4"]
+[ext_resource type="Texture2D" path="res://assets/textures/opening/opening_05.jpg" id="6_img5"]
+[ext_resource type="Texture2D" path="res://assets/textures/opening/opening_06.jpg" id="7_img6"]
+
+[node name="Opening" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+DaftarGambar = Array[Texture2D]([ExtResource("2_img1"), ExtResource("3_img2"), ExtResource("4_img3"), ExtResource("5_img4"), ExtResource("6_img5"), ExtResource("7_img6")])
+
+[node name="LatarBelakang" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.06, 0.08, 1)
+
+[node name="GambarPanel" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
