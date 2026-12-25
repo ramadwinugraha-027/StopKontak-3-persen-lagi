@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/Kelas4.tscn" id="12_kelas4"]
 [ext_resource type="PackedScene" path="res://scenes/Kelas5.tscn" id="13_kelas5"]
 [ext_resource type="PackedScene" path="res://scenes/ruang_belajar.tscn" id="14_ruang_belajar"]
+[ext_resource type="PackedScene" path="res://scenes/PapanArah.tscn" id="12_papan_arah"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dinding_krem"]
 albedo_color = Color(0.9, 0.86, 0.76, 1)
@@ -37,6 +38,18 @@ size = Vector3(0.44, 1.5, 0.44)
 
 [sub_resource type="BoxShape3D" id="Box_RakBukuCol"]
 size = Vector3(1.04, 1.66, 0.4)
+
+[sub_resource type="BoxShape3D" id="Box_PintuTertutupCol"]
+size = Vector3(1.6, 2.3, 0.2)
+
+[sub_resource type="BoxShape3D" id="Box_JendelaKiriCol"]
+size = Vector3(0.2, 1.5, 4.4)
+
+[sub_resource type="BoxShape3D" id="Box_JendelaKananCol"]
+size = Vector3(0.2, 1.5, 5.5)
+
+[sub_resource type="BoxShape3D" id="Box_JendelaBelakangCol"]
+size = Vector3(2.2, 1.5, 0.2)
 
 [sub_resource type="StandardMaterial3D" id="Mat_LantaiLorong"]
 albedo_color = Color(0.66, 0.68, 0.71, 1)
@@ -136,6 +149,12 @@ transform = Transform3D(0, 0, 1.4, 0, 1.21, 0, -1.185, 0, 0, -12.9, 1.2, 4.75)
 [node name="JendelaKiri4" parent="RuangKelas/DindingKiri" unique_id=501413493 instance=ExtResource("5_jendela")]
 transform = Transform3D(0, 0, 1.4, 0, 1.21, 0, -1.185, 0, 0, -12.9, 1.2, 5.85)
 
+[node name="PenghalangJendela" type="StaticBody3D" parent="RuangKelas/DindingKiri" unique_id=1800000701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9, 1.95, 4.2)
+
+[node name="Shape" type="CollisionShape3D" parent="RuangKelas/DindingKiri/PenghalangJendela" unique_id=1800000702]
+shape = SubResource("Box_JendelaKiriCol")
+
 [node name="DindingKanan" type="Node3D" parent="RuangKelas" unique_id=556222294]
 
 [node name="DindingKanan_Bawah" type="CSGBox3D" parent="RuangKelas/DindingKanan" unique_id=352479573]
@@ -177,6 +196,12 @@ transform = Transform3D(0, 0, -1.4, 0, 1.21, 0, 1.185, 0, 0, -0.5, 1.2, 6.05)
 [node name="JendelaKanan5" parent="RuangKelas/DindingKanan" unique_id=2101937761 instance=ExtResource("5_jendela")]
 transform = Transform3D(0, 0, -1.4, 0, 1.21, 0, 1.185, 0, 0, -0.5, 1.2, 7.15)
 
+[node name="PenghalangJendela" type="StaticBody3D" parent="RuangKelas/DindingKanan" unique_id=1800000703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.95, 4.95)
+
+[node name="Shape" type="CollisionShape3D" parent="RuangKelas/DindingKanan/PenghalangJendela" unique_id=1800000704]
+shape = SubResource("Box_JendelaKananCol")
+
 [node name="DindingBelakang" type="CSGBox3D" parent="RuangKelas" unique_id=774120311]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 1.7, 9.1)
 use_collision = true
@@ -209,7 +234,7 @@ light_energy = 2.6
 omni_range = 16.0
 
 [node name="MejaDosen" parent="RuangKelas" unique_id=1557296558 instance=ExtResource("2_meja_dosen")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.01, 7.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.01, 8.05)
 
 [node name="Col" type="StaticBody3D" parent="RuangKelas/MejaDosen" unique_id=950532327]
 
@@ -219,7 +244,7 @@ shape = SubResource("Box_MejaDosenCol")
 debug_color = Color(0.44003373, 0.59550244, 0.19264087, 0.41960785)
 
 [node name="KursiDosen" parent="RuangKelas" unique_id=334821847 instance=ExtResource("1_kursi")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.8, 0.01, 8.2)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2.8, 0.01, 8.65)
 
 [node name="Col" type="StaticBody3D" parent="RuangKelas/KursiDosen" unique_id=557212962]
 
@@ -1047,9 +1072,6 @@ use_collision = true
 size = Vector3(0.28, 3.4, 0.12)
 material = SubResource("StandardMaterial3D_dinding_krem")
 
-[node name="Stopkontak03" parent="Lorong" unique_id=1930811738 instance=ExtResource("4_stopkontak")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.45, -2.595)
-
 [node name="Lemari01" parent="Lorong" unique_id=264695976 instance=ExtResource("7_lemari")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.01, -2.28)
 
@@ -1176,9 +1198,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.45, -2.595)
 
 [node name="StopkontakLorong2" parent="Lorong" unique_id=1584689377 instance=ExtResource("4_stopkontak")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.1, 0.45, 1.195)
-
-[node name="StopkontakLorong3" parent="Lorong" unique_id=320898257 instance=ExtResource("4_stopkontak")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.6, 0.45, -2.595)
 
 [node name="KardusLorong1" parent="Lorong" unique_id=876706965 instance=ExtResource("8_kardus")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0.01, -1.95)
@@ -1357,6 +1376,30 @@ transform = Transform3D(0.707, 0, -0.707, 0, 1, 0, 0.707, 0, 0.707, 17.1, 0.01, 
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 shape = SubResource("Box_KursiCol")
 
+[node name="PapanArah" type="Node3D" parent="Lorong" unique_id=1800000501]
+
+[node name="PapanArah_AwalLorong" parent="Lorong/PapanArah" unique_id=1800000502 instance=ExtResource("12_papan_arah")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0.01, -2.25)
+TeksTujuan = "KELAS 2 & AULA"
+
+[node name="PapanArah_Kelas1" parent="Lorong/PapanArah" unique_id=1800000503 instance=ExtResource("12_papan_arah")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -12.2, 0.01, 0.9)
+TeksTujuan = "KELAS 1"
+PanahKeKiri = true
+
+[node name="PapanArah_Kelas2" parent="Lorong/PapanArah" unique_id=1800000504 instance=ExtResource("12_papan_arah")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.22, 0.01, 0.9)
+TeksTujuan = "KELAS 2"
+
+[node name="PapanArah_Kelas3" parent="Lorong/PapanArah" unique_id=1800000505 instance=ExtResource("12_papan_arah")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18.4, 0.01, 0.9)
+TeksTujuan = "AULA (KELAS 3)"
+PanahKeKiri = true
+
+[node name="PapanArah_RuangBelajar" parent="Lorong/PapanArah" unique_id=1800000506 instance=ExtResource("12_papan_arah")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0.01, -2.25)
+TeksTujuan = "PERPUS"
+
 [node name="Kelas2" type="Node3D" parent="." unique_id=534253397]
 
 [node name="DindingKanan" type="CSGBox3D" parent="Kelas2" unique_id=1626133575]
@@ -1408,6 +1451,18 @@ transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, 9.1, 1.2, 9.1)
 
 [node name="JendelaBelakang4" parent="Kelas2/DindingBelakang" unique_id=860868731 instance=ExtResource("5_jendela")]
 transform = Transform3D(1.185, 0, 0, 0, 1.21, 0, 0, 0, 1.4, 10.2, 1.2, 9.1)
+
+[node name="PenghalangJendelaKiri" type="StaticBody3D" parent="Kelas2/DindingBelakang" unique_id=1800000705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 1.95, 9.1)
+
+[node name="Shape" type="CollisionShape3D" parent="Kelas2/DindingBelakang/PenghalangJendelaKiri" unique_id=1800000706]
+shape = SubResource("Box_JendelaBelakangCol")
+
+[node name="PenghalangJendelaKanan" type="StaticBody3D" parent="Kelas2/DindingBelakang" unique_id=1800000707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.65, 1.95, 9.1)
+
+[node name="Shape" type="CollisionShape3D" parent="Kelas2/DindingBelakang/PenghalangJendelaKanan" unique_id=1800000708]
+shape = SubResource("Box_JendelaBelakangCol")
 
 [node name="LantaiKayu" type="CSGBox3D" parent="Kelas2" unique_id=1670151655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0.005, 5.2)
@@ -2552,9 +2607,6 @@ omni_range = 14.0
 
 [node name="StopkontakKelas3_A" parent="Kelas3" unique_id=1800000174 instance=ExtResource("4_stopkontak")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 16, 0.45, 8.995)
-
-[node name="StopkontakKelas3_B" parent="Kelas3" unique_id=1800000175 instance=ExtResource("4_stopkontak")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 24.795, 0.45, 5.2)
 
 [node name="StopkontakKelas3_Panggung" parent="Kelas3" unique_id=1800000176 instance=ExtResource("4_stopkontak")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.005, 0.85, 2.5)

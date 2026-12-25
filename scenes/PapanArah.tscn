@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/PapanArah.cs" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dgyj8y1v22gyt" path="res://assets/models/rena/papan_arah.glb" id="2_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_papan"]
+size = Vector3(0.78, 1.45, 0.3)
+
+[node name="PapanArah" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="LabelTujuan" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.235, 0.032)
+visible = false
+pixel_size = 0.0015
+modulate = Color(0.06, 0.16, 0.2, 1)
+outline_size = 0
+text = "KELAS"
+font_size = 32
+
+[node name="Col" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Col"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.725, 0)
+shape = SubResource("BoxShape3D_papan")
