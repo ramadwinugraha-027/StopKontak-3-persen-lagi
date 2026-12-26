@@ -16,7 +16,7 @@ config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
 
 [autoload]
 
-GameManager="*uid://cmtpefet8wlwp"
+GameManager="*res://scripts/GameManager.cs"
 
 [display]
 
