@@ -16,21 +16,20 @@ public partial class Player : CharacterBody3D
 		_kepala = GetNode<Node3D>("Kepala");
 		_gravitasi = (float)ProjectSettings.GetSetting("physics/3d/default_gravity");
 
-		// Kunci kursor mouse agar kamera bisa digerakkan
-		Input.MouseMode = Input.MouseModeEnum.Captured;
+		// Mulai permainan dan baterai otomatis saat Player masuk ke Main.tscn
+		if (GameManager.Instance != null)
+			GameManager.Instance.MulaiPermainan();
+		else
+			Input.MouseMode = Input.MouseModeEnum.Captured;
 	}
 
 	public override void _Input(InputEvent @event)
 	{
-		// Tekan Esc untuk melepas atau mengunci kursor
-		if (@event.IsActionPressed("pause"))
-		{
-			Input.MouseMode = Input.MouseMode == Input.MouseModeEnum.Captured
-				? Input.MouseModeEnum.Visible
-				: Input.MouseModeEnum.Captured;
-		}
+		// Jangan gerakkan kamera jika sedang Pause atau permainan sudah selesai
+		if (GameManager.Instance != null && (GameManager.Instance.SedangPause || GameManager.Instance.PermainanSelesai))
+			return;
 
-		// Klik kiri di jendela game untuk mengunci kursor kembali
+		// Klik kiri di jendela game untuk mengunci kursor kembali saat bermain
 		if (@event is InputEventMouseButton klikMouse && klikMouse.Pressed && klikMouse.ButtonIndex == MouseButton.Left)
 		{
 			if (Input.MouseMode != Input.MouseModeEnum.Captured)
@@ -55,6 +54,13 @@ public partial class Player : CharacterBody3D
 
 	public override void _PhysicsProcess(double delta)
 	{
+		// Hentikan pergerakan pemain jika sedang Pause atau permainan sudah selesai
+		if (GameManager.Instance != null && (GameManager.Instance.SedangPause || GameManager.Instance.PermainanSelesai))
+		{
+			Velocity = Vector3.Zero;
+			return;
+		}
+
 		Vector3 kecepatan = Velocity;
 
 		// Terapkan gravitasi saat di udara
@@ -69,7 +75,12 @@ public partial class Player : CharacterBody3D
 		Vector2 inputArah = Input.GetVector("move_left", "move_right", "move_forward", "move_back");
 		Vector3 arah = (Transform.Basis * new Vector3(inputArah.X, 0f, inputArah.Y)).Normalized();
 
-		float kecepatanGerak = Input.IsActionPressed("sprint") ? KecepatanLari : KecepatanJalan;
+		bool sedangLari = Input.IsActionPressed("sprint") && arah != Vector3.Zero;
+		float kecepatanGerak = sedangLari ? KecepatanLari : KecepatanJalan;
+
+		// Laporkan status berlari ke GameManager untuk pengurangan baterai tambahan
+		if (GameManager.Instance != null)
+			GameManager.Instance.SedangBerlari = sedangLari;
 
 		if (arah != Vector3.Zero)
 		{

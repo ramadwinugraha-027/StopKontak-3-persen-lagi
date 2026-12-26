@@ -5,17 +5,29 @@ public partial class GameManager : Node
 	// Menyimpan referensi tunggal GameManager agar mudah dipanggil dari script lain
 	public static GameManager Instance { get; private set; }
 
+	// Pengaturan baterai (bisa disesuaikan kapan saja sesuai hasil pengujian)
+	public float BateraiAwal { get; set; } = 3.0f;
+	public float DurasiBateraiDetik { get; set; } = 240.0f;
+	public float BatasBateraiKritis { get; set; } = 1.0f;
+	public float PengaliLari { get; set; } = 1.25f;
+
+	// Status baterai saat ini
+	public float BateraiSekarang { get; private set; } = 3.0f;
+	public bool ApakahBateraiKritis => BateraiSekarang > 0f && BateraiSekarang < BatasBateraiKritis;
+
 	// Jumlah stopkontak mati di kelas dan lorong yang harus diperiksa
 	public int TargetStopkontak { get; private set; } = 13;
-
-	// Jumlah stopkontak yang sudah diperiksa pemain saat ini
 	public int JumlahStopkontakDiperiksa { get; private set; } = 0;
 
-	// Status apakah pintu perpustakaan sudah boleh terbuka
+	// Status permainan
 	public bool ApakahPintuPerpusTerbuka { get; private set; } = false;
-
-	// Status apakah permainan sudah selesai (menang atau kalah)
+	public bool PermainanAktif { get; private set; } = false;
+	public bool SedangPause { get; private set; } = false;
 	public bool PermainanSelesai { get; private set; } = false;
+	public bool SedangBerlari { get; set; } = false;
+
+	private bool _sudahPeringatanKritis = false;
+	private float _bateraiTerakhirDicetak = 3.0f;
 
 	// Sinyal untuk memberi kabar ke Pintu, HUD, dan Audio setiap ada perubahan
 	[Signal]
@@ -28,11 +40,101 @@ public partial class GameManager : Node
 	public delegate void PesanMunculEventHandler(string teksPesan);
 
 	[Signal]
+	public delegate void BateraiBerubahEventHandler(float bateraiSekarang, bool isKritis);
+
+	[Signal]
+	public delegate void StatusPauseBerubahEventHandler(bool sedangPause);
+
+	[Signal]
 	public delegate void PermainanMenangEventHandler();
+
+	[Signal]
+	public delegate void PermainanKalahEventHandler();
 
 	public override void _Ready()
 	{
 		Instance = this;
+		// Tetap aktif saat game di-pause agar tombol Esc bisa dipakai untuk melanjutkan
+		ProcessMode = ProcessModeEnum.Always;
+	}
+
+	public override void _UnhandledInput(InputEvent @event)
+	{
+		// Tekan Esc saat bermain untuk membuka atau menutup Pause
+		if (PermainanAktif && !PermainanSelesai && @event.IsActionPressed("pause"))
+		{
+			TogglePause();
+		}
+	}
+
+	public override void _Process(double delta)
+	{
+		if (!PermainanAktif || SedangPause || PermainanSelesai)
+			return;
+
+		// Hitung pengurangan baterai per detik (lebih cepat sedikit saat berlari)
+		float lajuDasar = BateraiAwal / Mathf.Max(1f, DurasiBateraiDetik);
+		float pengali = SedangBerlari ? PengaliLari : 1.0f;
+
+		BateraiSekarang = Mathf.Max(0f, BateraiSekarang - lajuDasar * pengali * (float)delta);
+		EmitSignal(SignalName.BateraiBerubah, BateraiSekarang, ApakahBateraiKritis);
+
+		// Cetak log singkat ke Output setiap baterai turun 0.5% agar mudah diuji
+		if (_bateraiTerakhirDicetak - BateraiSekarang >= 0.5f && BateraiSekarang > 0f)
+		{
+			_bateraiTerakhirDicetak = BateraiSekarang;
+			GD.Print($"[BATERAI] Tersisa: {BateraiSekarang:0.0}%");
+		}
+
+		// Peringatan sekali saat baterai mulai masuk kondisi kritis (< 1%)
+		if (!_sudahPeringatanKritis && ApakahBateraiKritis)
+		{
+			_sudahPeringatanKritis = true;
+			TampilkanPesan("PERINGATAN: Baterai HP kritis (di bawah 1%)! Segera cari stopkontak!");
+		}
+
+		// Jika baterai habis (0%), picu kondisi kalah
+		if (BateraiSekarang <= 0f)
+		{
+			PicuKalah();
+		}
+	}
+
+	// Dipanggil otomatis saat Player masuk ke Main.tscn
+	public void MulaiPermainan()
+	{
+		ResetPermainan();
+		PermainanAktif = true;
+		Input.MouseMode = Input.MouseModeEnum.Captured;
+		GD.Print($"[MULAI] Permainan dimulai! Baterai: {BateraiSekarang:0.0}%");
+	}
+
+	// Dipanggil saat kembali ke Menu Utama agar baterai berhenti berkurang
+	public void HentikanPermainan()
+	{
+		PermainanAktif = false;
+		SedangPause = false;
+		SedangBerlari = false;
+		GetTree().Paused = false;
+		Input.MouseMode = Input.MouseModeEnum.Visible;
+	}
+
+	// Mengubah status Pause (buka atau tutup)
+	public void TogglePause()
+	{
+		SetPause(!SedangPause);
+	}
+
+	public void SetPause(bool pause)
+	{
+		if (!PermainanAktif || PermainanSelesai)
+			return;
+
+		SedangPause = pause;
+		GetTree().Paused = pause;
+		Input.MouseMode = pause ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
+		EmitSignal(SignalName.StatusPauseBerubah, SedangPause);
+		GD.Print(SedangPause ? "[PAUSE] Permainan dijeda." : "[PAUSE] Permainan dilanjutkan.");
 	}
 
 	// Dipanggil saat pemain memeriksa 1 stopkontak mati yang belum pernah diperiksa
@@ -70,7 +172,7 @@ public partial class GameManager : Node
 		return Mathf.Max(0, TargetStopkontak - JumlahStopkontakDiperiksa);
 	}
 
-	// Mengirim pesan status (sementara muncul di Output Godot, nanti tampil di HUD)
+	// Mengirim pesan status ke Output dan HUD
 	public void TampilkanPesan(string teks)
 	{
 		GD.Print("[INFO] " + teks);
@@ -84,16 +186,50 @@ public partial class GameManager : Node
 			return;
 
 		PermainanSelesai = true;
+		PermainanAktif = false;
+		SedangPause = false;
+		SedangBerlari = false;
+		GetTree().Paused = false;
+		Input.MouseMode = Input.MouseModeEnum.Visible;
+
 		TampilkanPesan("BERHASIL! HP sedang mengisi daya — kamu MENANG!");
 		EmitSignal(SignalName.PermainanMenang);
 	}
 
-	// Mengembalikan semua data ke kondisi awal untuk tombol Main Lagi nanti
+	// Dipanggil otomatis saat baterai HP mencapai 0%
+	public void PicuKalah()
+	{
+		if (PermainanSelesai)
+			return;
+
+		PermainanSelesai = true;
+		PermainanAktif = false;
+		SedangPause = false;
+		SedangBerlari = false;
+		BateraiSekarang = 0f;
+		GetTree().Paused = false;
+		Input.MouseMode = Input.MouseModeEnum.Visible;
+
+		TampilkanPesan("Baterai HP habis (0%)! Kamu gagal mengumpulkan tugas tepat waktu.");
+		EmitSignal(SignalName.BateraiBerubah, 0f, true);
+		EmitSignal(SignalName.PermainanKalah);
+	}
+
+	// Mengembalikan semua data ke kondisi awal untuk tombol Main Lagi
 	public void ResetPermainan()
 	{
 		JumlahStopkontakDiperiksa = 0;
 		ApakahPintuPerpusTerbuka = false;
 		PermainanSelesai = false;
+		SedangPause = false;
+		SedangBerlari = false;
+		BateraiSekarang = BateraiAwal;
+		_sudahPeringatanKritis = false;
+		_bateraiTerakhirDicetak = BateraiAwal;
+		GetTree().Paused = false;
+
 		EmitSignal(SignalName.ProgresBerubah, JumlahStopkontakDiperiksa, TargetStopkontak);
+		EmitSignal(SignalName.BateraiBerubah, BateraiSekarang, false);
+		EmitSignal(SignalName.StatusPauseBerubah, false);
 	}
 }
