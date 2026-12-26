@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bqtwnoxou1rvm" path="res://assets/models/rama/stopkontak.glb" id="4_y8nyt"]
 [ext_resource type="PackedScene" uid="uid://bkqms7a0w68fd" path="res://assets/models/rena/rak_buku.glb" id="5_oy2uq"]
 [ext_resource type="PackedScene" uid="uid://ccaldpbccb3sa" path="res://assets/models/rena/meja_belajar_2.glb" id="6_meja_siswa"]
+[ext_resource type="Script" uid="uid://dcqst7oqdysrm" path="res://scripts/Stopkontak.cs" id="8_oy2uq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_el04c"]
 albedo_color = Color(0.9, 0.86, 0.76, 1)
@@ -535,9 +536,11 @@ shape = SubResource("BoxShape3D_fo3ef")
 
 [node name="Stopkontak07" parent="RuangKelas" unique_id=529936040 instance=ExtResource("4_y8nyt")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.605, 0.45, 3.8)
+script = ExtResource("8_oy2uq")
 
 [node name="Stopkontak08" parent="RuangKelas" unique_id=466053576 instance=ExtResource("4_y8nyt")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.5, 0.45, 8.995)
+script = ExtResource("8_oy2uq")
 
 [node name="RakBuku1" parent="RuangKelas" unique_id=773923675 instance=ExtResource("5_oy2uq")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -11.4, 0.01, 8.78)

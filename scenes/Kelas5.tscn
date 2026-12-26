@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://ccaldpbccb3sa" path="res://assets/models/rena/meja_belajar_2.glb" id="12_meja_kecil"]
 [ext_resource type="PackedScene" uid="uid://desbgu3yqluwc" path="res://assets/eksternal/monitor.glb" id="13_monitor"]
 [ext_resource type="PackedScene" uid="uid://bqtwnoxou1rvm" path="res://assets/models/rama/stopkontak.glb" id="14_stopkontak"]
+[ext_resource type="Script" uid="uid://dcqst7oqdysrm" path="res://scripts/Stopkontak.cs" id="15_4iepk"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_DindingKrem"]
 albedo_color = Color(0.9, 0.86, 0.76, 1)
@@ -285,6 +286,8 @@ shape = SubResource("Box_PlantCol")
 
 [node name="Stopkontak09" parent="RuangRapat" unique_id=672519252 instance=ExtResource("14_stopkontak")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.65, 0.45, 8.995)
+script = ExtResource("15_4iepk")
 
 [node name="Stopkontak10" parent="RuangRapat" unique_id=1699714098 instance=ExtResource("14_stopkontak")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.605, 0.45, 4.4)
+script = ExtResource("15_4iepk")

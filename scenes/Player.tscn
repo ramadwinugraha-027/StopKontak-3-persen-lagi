@@ -1,22 +1,27 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://cgpptshiqw6m6"]
 
-[ext_resource type="Script" path="res://scripts/Player.cs" id="1_player"]
+[ext_resource type="Script" uid="uid://c01mxa1p5ekli" path="res://scripts/Player.cs" id="1_player"]
+[ext_resource type="Script" uid="uid://cyaa6u1aeap52" path="res://scripts/InteraksiPlayer.cs" id="2_v6fml"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.3
 height = 1.7
 
-[node name="Player" type="CharacterBody3D"]
+[node name="Player" type="CharacterBody3D" unique_id=957950127]
 collision_layer = 2
-collision_mask = 1
 script = ExtResource("1_player")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1462760146]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 shape = SubResource("CapsuleShape3D_player")
 
-[node name="Kepala" type="Node3D" parent="."]
+[node name="Kepala" type="Node3D" parent="." unique_id=457201808]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Kepala"]
+[node name="Camera3D" type="Camera3D" parent="Kepala" unique_id=273924526]
 current = true
+
+[node name="RayInteraksi" type="RayCast3D" parent="Kepala/Camera3D" unique_id=2031781383]
+target_position = Vector3(0, 0, -2.5)
+collision_mask = 4
+script = ExtResource("2_v6fml")

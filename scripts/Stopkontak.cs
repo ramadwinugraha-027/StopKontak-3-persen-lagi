@@ -1,0 +1,88 @@
+using Godot;
+
+public partial class Stopkontak : Node3D
+{
+	// Centang true khusus untuk Stopkontak 15 di Perpustakaan (tujuan menang)
+	[Export] public bool IsAktif = false;
+
+	// Centang false khusus untuk Stopkontak 14 (stopkontak mati di dalam Perpustakaan)
+	[Export] public bool HitungKeProgres = true;
+
+	// Opsional: arahkan ke node Charger (khusus untuk Stopkontak 15)
+	[Export] public NodePath PathCharger;
+
+	// Menandai apakah stopkontak ini sudah pernah diperiksa agar tidak dihitung 2 kali
+	public bool SudahDiperiksa { get; private set; } = false;
+
+	private Node3D _chargerNode;
+
+	public override void _Ready()
+	{
+		SiapkanAreaInteraksi();
+
+		// Jika stopkontak terhubung dengan Charger, sembunyikan dulu di awal game
+		if (PathCharger != null && !PathCharger.IsEmpty)
+		{
+			_chargerNode = GetNodeOrNull<Node3D>(PathCharger);
+			if (_chargerNode != null)
+				_chargerNode.Visible = false;
+		}
+	}
+
+	// Memastikan stopkontak terdeteksi oleh RayCast3D pada Layer 3 (Interactable)
+		// Membuat area deteksi otomatis pada Layer 3 (Interactable) untuk RayCast3D
+	private void SiapkanAreaInteraksi()
+	{
+		StaticBody3D areaKlik = new StaticBody3D();
+		areaKlik.Name = "AreaInteraksi";
+		areaKlik.CollisionLayer = 4;
+		areaKlik.CollisionMask = 0;
+
+		CollisionShape3D bentuk = new CollisionShape3D();
+		bentuk.Shape = new BoxShape3D { Size = new Vector3(0.45f, 0.45f, 0.35f) };
+
+		areaKlik.AddChild(bentuk);
+		AddChild(areaKlik);
+	}
+
+	// Teks petunjuk saat pemain mengarahkan pandangan ke stopkontak
+	public string AmbilTeksPetunjuk()
+	{
+		if (IsAktif)
+			return "[E] Colok Charger";
+
+		if (SudahDiperiksa)
+			return "Stopkontak Mati (Sudah Dicek)";
+
+		return "[E] Periksa Stopkontak";
+	}
+
+	// Dipanggil saat pemain menekan tombol E sambil melihat stopkontak ini
+	public void Interaksi()
+	{
+		if (GameManager.Instance == null || GameManager.Instance.PermainanSelesai)
+			return;
+
+		// Jika ini stopkontak aktif (Stopkontak 15), munculkan charger dan menangkan game
+		if (IsAktif)
+		{
+			SudahDiperiksa = true;
+			if (_chargerNode != null)
+				_chargerNode.Visible = true;
+
+			GameManager.Instance.PicuMenang();
+			return;
+		}
+
+		// Jika stopkontak mati ini sudah pernah diperiksa, jangan dihitung dua kali
+		if (SudahDiperiksa)
+		{
+			GameManager.Instance.TampilkanPesan("Stopkontak ini sudah diperiksa sebelumnya (mati).");
+			return;
+		}
+
+		// Tandai sudah diperiksa, lalu laporkan ke GameManager
+		SudahDiperiksa = true;
+		GameManager.Instance.CatatStopkontakMati(HitungKeProgres);
+	}
+}

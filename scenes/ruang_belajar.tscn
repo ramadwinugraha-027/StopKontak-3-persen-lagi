@@ -10,7 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://cjmlcij848kl2" path="res://assets/eksternal/window_small.glb" id="8_jendela"]
 [ext_resource type="PackedScene" uid="uid://dbta8csthhvll" path="res://assets/eksternal/plant/plant1.glb" id="9_plant1"]
 [ext_resource type="PackedScene" uid="uid://fvrx3rd1siy" path="res://assets/eksternal/plant/plant2.glb" id="10_plant2"]
+[ext_resource type="Script" uid="uid://dcqst7oqdysrm" path="res://scripts/Stopkontak.cs" id="10_sdka0"]
 [ext_resource type="PackedScene" uid="uid://b0nivvdrexc22" path="res://assets/eksternal/doorway.glb" id="11_pintu"]
+[ext_resource type="Script" uid="uid://bv4nw5o8d7yg2" path="res://scripts/PintuPerpustakaan.cs" id="12_7uq0w"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_LantaiPerpus"]
 albedo_color = Color(0.47, 0.33, 0.21, 1)
@@ -34,9 +36,6 @@ size = Vector3(1.1, 0.9, 1.1)
 
 [sub_resource type="BoxShape3D" id="Box_PlantCol"]
 size = Vector3(0.5, 1.3, 0.5)
-
-[sub_resource type="BoxShape3D" id="Box_InteractStopkontak"]
-size = Vector3(0.45, 0.45, 0.35)
 
 [sub_resource type="BoxShape3D" id="Box_PintuCol"]
 size = Vector3(1.6, 2.3, 0.35)
@@ -1085,27 +1084,27 @@ shape = SubResource("Box_PlantCol")
 
 [node name="Interactables" type="Node3D" parent="." unique_id=1844001645]
 
-[node name="Stopkontak14" type="StaticBody3D" parent="Interactables" unique_id=1551028345]
+[node name="Stopkontak14" type="Node3D" parent="Interactables" unique_id=261438962]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 31.19, 0.45, -2.3)
-collision_layer = 4
+script = ExtResource("10_sdka0")
+HitungKeProgres = false
 
 [node name="Model" parent="Interactables/Stopkontak14" unique_id=315836620 instance=ExtResource("5_stopkontak")]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Stopkontak14" unique_id=1621722272]
-shape = SubResource("Box_InteractStopkontak")
-
-[node name="Stopkontak15" type="StaticBody3D" parent="Interactables" unique_id=1368521156]
+[node name="Stopkontak15" type="Node3D" parent="Interactables" unique_id=644767657]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0.24, -4.09)
-collision_layer = 4
+script = ExtResource("10_sdka0")
+IsAktif = true
+HitungKeProgres = false
+PathCharger = NodePath("../../MejaDanKursiBelajar/Charger")
 
 [node name="Model" parent="Interactables/Stopkontak15" unique_id=253027867 instance=ExtResource("5_stopkontak")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Stopkontak15" unique_id=1877182450]
-shape = SubResource("Box_InteractStopkontak")
 
 [node name="PintuAwal_TerkunciPermanen" type="StaticBody3D" parent="Interactables" unique_id=532748688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 4.2)
 collision_layer = 5
+script = ExtResource("12_7uq0w")
+TerkunciPermanen = true
 
 [node name="ModelPintu" parent="Interactables/PintuAwal_TerkunciPermanen" unique_id=57330983 instance=ExtResource("11_pintu")]
 transform = Transform3D(-3.292, 0, 0, 0, 2.278, 0, 0, 0, -2.245, -0.8, 0, 0.2)
@@ -1117,12 +1116,10 @@ shape = SubResource("Box_PintuCol")
 [node name="PintuAkhir_Perpustakaan" type="StaticBody3D" parent="Interactables" unique_id=675683651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 4.2)
 collision_layer = 5
+script = ExtResource("12_7uq0w")
 
 [node name="ModelPintu" parent="Interactables/PintuAkhir_Perpustakaan" unique_id=2038312725 instance=ExtResource("11_pintu")]
 transform = Transform3D(-3.292, 0, 0, 0, 2.278, 0, 0, 0, -2.245, -0.8, 0, 0.2)
-
-[node name="door" parent="Interactables/PintuAkhir_Perpustakaan/ModelPintu" index="2" unique_id=1561330120]
-transform = Transform3D(-6.408089e-08, 0, 0.682, 0, 1, 0, -1.466, 0, -2.9811165e-08, -0.072, 0, 0.023)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/PintuAkhir_Perpustakaan" unique_id=470299860]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.1)
