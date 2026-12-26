@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" uid="uid://b0nivvdrexc22" path="res://assets/eksternal/doorway.glb" id="1_doorway"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kusen_samping"]
+size = Vector3(0.1, 2.3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kusen_atas"]
+size = Vector3(1.6, 0.12, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_daun_pintu"]
+size = Vector3(0.14, 2.24, 1.41)
+
+[node name="PintuKelas" type="StaticBody3D"]
+collision_layer = 1
+
+[node name="Model" parent="." instance=ExtResource("1_doorway")]
+transform = Transform3D(3.292, 0, 0, 0, 2.278, 0, 0, 0, 2.245, 0, 0, 0)
+
+[node name="door" parent="Model" index="2"]
+transform = Transform3D(0, 0, 0.682, 0, 1, 0, -1.4664, 0, 0, -0.0725, 0, 0.0232)
+
+[node name="ColKusenKanan" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 1.15, 0.1)
+shape = SubResource("BoxShape3D_kusen_samping")
+
+[node name="ColKusenKiri" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.15, 0.1)
+shape = SubResource("BoxShape3D_kusen_samping")
+
+[node name="ColKusenAtas" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 2.24, 0.1)
+shape = SubResource("BoxShape3D_kusen_atas")
+
+[node name="ColDaunPintu" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14, 1.12, 0.85)
+shape = SubResource("BoxShape3D_daun_pintu")
+
+[editable path="Model"]
