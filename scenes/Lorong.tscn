@@ -37,21 +37,21 @@ size = Vector3(1.1, 0.9, 1.1)
 [node name="Lorong" type="Node3D" unique_id=1759275780]
 
 [node name="DindingBelakangKiri" type="CSGBox3D" parent="." unique_id=1147850678]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 1.7, -2.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 1.7, -2.7)
 use_collision = true
-size = Vector3(5.5, 3.4, 0.2)
+size = Vector3(55.5, 3.4, 0.2)
 material = SubResource("StandardMaterial3D_dinding_krem")
 
-[node name="AmbangPintuPerpusAwal" type="CSGBox3D" parent="." unique_id=1534846562]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 2.85, -2.7)
+[node name="AmbangPintuPerpus" type="CSGBox3D" parent="." unique_id=1534846562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.4, 2.85, -2.7)
 use_collision = true
 size = Vector3(1.6, 1.1, 0.2)
 material = SubResource("StandardMaterial3D_dinding_krem")
 
-[node name="DindingBelakangTengah" type="CSGBox3D" parent="." unique_id=643480527]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.95, 1.7, -2.7)
+[node name="DindingBelakangKanan" type="CSGBox3D" parent="." unique_id=643480527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.95, 1.7, -2.7)
 use_collision = true
-size = Vector3(55.5, 3.4, 0.2)
+size = Vector3(5.5, 3.4, 0.2)
 material = SubResource("StandardMaterial3D_dinding_krem")
 
 [node name="DindingUjungKiri" type="CSGBox3D" parent="." unique_id=1888026665]
@@ -153,23 +153,23 @@ size = Vector3(62, 0.008, 2.2)
 material = SubResource("Mat_LantaiLorong")
 
 [node name="PlintBelakangKiri" type="CSGBox3D" parent="." unique_id=1303105412]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 0.06, -2.585)
-size = Vector3(5.4, 0.12, 0.03)
-material = SubResource("Mat_PlintAbu")
-
-[node name="ListBelakangKiri" type="CSGBox3D" parent="." unique_id=748939443]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.15, 1.05, -2.5875)
-size = Vector3(5.4, 0.08, 0.025)
-material = SubResource("Mat_PlintAbu")
-
-[node name="PlintBelakangTengah" type="CSGBox3D" parent="." unique_id=371585602]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.95, 0.06, -2.585)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 0.06, -2.585)
 size = Vector3(55.4, 0.12, 0.03)
 material = SubResource("Mat_PlintAbu")
 
-[node name="ListBelakangTengah" type="CSGBox3D" parent="." unique_id=2001005009]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.95, 1.05, -2.5875)
+[node name="ListBelakangKiri" type="CSGBox3D" parent="." unique_id=748939443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.85, 1.05, -2.5875)
 size = Vector3(55.4, 0.08, 0.025)
+material = SubResource("Mat_PlintAbu")
+
+[node name="PlintBelakangKanan" type="CSGBox3D" parent="." unique_id=371585602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.95, 0.06, -2.585)
+size = Vector3(5.4, 0.12, 0.03)
+material = SubResource("Mat_PlintAbu")
+
+[node name="ListBelakangKanan" type="CSGBox3D" parent="." unique_id=2001005009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.95, 1.05, -2.5875)
+size = Vector3(5.4, 0.08, 0.025)
 material = SubResource("Mat_PlintAbu")
 
 [node name="PlintDepanKiri" type="CSGBox3D" parent="." unique_id=747425921]
@@ -699,7 +699,6 @@ PanahKeKiri = true
 [node name="PapanArah_RuangBelajar" parent="PapanArah" unique_id=1800000506 instance=ExtResource("12_papan_arah")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0.01, -2.25)
 TeksTujuan = "PERPUS"
-PanahKeKiri = true
 
 [node name="DaftarNpc" type="Node3D" parent="."]
 
