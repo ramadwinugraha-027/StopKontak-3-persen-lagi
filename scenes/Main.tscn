@@ -65,7 +65,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.8, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.2, 0, 0)
 
 [node name="RuangBelajar" parent="." unique_id=1606548885 instance=ExtResource("14_ruang_belajar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0, -7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.379698, 0.10950136, -7.007637)
 
 [node name="Player" parent="." unique_id=1800000401 instance=ExtResource("11_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 0.05, 7.8)
