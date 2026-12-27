@@ -113,7 +113,7 @@ public partial class GameManager : Node
 		if (!_sudahPeringatanKritis && ApakahBateraiKritis)
 		{
 			_sudahPeringatanKritis = true;
-			TampilkanPesan("PERINGATAN: Baterai HP kritis (di bawah 1%)! Segera cari stopkontak!");
+			TampilkanPesan("PERINGATAN: Baterai laptop kritis (di bawah 1%)! Segera cari stopkontak!");
 		}
 
 		// Jika baterai habis (0%), picu kondisi kalah
@@ -233,11 +233,11 @@ public partial class GameManager : Node
 		GetTree().Paused = false;
 		Input.MouseMode = Input.MouseModeEnum.Visible;
 
-		TampilkanPesan("BERHASIL! HP sedang mengisi daya — kamu MENANG!");
+		TampilkanPesan("BERHASIL! Laptop sedang mengisi daya — kamu MENANG!");
 		EmitSignal(SignalName.PermainanMenang);
 	}
 
-	// Dipanggil otomatis saat baterai HP mencapai 0%
+	// Dipanggil otomatis saat baterai laptop mencapai 0%
 	public void PicuKalah()
 	{
 		if (PermainanSelesai)
@@ -251,7 +251,7 @@ public partial class GameManager : Node
 		GetTree().Paused = false;
 		Input.MouseMode = Input.MouseModeEnum.Visible;
 
-		TampilkanPesan("Baterai HP habis (0%)! Kamu gagal mengumpulkan tugas tepat waktu.");
+		TampilkanPesan("Baterai laptop habis (0%)! Kamu gagal mengumpulkan tugas tepat waktu.");
 		EmitSignal(SignalName.BateraiBerubah, 0f, true);
 		EmitSignal(SignalName.PermainanKalah);
 	}

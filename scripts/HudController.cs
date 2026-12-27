@@ -154,7 +154,7 @@ public partial class HudController : CanvasLayer
 		BangunOverlayAkhir(wadahUtama);
 	}
 
-	// Panel kiri atas: Baterai HP
+	// Panel kiri atas: Baterai Laptop
 	private void BangunPanelBaterai(Control wadahUtama)
 	{
 		PanelContainer panelBaterai = BuatKartu(out _gayaPanelBaterai);
@@ -170,7 +170,7 @@ public partial class HudController : CanvasLayer
 		barisJudulBaterai.AddThemeConstantOverride("separation", 10);
 		isiBaterai.AddChild(barisJudulBaterai);
 
-		Label judulBaterai = BuatLabel("BATERAI HP", 13, _warnaTeksRedup);
+		Label judulBaterai = BuatLabel("BATERAI LAPTOP", 13, _warnaTeksRedup);
 		barisJudulBaterai.AddChild(judulBaterai);
 
 		_labelBaterai = BuatLabel("3.0%", 20, _warnaTeksUtama);
@@ -678,13 +678,13 @@ public partial class HudController : CanvasLayer
 
 		if (menang)
 		{
-			_labelJudulAkhir.Text = "MISI SELESAI — HP TERISI DAYA!";
+			_labelJudulAkhir.Text = "MISI SELESAI — LAPTOP TERISI DAYA!";
 			_labelJudulAkhir.AddThemeColorOverride("font_color", _warnaHijau);
 			_labelSubAkhir.Text = "Kamu berhasil menemukan stopkontak aktif tepat waktu.";
 		}
 		else
 		{
-			_labelJudulAkhir.Text = "GAME OVER — BATERAI HP HABIS (0%)";
+			_labelJudulAkhir.Text = "GAME OVER — BATERAI LAPTOP HABIS (0%)";
 			_labelJudulAkhir.AddThemeColorOverride("font_color", _warnaMerah);
 			_labelSubAkhir.Text = "Baterai keburu habis sebelum tugas sempat dikumpulkan.";
 		}
