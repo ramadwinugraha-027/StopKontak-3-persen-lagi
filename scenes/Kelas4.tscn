@@ -535,11 +535,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 shape = SubResource("BoxShape3D_fo3ef")
 
 [node name="Stopkontak07" parent="RuangKelas" unique_id=529936040 instance=ExtResource("4_y8nyt")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.605, 0.45, 3.8)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.605, 0.95, 3.8)
 script = ExtResource("8_oy2uq")
 
 [node name="Stopkontak08" parent="RuangKelas" unique_id=466053576 instance=ExtResource("4_y8nyt")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.5, 0.45, 8.995)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.5, 0.95, 8.995)
 script = ExtResource("8_oy2uq")
 
 [node name="RakBuku1" parent="RuangKelas" unique_id=773923675 instance=ExtResource("5_oy2uq")]

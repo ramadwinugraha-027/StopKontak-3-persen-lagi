@@ -11,6 +11,9 @@ public partial class Stopkontak : Node3D
 	// Opsional: arahkan ke node Charger (khusus untuk Stopkontak 15)
 	[Export] public NodePath PathCharger;
 
+	// Opsional: isi jika ingin menentukan nama area secara manual (kosongkan untuk deteksi otomatis)
+	[Export] public string NamaArea = "";
+
 	// Menandai apakah stopkontak ini sudah pernah diperiksa agar tidak dihitung 2 kali
 	public bool SudahDiperiksa { get; private set; } = false;
 
@@ -39,7 +42,8 @@ public partial class Stopkontak : Node3D
 		areaKlik.CollisionMask = 0;
 
 		CollisionShape3D bentuk = new CollisionShape3D();
-		bentuk.Shape = new BoxShape3D { Size = new Vector3(0.45f, 0.45f, 0.35f) };
+		bentuk.Position = new Vector3(0f, 0.45f, 0f);
+		bentuk.Shape = new BoxShape3D { Size = new Vector3(0.75f, 1.85f, 0.70f) };
 
 		areaKlik.AddChild(bentuk);
 		AddChild(areaKlik);
@@ -81,8 +85,28 @@ public partial class Stopkontak : Node3D
 			return;
 		}
 
-		// Tandai sudah diperiksa, lalu laporkan ke GameManager
+		// Tandai sudah diperiksa, lalu laporkan ke GameManager beserta nama ruangannya
 		SudahDiperiksa = true;
-		GameManager.Instance.CatatStopkontakMati(HitungKeProgres);
+		GameManager.Instance.CatatStopkontakMati(HitungKeProgres, AmbilNamaArea());
+	}
+
+	private string AmbilNamaArea()
+	{
+		if (!string.IsNullOrEmpty(NamaArea))
+			return NamaArea;
+
+		Node induk = GetParent();
+		while (induk != null)
+		{
+			string nama = induk.Name.ToString();
+			foreach (string area in GameManager.UrutanArea)
+			{
+				if (nama == area)
+					return area;
+			}
+			induk = induk.GetParent();
+		}
+
+		return "";
 	}
 }

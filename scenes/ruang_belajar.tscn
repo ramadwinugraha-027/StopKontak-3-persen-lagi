@@ -2612,7 +2612,7 @@ shape = SubResource("Box_PlantCol")
 [node name="Interactables" type="Node3D" parent="." unique_id=1844001645]
 
 [node name="Stopkontak14" type="Node3D" parent="Interactables" unique_id=261438962]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.4, 0.45, 4.09)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.4, 0.95, 4.09)
 script = ExtResource("10_sdka0")
 HitungKeProgres = false
 

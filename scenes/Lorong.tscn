@@ -488,15 +488,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("Box_LemariCol")
 
 [node name="Stopkontak04" parent="." unique_id=593022580 instance=ExtResource("4_stopkontak")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.5, 0.45, 1.195)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.5, 0.95, 1.195)
 script = ExtResource("5_cvmbd")
 
 [node name="StopkontakLorong1" parent="." unique_id=1146794375 instance=ExtResource("4_stopkontak")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.45, -2.595)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.95, -2.595)
 script = ExtResource("5_cvmbd")
 
 [node name="StopkontakLorong2" parent="." unique_id=1584689377 instance=ExtResource("4_stopkontak")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.1, 0.45, 1.195)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.1, 0.95, 1.195)
 script = ExtResource("5_cvmbd")
 
 [node name="KardusLorong1" parent="." unique_id=876706965 instance=ExtResource("8_kardus")]

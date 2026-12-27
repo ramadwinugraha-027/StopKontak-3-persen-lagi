@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/Opening.cs" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/textures/opening/opening_01.jpg" id="2_img1"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/opening/opening_04.jpg" id="5_img4"]
 [ext_resource type="Texture2D" path="res://assets/textures/opening/opening_05.jpg" id="6_img5"]
 [ext_resource type="Texture2D" path="res://assets/textures/opening/opening_06.jpg" id="7_img6"]
+[ext_resource type="AudioStream" path="res://assets/audio/monkeys_spinning_monkeys.mp3" id="8_bgm"]
 
 [node name="Opening" type="Control"]
 layout_mode = 3
@@ -56,3 +57,8 @@ theme_override_font_sizes/font_size = 20
 text = "Memuat ruang kelas..."
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="BgmOpening" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_bgm")
+volume_db = -6.0
+autoplay = true

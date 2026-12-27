@@ -1,4 +1,5 @@
 using Godot;
+using System.Collections.Generic;
 
 public partial class GameManager : Node
 {
@@ -19,6 +20,20 @@ public partial class GameManager : Node
 	public int TargetStopkontak { get; private set; } = 13;
 	public int JumlahStopkontakDiperiksa { get; private set; } = 0;
 
+	public static readonly string[] UrutanArea = { "Kelas1", "Kelas2", "Kelas3", "Kelas4", "Kelas5", "Lorong" };
+
+	private readonly Dictionary<string, int> _targetPerArea = new()
+	{
+		{ "Kelas1", 2 },
+		{ "Kelas2", 2 },
+		{ "Kelas3", 2 },
+		{ "Kelas4", 2 },
+		{ "Kelas5", 2 },
+		{ "Lorong", 3 },
+	};
+
+	private readonly Dictionary<string, int> _progresPerArea = new();
+
 	// Status permainan
 	public bool ApakahPintuPerpusTerbuka { get; private set; } = false;
 	public bool PermainanAktif { get; private set; } = false;
@@ -28,6 +43,7 @@ public partial class GameManager : Node
 
 	private bool _sudahPeringatanKritis = false;
 	private float _bateraiTerakhirDicetak = 3.0f;
+	private float _waktuUpdateHudBaterai = 0f;
 
 	// Sinyal untuk memberi kabar ke Pintu, HUD, dan Audio setiap ada perubahan
 	[Signal]
@@ -77,7 +93,14 @@ public partial class GameManager : Node
 		float pengali = SedangBerlari ? PengaliLari : 1.0f;
 
 		BateraiSekarang = Mathf.Max(0f, BateraiSekarang - lajuDasar * pengali * (float)delta);
-		EmitSignal(SignalName.BateraiBerubah, BateraiSekarang, ApakahBateraiKritis);
+
+		// Kirim pembaruan HUD secara berkala agar tidak membanjiri sinyal tiap frame
+		_waktuUpdateHudBaterai += (float)delta;
+		if (_waktuUpdateHudBaterai >= 0.15f || (!_sudahPeringatanKritis && ApakahBateraiKritis) || BateraiSekarang <= 0f)
+		{
+			_waktuUpdateHudBaterai = 0f;
+			EmitSignal(SignalName.BateraiBerubah, BateraiSekarang, ApakahBateraiKritis);
+		}
 
 		// Cetak log singkat ke Output setiap baterai turun 0.5% agar mudah diuji
 		if (_bateraiTerakhirDicetak - BateraiSekarang >= 0.5f && BateraiSekarang > 0f)
@@ -138,7 +161,7 @@ public partial class GameManager : Node
 	}
 
 	// Dipanggil saat pemain memeriksa 1 stopkontak mati yang belum pernah diperiksa
-	public void CatatStopkontakMati(bool hitungKeProgres = true)
+	public void CatatStopkontakMati(bool hitungKeProgres = true, string namaArea = "")
 	{
 		if (PermainanSelesai)
 			return;
@@ -153,6 +176,12 @@ public partial class GameManager : Node
 		if (JumlahStopkontakDiperiksa < TargetStopkontak)
 		{
 			JumlahStopkontakDiperiksa++;
+			if (!string.IsNullOrEmpty(namaArea) && _targetPerArea.TryGetValue(namaArea, out int targetArea))
+			{
+				int sekarang = _progresPerArea.GetValueOrDefault(namaArea, 0);
+				_progresPerArea[namaArea] = Mathf.Min(targetArea, sekarang + 1);
+			}
+
 			EmitSignal(SignalName.ProgresBerubah, JumlahStopkontakDiperiksa, TargetStopkontak);
 			TampilkanPesan($"Stopkontak mati! Progres: {JumlahStopkontakDiperiksa}/{TargetStopkontak}");
 
@@ -164,6 +193,18 @@ public partial class GameManager : Node
 				TampilkanPesan("Semua 13 stopkontak sudah diperiksa! Pintu Perpustakaan kini terbuka!");
 			}
 		}
+	}
+
+	public int AmbilProgresArea(string namaArea) => _progresPerArea.GetValueOrDefault(namaArea, 0);
+
+	public int AmbilTargetArea(string namaArea) => _targetPerArea.GetValueOrDefault(namaArea, 0);
+
+	public float HitungSisaWaktuDetik()
+	{
+		if (BateraiAwal <= 0f)
+			return 0f;
+
+		return Mathf.Max(0f, (BateraiSekarang / BateraiAwal) * DurasiBateraiDetik);
 	}
 
 	// Menghitung berapa stopkontak lagi yang belum diperiksa
@@ -219,6 +260,9 @@ public partial class GameManager : Node
 	public void ResetPermainan()
 	{
 		JumlahStopkontakDiperiksa = 0;
+		foreach (string area in UrutanArea)
+			_progresPerArea[area] = 0;
+
 		ApakahPintuPerpusTerbuka = false;
 		PermainanSelesai = false;
 		SedangPause = false;
@@ -226,6 +270,7 @@ public partial class GameManager : Node
 		BateraiSekarang = BateraiAwal;
 		_sudahPeringatanKritis = false;
 		_bateraiTerakhirDicetak = BateraiAwal;
+		_waktuUpdateHudBaterai = 0f;
 		GetTree().Paused = false;
 
 		EmitSignal(SignalName.ProgresBerubah, JumlahStopkontakDiperiksa, TargetStopkontak);

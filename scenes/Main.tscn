@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/Lorong.tscn" id="16_lorong"]
 [ext_resource type="PackedScene" path="res://scenes/Kelas2.tscn" id="17_kelas2"]
 [ext_resource type="PackedScene" path="res://scenes/Kelas3.tscn" id="18_kelas3"]
+[ext_resource type="AudioStream" path="res://assets/audio/run_amok.mp3" id="19_bgm_game"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMat_Senja"]
 sky_top_color = Color(0.24, 0.28, 0.42, 1)
@@ -27,7 +28,7 @@ ambient_light_source = 2
 ambient_light_color = Color(0.45, 0.4, 0.42, 1)
 ambient_light_energy = 0.45
 tonemap_mode = 2
-glow_enabled = true
+glow_enabled = false
 glow_intensity = 0.45
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qnwvq"]
@@ -50,7 +51,7 @@ environment = SubResource("Environment_8i3ij")
 transform = Transform3D(0.8192, 0.3532, -0.452, 0, 0.788, 0.6157, 0.5736, -0.5044, 0.6455, 0, 12, 0)
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 0.55
-shadow_enabled = true
+shadow_enabled = false
 
 [node name="Lantai" type="CSGBox3D" parent="." unique_id=841382434]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, -0.1, -1.05)
@@ -65,10 +66,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.8, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.2, 0, 0)
 
 [node name="RuangBelajar" parent="." unique_id=1606548885 instance=ExtResource("14_ruang_belajar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.379698, 0.10950136, -7.007637)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0, -7)
 
 [node name="Player" parent="." unique_id=1800000401 instance=ExtResource("11_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 0.05, 7.8)
 
 [node name="HUD" parent="." unique_id=545375942 instance=ExtResource("9_lhr70")]
 script = ExtResource("10_wp0k4")
+
+[node name="BgmGame" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_bgm_game")
+volume_db = -8.0
+autoplay = true

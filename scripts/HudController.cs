@@ -1,15 +1,29 @@
 using Godot;
+using System.Collections.Generic;
 
 public partial class HudController : CanvasLayer
 {
 	private Label _labelBaterai;
+	private Label _labelWaktu;
 	private Label _labelKritis;
 	private ProgressBar _barBaterai;
 	private StyleBoxFlat _gayaIsiBar;
 	private StyleBoxFlat _gayaPanelBaterai;
 
 	private Label _labelProgres;
+	private GridContainer _wadahChecklist;
+	private readonly Dictionary<string, (string LabelTampil, Label Node)> _checklistArea = new();
 	private Label _labelTujuan;
+
+	private static readonly (string Kunci, string Nama)[] _urutanTampilArea =
+	{
+		("Kelas1", "Kelas 1"),
+		("Kelas4", "Kelas 4"),
+		("Kelas2", "Kelas 2"),
+		("Kelas5", "Kelas 5"),
+		("Kelas3", "Aula"),
+		("Lorong", "Lorong"),
+	};
 
 	private Panel _titikBidik;
 	private StyleBoxFlat _gayaTitikBidik;
@@ -25,6 +39,10 @@ public partial class HudController : CanvasLayer
 	private bool _sedangKritis = false;
 	private float _waktuKedip = 0f;
 	private float _sisaWaktuNotif = 0f;
+	private string _teksBateraiTerakhir = "";
+	private int _detikWaktuTerakhir = -1;
+	private int _tingkatWarnaTerakhir = -1;
+	private bool _kritisTerakhir = false;
 
 	// Palet warna hangat senja agar menyatu dengan tema ruangan
 	private readonly Color _warnaPanel = new Color(0.11f, 0.10f, 0.13f, 0.80f);
@@ -147,33 +165,48 @@ public partial class HudController : CanvasLayer
 		_barBaterai.AddThemeStyleboxOverride("fill", _gayaIsiBar);
 		isiBaterai.AddChild(_barBaterai);
 
+		_labelWaktu = BuatLabel("Sisa waktu ~ 04:00", 13, _warnaTeksRedup);
+		isiBaterai.AddChild(_labelWaktu);
+
 		_labelKritis = BuatLabel("BATERAI KRITIS! Segera cari stopkontak!", 12, _warnaMerah);
 		_labelKritis.Visible = false;
 		isiBaterai.AddChild(_labelKritis);
 	}
 
-	// Panel kanan atas: Progres stopkontak & tujuan permainan
+	// Panel kanan atas: Progres stopkontak, checklist ruangan, & tujuan permainan
 	private void BangunPanelProgres(Control wadahUtama)
 	{
 		PanelContainer panelProgres = BuatKartu(out _);
 		panelProgres.SetAnchorsPreset(Control.LayoutPreset.TopRight);
 		panelProgres.GrowHorizontal = Control.GrowDirection.Begin;
-		panelProgres.OffsetLeft = -330f;
 		panelProgres.OffsetRight = -22f;
 		panelProgres.OffsetTop = 20f;
 		wadahUtama.AddChild(panelProgres);
 
 		VBoxContainer isiProgres = new VBoxContainer();
-		isiProgres.AddThemeConstantOverride("separation", 5);
+		isiProgres.AddThemeConstantOverride("separation", 6);
 		panelProgres.AddChild(isiProgres);
 
 		_labelProgres = BuatLabel("Stopkontak: 0/13", 18, _warnaTeksUtama);
 		_labelProgres.HorizontalAlignment = HorizontalAlignment.Right;
 		isiProgres.AddChild(_labelProgres);
 
-		_labelTujuan = BuatLabel("Tujuan: Periksa 13 stopkontak di kelas & lorong", 13, _warnaTeksRedup);
+		_wadahChecklist = new GridContainer();
+		_wadahChecklist.Columns = 2;
+		_wadahChecklist.AddThemeConstantOverride("h_separation", 16);
+		_wadahChecklist.AddThemeConstantOverride("v_separation", 3);
+		isiProgres.AddChild(_wadahChecklist);
+
+		foreach (var (kunci, nama) in _urutanTampilArea)
+		{
+			Label item = BuatLabel($"[ ] {nama} (0/2)", 13, _warnaTeksUtama);
+			item.CustomMinimumSize = new Vector2(126f, 0f);
+			_wadahChecklist.AddChild(item);
+			_checklistArea[kunci] = (nama, item);
+		}
+
+		_labelTujuan = BuatLabel("Tujuan: Periksa ruangan yang belum selesai", 13, _warnaTeksRedup);
 		_labelTujuan.HorizontalAlignment = HorizontalAlignment.Right;
-		_labelTujuan.AutowrapMode = TextServer.AutowrapMode.WordSmart;
 		isiProgres.AddChild(_labelTujuan);
 	}
 
@@ -308,50 +341,102 @@ public partial class HudController : CanvasLayer
 
 	private void SaatBateraiBerubah(float bateraiSekarang, bool isKritis)
 	{
-		_labelBaterai.Text = $"{bateraiSekarang:0.0}%";
+		string teksBaru = $"{bateraiSekarang:0.0}%";
+		if (teksBaru != _teksBateraiTerakhir)
+		{
+			_teksBateraiTerakhir = teksBaru;
+			_labelBaterai.Text = teksBaru;
+		}
 		_barBaterai.Value = bateraiSekarang;
 
-		// Ganti warna bar sesuai sisa baterai
-		if (bateraiSekarang < 1.0f)
+		if (GameManager.Instance != null)
 		{
-			_gayaIsiBar.BgColor = _warnaMerah;
-			_labelBaterai.AddThemeColorOverride("font_color", _warnaMerah);
-		}
-		else if (bateraiSekarang < 1.8f)
-		{
-			_gayaIsiBar.BgColor = _warnaKuning;
-			_labelBaterai.AddThemeColorOverride("font_color", _warnaKuning);
-		}
-		else
-		{
-			_gayaIsiBar.BgColor = _warnaHijau;
-			_labelBaterai.AddThemeColorOverride("font_color", _warnaTeksUtama);
+			int totalDetik = Mathf.CeilToInt(GameManager.Instance.HitungSisaWaktuDetik());
+			if (totalDetik != _detikWaktuTerakhir)
+			{
+				_detikWaktuTerakhir = totalDetik;
+				int menit = totalDetik / 60;
+				int detik = totalDetik % 60;
+				_labelWaktu.Text = $"Sisa waktu ~ {menit:00}:{detik:00}";
+			}
 		}
 
+		// Ganti warna bar hanya saat tingkat warna baterai berpindah
+		int tingkatWarna = bateraiSekarang < 1.0f ? 2 : (bateraiSekarang < 1.8f ? 1 : 0);
+		if (tingkatWarna != _tingkatWarnaTerakhir)
+		{
+			_tingkatWarnaTerakhir = tingkatWarna;
+			if (tingkatWarna == 2)
+			{
+				_gayaIsiBar.BgColor = _warnaMerah;
+				_labelBaterai.AddThemeColorOverride("font_color", _warnaMerah);
+				_labelWaktu.AddThemeColorOverride("font_color", _warnaMerah);
+			}
+			else if (tingkatWarna == 1)
+			{
+				_gayaIsiBar.BgColor = _warnaKuning;
+				_labelBaterai.AddThemeColorOverride("font_color", _warnaKuning);
+				_labelWaktu.AddThemeColorOverride("font_color", _warnaKuning);
+			}
+			else
+			{
+				_gayaIsiBar.BgColor = _warnaHijau;
+				_labelBaterai.AddThemeColorOverride("font_color", _warnaTeksUtama);
+				_labelWaktu.AddThemeColorOverride("font_color", _warnaTeksRedup);
+			}
+		}
+
+		bool tampilKritis = isKritis || bateraiSekarang <= 0f;
 		_sedangKritis = isKritis;
-		_labelKritis.Visible = isKritis || bateraiSekarang <= 0f;
+		_labelKritis.Visible = tampilKritis;
 
 		if (!isKritis && bateraiSekarang > 0f)
 		{
 			_waktuKedip = 0f;
-			_gayaPanelBaterai.BorderColor = _warnaGarisNormal;
+			if (_kritisTerakhir)
+				_gayaPanelBaterai.BorderColor = _warnaGarisNormal;
 		}
+		_kritisTerakhir = isKritis;
 	}
 
 	private void SaatProgresBerubah(int jumlahSekarang, int target)
 	{
 		_labelProgres.Text = $"Stopkontak: {jumlahSekarang}/{target}";
+		PerbaruiChecklistArea();
 
 		if (jumlahSekarang < target)
 		{
-			_labelTujuan.Text = $"Tujuan: Periksa {target} stopkontak di kelas & lorong";
+			_wadahChecklist.Visible = true;
+			_labelTujuan.Text = "Tujuan: Periksa ruangan yang belum selesai";
 			_labelTujuan.AddThemeColorOverride("font_color", _warnaTeksRedup);
+		}
+	}
+
+	private void PerbaruiChecklistArea()
+	{
+		if (GameManager.Instance == null)
+			return;
+
+		foreach (var kv in _checklistArea)
+		{
+			int sekarang = GameManager.Instance.AmbilProgresArea(kv.Key);
+			int targetArea = GameManager.Instance.AmbilTargetArea(kv.Key);
+			bool selesai = targetArea > 0 && sekarang >= targetArea;
+
+			Label node = kv.Value.Node;
+			string tanda = selesai ? "[✓]" : "[ ]";
+			node.Text = $"{tanda} {kv.Value.LabelTampil} ({sekarang}/{targetArea})";
+			node.AddThemeColorOverride(
+				"font_color",
+				selesai ? new Color(_warnaHijau.R, _warnaHijau.G, _warnaHijau.B, 0.90f) : _warnaTeksUtama
+			);
 		}
 	}
 
 	private void SaatPintuPerpusTerbuka()
 	{
-		_labelTujuan.Text = "Tujuan: Pintu Perpustakaan terbuka! Cari stopkontak aktif di dalam";
+		_wadahChecklist.Visible = false;
+		_labelTujuan.Text = "Tujuan: Pintu Perpustakaan terbuka (dekat Kelas 5)!";
 		_labelTujuan.AddThemeColorOverride("font_color", _warnaHijau);
 		TampilkanNotifikasi("Pintu Perpustakaan sudah terbuka! Masuk & cari stopkontak aktif!", _warnaHijau, 5.0f);
 	}
