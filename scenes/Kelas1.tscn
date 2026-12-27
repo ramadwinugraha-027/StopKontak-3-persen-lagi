@@ -605,11 +605,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 shape = SubResource("Box_KursiCol")
 
 [node name="Stopkontak01" parent="." unique_id=2078865068 instance=ExtResource("4_stopkontak")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.605, 0.95, 3.8)
+transform = Transform3D(0, 0, -1.8, 0, 1.8, 0, 1.8, 0, 0, -0.605, 0.95, 3.8)
 script = ExtResource("5_cvmbd")
 
 [node name="Stopkontak02" parent="." unique_id=1381990859 instance=ExtResource("4_stopkontak")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.5, 0.95, 8.995)
+transform = Transform3D(-1.8, 0, 0, 0, 1.8, 0, 0, 0, -1.8, -1.5, 0.95, 8.995)
 script = ExtResource("5_cvmbd")
 
 [node name="RakBuku1" parent="." unique_id=1800000201 instance=ExtResource("10_rak_buku")]

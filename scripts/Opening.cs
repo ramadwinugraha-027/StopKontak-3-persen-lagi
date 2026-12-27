@@ -4,24 +4,40 @@ public partial class Opening : Control
 {
 	[Export] public Texture2D[] DaftarGambar = System.Array.Empty<Texture2D>();
 	[Export] public string SceneTujuan = "res://scenes/Main.tscn";
+	[Export] public bool TampilkanKomikSetelahVideo = false;
 
+	private VideoStreamPlayer _videoIntro;
 	private TextureRect _gambarPanel;
 	private Label _labelMuat;
+	private Label _labelLewati;
 	private int _halamanSekarang = 0;
+	private bool _sedangPutarVideo = false;
 	private bool _sedangTransisi = false;
 	private bool _menungguLoad = false;
 	private bool _preloadDimulai = false;
 
 	public override void _Ready()
 	{
+		_videoIntro = GetNodeOrNull<VideoStreamPlayer>("VideoIntro");
 		_gambarPanel = GetNode<TextureRect>("GambarPanel");
 		_labelMuat = GetNodeOrNull<Label>("LabelMuat");
+		_labelLewati = GetNodeOrNull<Label>("LabelLewati");
 
 		// Muat Main.tscn di background sejak opening dimulai agar tidak macet saat pindah scene
 		if (!string.IsNullOrEmpty(SceneTujuan))
 		{
 			Error err = ResourceLoader.LoadThreadedRequest(SceneTujuan, useSubThreads: false);
 			_preloadDimulai = err == Error.Ok;
+		}
+
+		if (_videoIntro != null && _videoIntro.Stream != null)
+		{
+			_sedangPutarVideo = true;
+			_videoIntro.Visible = true;
+			_gambarPanel.Visible = false;
+			_videoIntro.Finished += SaatVideoIntroSelesai;
+			_videoIntro.Play();
+			return;
 		}
 
 		if (DaftarGambar.Length == 0)
@@ -31,6 +47,12 @@ public partial class Opening : Control
 		}
 
 		TampilkanPanel(0, langsung: true);
+	}
+
+	public override void _ExitTree()
+	{
+		if (_videoIntro != null && IsInstanceValid(_videoIntro))
+			_videoIntro.Finished -= SaatVideoIntroSelesai;
 	}
 
 	public override void _Process(double delta)
@@ -46,8 +68,35 @@ public partial class Opening : Control
 		if (@event.IsActionPressed("jump"))
 		{
 			GetViewport().SetInputAsHandled();
+			if (_sedangPutarVideo)
+			{
+				SaatVideoIntroSelesai();
+				return;
+			}
 			LanjutKePanelBerikutnya();
 		}
+	}
+
+	private void SaatVideoIntroSelesai()
+	{
+		if (!_sedangPutarVideo)
+			return;
+
+		_sedangPutarVideo = false;
+		if (_videoIntro != null)
+		{
+			_videoIntro.Stop();
+			_videoIntro.Visible = false;
+		}
+
+		if (TampilkanKomikSetelahVideo && DaftarGambar.Length > 0)
+		{
+			_gambarPanel.Visible = true;
+			TampilkanPanel(0, langsung: true);
+			return;
+		}
+
+		MasukKeGame();
 	}
 
 	private void LanjutKePanelBerikutnya()
@@ -90,6 +139,21 @@ public partial class Opening : Control
 	{
 		if (_sedangTransisi || _menungguLoad)
 			return;
+
+		if (_labelLewati != null)
+			_labelLewati.Visible = false;
+
+		if (!_gambarPanel.Visible)
+		{
+			_menungguLoad = true;
+			if (_labelMuat != null && _preloadDimulai &&
+				ResourceLoader.LoadThreadedGetStatus(SceneTujuan) == ResourceLoader.ThreadLoadStatus.InProgress)
+			{
+				_labelMuat.Visible = true;
+			}
+			CobaPindahKeGame();
+			return;
+		}
 
 		_sedangTransisi = true;
 		Tween tweenKeluar = CreateTween();

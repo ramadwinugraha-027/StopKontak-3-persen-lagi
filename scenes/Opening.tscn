@@ -1,15 +1,16 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://dd8wde0dcd81u"]
 
-[ext_resource type="Script" path="res://scripts/Opening.cs" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/textures/opening/opening_01.jpg" id="2_img1"]
-[ext_resource type="Texture2D" path="res://assets/textures/opening/opening_02.jpg" id="3_img2"]
-[ext_resource type="Texture2D" path="res://assets/textures/opening/opening_03.jpg" id="4_img3"]
-[ext_resource type="Texture2D" path="res://assets/textures/opening/opening_04.jpg" id="5_img4"]
-[ext_resource type="Texture2D" path="res://assets/textures/opening/opening_05.jpg" id="6_img5"]
-[ext_resource type="Texture2D" path="res://assets/textures/opening/opening_06.jpg" id="7_img6"]
-[ext_resource type="AudioStream" path="res://assets/audio/monkeys_spinning_monkeys.mp3" id="8_bgm"]
+[ext_resource type="Script" uid="uid://1cpcwvkrxcxr" path="res://scripts/Opening.cs" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dk0yxdr3b8um8" path="res://assets/textures/opening/opening_01.jpg" id="2_img1"]
+[ext_resource type="Texture2D" uid="uid://hablk3i61dy3" path="res://assets/textures/opening/opening_02.jpg" id="3_img2"]
+[ext_resource type="Texture2D" uid="uid://13lwflsy2i8x" path="res://assets/textures/opening/opening_03.jpg" id="4_img3"]
+[ext_resource type="Texture2D" uid="uid://b3lxjhsdfrav" path="res://assets/textures/opening/opening_04.jpg" id="5_img4"]
+[ext_resource type="Texture2D" uid="uid://dcbanmnu77w4p" path="res://assets/textures/opening/opening_05.jpg" id="6_img5"]
+[ext_resource type="Texture2D" uid="uid://dredkl06usgnr" path="res://assets/textures/opening/opening_06.jpg" id="7_img6"]
+[ext_resource type="AudioStream" uid="uid://d0rysmos0p0i5" path="res://assets/audio/monkeys_spinning_monkeys.mp3" id="8_bgm"]
+[ext_resource type="VideoStream" uid="uid://cyk4h8okyp1th" path="res://assets/video/intro.ogv" id="9_video_intro"]
 
-[node name="Opening" type="Control"]
+[node name="Opening" type="Control" unique_id=1554683032]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,9 +18,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
-DaftarGambar = Array[Texture2D]([ExtResource("2_img1"), ExtResource("3_img2"), ExtResource("4_img3"), ExtResource("5_img4"), ExtResource("6_img5"), ExtResource("7_img6")])
+DaftarGambar = [ExtResource("2_img1"), ExtResource("3_img2"), ExtResource("4_img3"), ExtResource("5_img4"), ExtResource("6_img5"), ExtResource("7_img6")]
 
-[node name="LatarBelakang" type="ColorRect" parent="."]
+[node name="LatarBelakang" type="ColorRect" parent="." unique_id=2055398624]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,7 +29,17 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.06, 0.06, 0.08, 1)
 
-[node name="GambarPanel" type="TextureRect" parent="."]
+[node name="VideoIntro" type="VideoStreamPlayer" parent="." unique_id=182958121]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("9_video_intro")
+expand = true
+
+[node name="GambarPanel" type="TextureRect" parent="." unique_id=1504948809]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,7 +49,7 @@ grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="LabelMuat" type="Label" parent="."]
+[node name="LabelMuat" type="Label" parent="." unique_id=2061358065]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -58,7 +69,29 @@ text = "Memuat ruang kelas..."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BgmOpening" type="AudioStreamPlayer" parent="."]
+[node name="LabelLewati" type="Label" parent="." unique_id=657658729]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -44.0
+offset_right = -24.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.96, 0.78)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 16
+text = "Tekan [Spasi] untuk melewati"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BgmOpening" type="AudioStreamPlayer" parent="." unique_id=1999974216]
 stream = ExtResource("8_bgm")
 volume_db = -6.0
 autoplay = true

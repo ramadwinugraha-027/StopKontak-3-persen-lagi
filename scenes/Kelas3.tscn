@@ -557,9 +557,9 @@ light_energy = 1.4
 omni_range = 14.0
 
 [node name="StopkontakKelas3_A" parent="." unique_id=1800000174 instance=ExtResource("4_stopkontak")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 16, 0.95, 8.995)
+transform = Transform3D(-1.8, 0, 0, 0, 1.8, 0, 0, 0, -1.8, 16, 0.95, 8.995)
 script = ExtResource("5_cvmbd")
 
 [node name="StopkontakKelas3_Panggung" parent="." unique_id=1800000176 instance=ExtResource("4_stopkontak")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.005, 1.25, 2.5)
+transform = Transform3D(0, 0, 1.8, 0, 1.8, 0, -1.8, 0, 0, 12.005, 1.25, 2.5)
 script = ExtResource("5_cvmbd")

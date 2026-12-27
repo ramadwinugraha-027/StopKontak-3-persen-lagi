@@ -34,6 +34,15 @@ public partial class HudController : CanvasLayer
 	private StyleBoxFlat _gayaPanelNotif;
 	private Label _labelNotif;
 
+	private Control _wadahHudBermain;
+	private Control _overlayPause;
+	private Control _overlayAkhir;
+	private VideoStreamPlayer _videoAkhir;
+	private Label _labelSkipAkhir;
+	private PanelContainer _panelAkhir;
+	private Label _labelJudulAkhir;
+	private Label _labelSubAkhir;
+
 	private InteraksiPlayer _interaksiPlayer;
 
 	private bool _sedangKritis = false;
@@ -70,10 +79,26 @@ public partial class HudController : CanvasLayer
 			GameManager.Instance.ProgresBerubah -= SaatProgresBerubah;
 			GameManager.Instance.PintuPerpustakaanTerbuka -= SaatPintuPerpusTerbuka;
 			GameManager.Instance.PesanMuncul -= SaatPesanMuncul;
+			GameManager.Instance.StatusPauseBerubah -= SaatStatusPauseBerubah;
+			GameManager.Instance.PermainanMenang -= SaatPermainanMenang;
+			GameManager.Instance.PermainanKalah -= SaatPermainanKalah;
 		}
+
+		if (_videoAkhir != null && IsInstanceValid(_videoAkhir))
+			_videoAkhir.Finished -= TampilkanPanelAkhir;
 
 		if (_interaksiPlayer != null && IsInstanceValid(_interaksiPlayer))
 			_interaksiPlayer.PetunjukBerubah -= SaatPetunjukBerubah;
+	}
+
+	public override void _Input(InputEvent @event)
+	{
+		if (_overlayAkhir != null && _overlayAkhir.Visible && _panelAkhir != null && !_panelAkhir.Visible && @event.IsActionPressed("jump"))
+		{
+			GetViewport().SetInputAsHandled();
+			_videoAkhir?.Stop();
+			TampilkanPanelAkhir();
+		}
 	}
 
 	public override void _Process(double delta)
@@ -116,10 +141,17 @@ public partial class HudController : CanvasLayer
 		wadahUtama.MouseFilter = Control.MouseFilterEnum.Ignore;
 		AddChild(wadahUtama);
 
-		BangunPanelBaterai(wadahUtama);
-		BangunPanelProgres(wadahUtama);
-		BangunCrosshairDanPetunjuk(wadahUtama);
-		BangunBannerNotifikasi(wadahUtama);
+		_wadahHudBermain = new Control();
+		_wadahHudBermain.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		_wadahHudBermain.MouseFilter = Control.MouseFilterEnum.Ignore;
+		wadahUtama.AddChild(_wadahHudBermain);
+
+		BangunPanelBaterai(_wadahHudBermain);
+		BangunPanelProgres(_wadahHudBermain);
+		BangunCrosshairDanPetunjuk(_wadahHudBermain);
+		BangunBannerNotifikasi(_wadahHudBermain);
+		BangunOverlayPause(wadahUtama);
+		BangunOverlayAkhir(wadahUtama);
 	}
 
 	// Panel kiri atas: Baterai HP
@@ -307,6 +339,127 @@ public partial class HudController : CanvasLayer
 		return label;
 	}
 
+	private void BangunOverlayPause(Control wadahUtama)
+	{
+		_overlayPause = new Control();
+		_overlayPause.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		_overlayPause.MouseFilter = Control.MouseFilterEnum.Stop;
+		_overlayPause.Visible = false;
+		wadahUtama.AddChild(_overlayPause);
+
+		ColorRect redup = new ColorRect();
+		redup.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		redup.Color = new Color(0.03f, 0.03f, 0.05f, 0.65f);
+		_overlayPause.AddChild(redup);
+
+		CenterContainer tengah = new CenterContainer();
+		tengah.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		_overlayPause.AddChild(tengah);
+
+		PanelContainer kartu = BuatKartu(out StyleBoxFlat gaya);
+		gaya.ContentMarginLeft = 28;
+		gaya.ContentMarginRight = 28;
+		gaya.ContentMarginTop = 22;
+		gaya.ContentMarginBottom = 22;
+		kartu.MouseFilter = Control.MouseFilterEnum.Stop;
+		tengah.AddChild(kartu);
+
+		VBoxContainer isi = new VBoxContainer();
+		isi.AddThemeConstantOverride("separation", 12);
+		kartu.AddChild(isi);
+
+		Label judul = BuatLabel("PERMAINAN DIJEDA", 22, _warnaTeksUtama);
+		judul.HorizontalAlignment = HorizontalAlignment.Center;
+		isi.AddChild(judul);
+
+		Button btnLanjut = new Button();
+		btnLanjut.Text = "Lanjutkan (Esc)";
+		btnLanjut.CustomMinimumSize = new Vector2(210f, 38f);
+		btnLanjut.Pressed += () => GameManager.Instance?.SetPause(false);
+		isi.AddChild(btnLanjut);
+
+		Button btnUlang = new Button();
+		btnUlang.Text = "Main Lagi";
+		btnUlang.CustomMinimumSize = new Vector2(210f, 38f);
+		btnUlang.Pressed += SaatKlikMainLagi;
+		isi.AddChild(btnUlang);
+	}
+
+	private void BangunOverlayAkhir(Control wadahUtama)
+	{
+		_overlayAkhir = new Control();
+		_overlayAkhir.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		_overlayAkhir.MouseFilter = Control.MouseFilterEnum.Stop;
+		_overlayAkhir.Visible = false;
+		wadahUtama.AddChild(_overlayAkhir);
+
+		ColorRect latar = new ColorRect();
+		latar.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		latar.Color = new Color(0.03f, 0.03f, 0.05f, 1f);
+		_overlayAkhir.AddChild(latar);
+
+		_videoAkhir = new VideoStreamPlayer();
+		_videoAkhir.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		_videoAkhir.Expand = true;
+		_videoAkhir.Finished += TampilkanPanelAkhir;
+		_overlayAkhir.AddChild(_videoAkhir);
+
+		_labelSkipAkhir = BuatLabel("Tekan [Spasi] untuk melewati", 16, new Color(0.95f, 0.95f, 0.96f, 0.80f));
+		_labelSkipAkhir.SetAnchorsPreset(Control.LayoutPreset.BottomRight);
+		_labelSkipAkhir.GrowHorizontal = Control.GrowDirection.Begin;
+		_labelSkipAkhir.GrowVertical = Control.GrowDirection.Begin;
+		_labelSkipAkhir.OffsetRight = -24f;
+		_labelSkipAkhir.OffsetBottom = -18f;
+		_overlayAkhir.AddChild(_labelSkipAkhir);
+
+		CenterContainer wadahTombol = new CenterContainer();
+		wadahTombol.AnchorLeft = 0f;
+		wadahTombol.AnchorRight = 1f;
+		wadahTombol.AnchorTop = 1f;
+		wadahTombol.AnchorBottom = 1f;
+		wadahTombol.OffsetTop = -175f;
+		wadahTombol.OffsetBottom = -28f;
+		_overlayAkhir.AddChild(wadahTombol);
+
+		_panelAkhir = BuatKartu(out StyleBoxFlat gayaAkhir);
+		gayaAkhir.ContentMarginLeft = 26;
+		gayaAkhir.ContentMarginRight = 26;
+		gayaAkhir.ContentMarginTop = 16;
+		gayaAkhir.ContentMarginBottom = 16;
+		_panelAkhir.MouseFilter = Control.MouseFilterEnum.Stop;
+		_panelAkhir.Visible = false;
+		wadahTombol.AddChild(_panelAkhir);
+
+		VBoxContainer isiAkhir = new VBoxContainer();
+		isiAkhir.AddThemeConstantOverride("separation", 10);
+		_panelAkhir.AddChild(isiAkhir);
+
+		_labelJudulAkhir = BuatLabel("", 22, _warnaTeksUtama);
+		_labelJudulAkhir.HorizontalAlignment = HorizontalAlignment.Center;
+		isiAkhir.AddChild(_labelJudulAkhir);
+
+		_labelSubAkhir = BuatLabel("", 14, _warnaTeksRedup);
+		_labelSubAkhir.HorizontalAlignment = HorizontalAlignment.Center;
+		isiAkhir.AddChild(_labelSubAkhir);
+
+		HBoxContainer barisTombol = new HBoxContainer();
+		barisTombol.AddThemeConstantOverride("separation", 14);
+		barisTombol.Alignment = BoxContainer.AlignmentMode.Center;
+		isiAkhir.AddChild(barisTombol);
+
+		Button btnMainLagi = new Button();
+		btnMainLagi.Text = "Main Lagi";
+		btnMainLagi.CustomMinimumSize = new Vector2(140f, 38f);
+		btnMainLagi.Pressed += SaatKlikMainLagi;
+		barisTombol.AddChild(btnMainLagi);
+
+		Button btnKeluar = new Button();
+		btnKeluar.Text = "Keluar";
+		btnKeluar.CustomMinimumSize = new Vector2(120f, 38f);
+		btnKeluar.Pressed += () => GetTree().Quit();
+		barisTombol.AddChild(btnKeluar);
+	}
+
 	private void HubungkanSinyal()
 	{
 		if (GameManager.Instance != null)
@@ -315,6 +468,9 @@ public partial class HudController : CanvasLayer
 			GameManager.Instance.ProgresBerubah += SaatProgresBerubah;
 			GameManager.Instance.PintuPerpustakaanTerbuka += SaatPintuPerpusTerbuka;
 			GameManager.Instance.PesanMuncul += SaatPesanMuncul;
+			GameManager.Instance.StatusPauseBerubah += SaatStatusPauseBerubah;
+			GameManager.Instance.PermainanMenang += SaatPermainanMenang;
+			GameManager.Instance.PermainanKalah += SaatPermainanKalah;
 		}
 
 		// Cari RayInteraksi milik Player secara otomatis untuk membaca teks petunjuk [E]
@@ -486,5 +642,82 @@ public partial class HudController : CanvasLayer
 		_panelNotif.Modulate = Colors.White;
 		_panelNotif.Visible = true;
 		_sisaWaktuNotif = durasi;
+	}
+
+	private void SaatStatusPauseBerubah(bool sedangPause)
+	{
+		if (_overlayPause == null)
+			return;
+
+		if (GameManager.Instance != null && GameManager.Instance.PermainanSelesai)
+		{
+			_overlayPause.Visible = false;
+			return;
+		}
+
+		_overlayPause.Visible = sedangPause;
+	}
+
+	private void SaatPermainanMenang() => MulaiLayarAkhir(menang: true);
+
+	private void SaatPermainanKalah() => MulaiLayarAkhir(menang: false);
+
+	private void MulaiLayarAkhir(bool menang)
+	{
+		if (_overlayPause != null)
+			_overlayPause.Visible = false;
+
+		if (_wadahHudBermain != null)
+			_wadahHudBermain.Visible = false;
+
+		GetTree().CurrentScene?.GetNodeOrNull<AudioStreamPlayer>("BgmGame")?.Stop();
+
+		_overlayAkhir.Visible = true;
+		_panelAkhir.Visible = false;
+		_labelSkipAkhir.Visible = true;
+
+		if (menang)
+		{
+			_labelJudulAkhir.Text = "MISI SELESAI — HP TERISI DAYA!";
+			_labelJudulAkhir.AddThemeColorOverride("font_color", _warnaHijau);
+			_labelSubAkhir.Text = "Kamu berhasil menemukan stopkontak aktif tepat waktu.";
+		}
+		else
+		{
+			_labelJudulAkhir.Text = "GAME OVER — BATERAI HP HABIS (0%)";
+			_labelJudulAkhir.AddThemeColorOverride("font_color", _warnaMerah);
+			_labelSubAkhir.Text = "Baterai keburu habis sebelum tugas sempat dikumpulkan.";
+		}
+
+		string jalurVideo = menang
+			? "res://assets/video/mission_complete.ogv"
+			: "res://assets/video/game_over.ogv";
+		VideoStream video = ResourceLoader.Load<VideoStream>(jalurVideo);
+		if (video != null)
+		{
+			_videoAkhir.Stream = video;
+			_videoAkhir.Visible = true;
+			_videoAkhir.Play();
+		}
+		else
+		{
+			TampilkanPanelAkhir();
+		}
+	}
+
+	private void TampilkanPanelAkhir()
+	{
+		if (_labelSkipAkhir != null)
+			_labelSkipAkhir.Visible = false;
+
+		if (_panelAkhir != null)
+			_panelAkhir.Visible = true;
+	}
+
+	private void SaatKlikMainLagi()
+	{
+		GetTree().Paused = false;
+		GameManager.Instance?.ResetPermainan();
+		GetTree().ReloadCurrentScene();
 	}
 }

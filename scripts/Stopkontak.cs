@@ -41,9 +41,14 @@ public partial class Stopkontak : Node3D
 		areaKlik.CollisionLayer = 4;
 		areaKlik.CollisionMask = 0;
 
+		Vector3 skala = Scale;
+		float sx = Mathf.Max(0.1f, Mathf.Abs(skala.X));
+		float sy = Mathf.Max(0.1f, Mathf.Abs(skala.Y));
+		float sz = Mathf.Max(0.1f, Mathf.Abs(skala.Z));
+
 		CollisionShape3D bentuk = new CollisionShape3D();
-		bentuk.Position = new Vector3(0f, 0.45f, 0f);
-		bentuk.Shape = new BoxShape3D { Size = new Vector3(0.75f, 1.85f, 0.70f) };
+		bentuk.Position = new Vector3(0f, 0.45f / sy, 0f);
+		bentuk.Shape = new BoxShape3D { Size = new Vector3(0.75f / sx, 1.85f / sy, 0.70f / sz) };
 
 		areaKlik.AddChild(bentuk);
 		AddChild(areaKlik);

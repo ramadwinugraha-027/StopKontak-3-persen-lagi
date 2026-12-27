@@ -24,11 +24,15 @@ public partial class PintuPerpustakaan : StaticBody3D
 		// Khusus pintu yang bisa dibuka, dengarkan sinyal dari GameManager saat 13/13 tercapai
 		if (!TerkunciPermanen && GameManager.Instance != null)
 		{
-			if (GameManager.Instance.ApakahPintuPerpusTerbuka)
-				BukaPintuOtomatis();
-			else
-				GameManager.Instance.PintuPerpustakaanTerbuka += BukaPintuOtomatis;
+			GameManager.Instance.PintuPerpustakaanTerbuka += BukaPintuOtomatis;
+			CallDeferred(MethodName.SinkronkanStatusPintu);
 		}
+	}
+
+	private void SinkronkanStatusPintu()
+	{
+		if (!TerkunciPermanen && GameManager.Instance != null && GameManager.Instance.ApakahPintuPerpusTerbuka)
+			BukaPintuOtomatis();
 	}
 
 	public override void _ExitTree()
