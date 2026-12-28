@@ -21,6 +21,10 @@
 albedo_color = Color(0.9, 0.86, 0.76, 1)
 roughness = 0.85
 
+[sub_resource type="StandardMaterial3D" id="Mat_Plafon"]
+albedo_color = Color(0.97, 0.97, 0.98, 1)
+roughness = 0.85
+
 [sub_resource type="StandardMaterial3D" id="Mat_KarpetRapat"]
 albedo_color = Color(0.6745, 0.6549, 0.6196, 1)
 roughness = 0.95
@@ -128,10 +132,9 @@ material = SubResource("Mat_KarpetRapat")
 
 [node name="Plafon" type="CSGBox3D" parent="RuangRapat" unique_id=602565838]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 3.5, 5.2)
-visible = false
 use_collision = true
 size = Vector3(12.6, 0.2, 8)
-material = SubResource("Mat_DindingKrem")
+material = SubResource("Mat_Plafon")
 
 [node name="LampuRapat1" type="OmniLight3D" parent="RuangRapat" unique_id=516653108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8, 2.9, 5.2)

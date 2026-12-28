@@ -18,6 +18,10 @@ albedo_color = Color(0.9, 0.86, 0.76, 1)
 albedo_color = Color(0.42, 0.28, 0.17, 1)
 roughness = 0.65
 
+[sub_resource type="StandardMaterial3D" id="Mat_Plafon"]
+albedo_color = Color(0.97, 0.97, 0.98, 1)
+roughness = 0.85
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_ak5wb"]
 size = Vector3(1.2, 1.5, 0.6)
 
@@ -584,7 +588,6 @@ shape = SubResource("BoxShape3D_lemari")
 
 [node name="Plafon" type="CSGBox3D" parent="RuangKelas" unique_id=2030125077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 3.5, 5.2)
-visible = false
 use_collision = true
 size = Vector3(12.6, 0.2, 8)
-material = SubResource("StandardMaterial3D_el04c")
+material = SubResource("Mat_Plafon")

@@ -29,6 +29,10 @@ roughness = 0.72
 albedo_color = Color(0.9, 0.86, 0.76, 1)
 roughness = 0.85
 
+[sub_resource type="StandardMaterial3D" id="Mat_Plafon"]
+albedo_color = Color(0.97, 0.97, 0.98, 1)
+roughness = 0.85
+
 [sub_resource type="BoxShape3D" id="Box_RakCol"]
 size = Vector3(1.04, 1.66, 0.4)
 
@@ -68,10 +72,9 @@ material = SubResource("Mat_LantaiPerpus")
 
 [node name="Plafon" type="CSGBox3D" parent="Struktur" unique_id=434027378]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
-visible = false
 use_collision = true
 size = Vector3(62.8, 0.2, 8.6)
-material = SubResource("Mat_DindingKrem")
+material = SubResource("Mat_Plafon")
 
 [node name="DindingUjungKiri" type="CSGBox3D" parent="Struktur" unique_id=332233238]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.3, 1.7, 0)
@@ -2644,31 +2647,31 @@ shape = SubResource("Box_PintuCol")
 [node name="LampuPerpus_1" type="OmniLight3D" parent="Pencahayaan" unique_id=341839191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 2.9, 0)
 light_color = Color(1, 0.88, 0.72, 1)
-light_energy = 1.2
+light_energy = 1.55
 omni_range = 14.0
 
 [node name="LampuPerpus_2" type="OmniLight3D" parent="Pencahayaan" unique_id=1416420096]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2.9, 0)
 light_color = Color(1, 0.88, 0.72, 1)
-light_energy = 1.25
+light_energy = 1.55
 omni_range = 14.0
 
 [node name="LampuPerpus_3" type="OmniLight3D" parent="Pencahayaan" unique_id=2059169453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
 light_color = Color(1, 0.88, 0.72, 1)
-light_energy = 1.25
+light_energy = 1.55
 omni_range = 14.0
 
 [node name="LampuPerpus_4" type="OmniLight3D" parent="Pencahayaan" unique_id=10632103]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.9, 0)
 light_color = Color(1, 0.88, 0.72, 1)
-light_energy = 1.25
+light_energy = 1.55
 omni_range = 14.0
 
 [node name="LampuPerpus_5" type="OmniLight3D" parent="Pencahayaan" unique_id=283335441]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 2.9, 0)
 light_color = Color(1, 0.88, 0.72, 1)
-light_energy = 1.3
+light_energy = 1.55
 omni_range = 14.0
 
 [node name="CahayaLampuMeja_Tujuan" type="SpotLight3D" parent="Pencahayaan" unique_id=285725130]
