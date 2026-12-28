@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bkqms7a0w68fd" path="res://assets/models/rena/rak_buku.glb" id="5_oy2uq"]
 [ext_resource type="PackedScene" uid="uid://ccaldpbccb3sa" path="res://assets/models/rena/meja_belajar_2.glb" id="6_meja_siswa"]
 [ext_resource type="Script" uid="uid://dcqst7oqdysrm" path="res://scripts/Stopkontak.cs" id="8_oy2uq"]
+[ext_resource type="PackedScene" uid="uid://dc5f3eu2s4858" path="res://assets/models/rama/lemari.glb" id="9_lemari"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_el04c"]
 albedo_color = Color(0.9, 0.86, 0.76, 1)
@@ -25,6 +26,9 @@ size = Vector3(0.44, 1.5, 0.44)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lfhbh"]
 size = Vector3(1.04, 1.66, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lemari"]
+size = Vector3(0.93, 1.6, 0.47)
 
 [node name="Kelas4" type="Node3D" unique_id=2075487965]
 
@@ -535,11 +539,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 shape = SubResource("BoxShape3D_fo3ef")
 
 [node name="Stopkontak07" parent="RuangKelas" unique_id=529936040 instance=ExtResource("4_y8nyt")]
-transform = Transform3D(0, 0, -1.8, 0, 1.8, 0, 1.8, 0, 0, -0.605, 0.95, 3.8)
+transform = Transform3D(0, 0, 1.8, 0, 1.8, 0, -1.8, 0, 0, -12.795, 0.95, 6.6)
 script = ExtResource("8_oy2uq")
 
 [node name="Stopkontak08" parent="RuangKelas" unique_id=466053576 instance=ExtResource("4_y8nyt")]
-transform = Transform3D(-1.8, 0, 0, 0, 1.8, 0, 0, 0, -1.8, -1.5, 0.95, 8.995)
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -3.8, 0.95, 1.405)
 script = ExtResource("8_oy2uq")
 
 [node name="RakBuku1" parent="RuangKelas" unique_id=773923675 instance=ExtResource("5_oy2uq")]
@@ -559,6 +563,24 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -10.3, 0.01, 8.78)
 [node name="Shape" type="CollisionShape3D" parent="RuangKelas/RakBuku2/Col" unique_id=1107987301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
 shape = SubResource("BoxShape3D_lfhbh")
+
+[node name="Lemari1" parent="RuangKelas" unique_id=1950000101 instance=ExtResource("9_lemari")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.92, 0.01, 7)
+
+[node name="Col" type="StaticBody3D" parent="RuangKelas/Lemari1" unique_id=1950000102]
+
+[node name="Shape" type="CollisionShape3D" parent="RuangKelas/Lemari1/Col" unique_id=1950000103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_lemari")
+
+[node name="Lemari2" parent="RuangKelas" unique_id=1950000104 instance=ExtResource("9_lemari")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.92, 0.01, 8)
+
+[node name="Col" type="StaticBody3D" parent="RuangKelas/Lemari2" unique_id=1950000105]
+
+[node name="Shape" type="CollisionShape3D" parent="RuangKelas/Lemari2/Col" unique_id=1950000106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_lemari")
 
 [node name="Plafon" type="CSGBox3D" parent="RuangKelas" unique_id=2030125077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 3.5, 5.2)
