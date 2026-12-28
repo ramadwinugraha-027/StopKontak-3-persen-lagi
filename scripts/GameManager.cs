@@ -12,6 +12,17 @@ public partial class GameManager : Node
 	public float BatasBateraiKritis { get; set; } = 1.0f;
 	public float PengaliLari { get; set; } = 1.25f;
 
+	// Pengaturan efek suara charger laptop dan peringatan baterai kritis (< 1%), keduanya diputar penuh
+	public float VolumeChargerDb { get; set; } = -4.0f;
+	public float ChargerMulaiDetik { get; set; } = 0.0f;
+	public float ChargerSelesaiDetik { get; set; } = 0.0f;
+
+	public float VolumeKritisDb { get; set; } = -6.0f;
+	public float KritisMulaiDetik { get; set; } = 0.0f;
+	public float KritisSelesaiDetik { get; set; } = 0.0f;
+	// Jeda pengulangan bunyi baterai kritis (isi 0f jika hanya ingin bunyi 1 kali)
+	public float JedaPeringatanKritisDetik { get; set; } = 6.0f;
+
 	// Status baterai saat ini
 	public float BateraiSekarang { get; private set; } = 3.0f;
 	public bool ApakahBateraiKritis => BateraiSekarang > 0f && BateraiSekarang < BatasBateraiKritis;
@@ -44,6 +55,10 @@ public partial class GameManager : Node
 	private bool _sudahPeringatanKritis = false;
 	private float _bateraiTerakhirDicetak = 3.0f;
 	private float _waktuUpdateHudBaterai = 0f;
+	private float _waktuJedaKritis = 0f;
+
+	private AudioStreamPlayer _audioCharger;
+	private AudioStreamPlayer _audioKritis;
 
 	// Sinyal untuk memberi kabar ke Pintu, HUD, dan Audio setiap ada perubahan
 	[Signal]
@@ -72,6 +87,69 @@ public partial class GameManager : Node
 		Instance = this;
 		// Tetap aktif saat game di-pause agar tombol Esc bisa dipakai untuk melanjutkan
 		ProcessMode = ProcessModeEnum.Always;
+		SiapkanAudioSistem();
+	}
+
+	private void SiapkanAudioSistem()
+	{
+		_audioCharger = BuatPemutarAudio("AudioCharger", "res://assets/audio/charging sound.mp3", VolumeChargerDb);
+		_audioKritis = BuatPemutarAudio("AudioBateraiKritis", "res://assets/audio/lowBattery.mp3", VolumeKritisDb);
+	}
+
+	private AudioStreamPlayer BuatPemutarAudio(string nama, string jalurAudio, float volumeDb)
+	{
+		AudioStreamPlayer pemutar = new AudioStreamPlayer();
+		pemutar.Name = nama;
+		pemutar.Stream = ResourceLoader.Load<AudioStream>(jalurAudio);
+		pemutar.VolumeDb = volumeDb;
+		AddChild(pemutar);
+		return pemutar;
+	}
+
+	private void PutarSuaraCharger()
+	{
+		if (_audioCharger == null || _audioCharger.Stream == null)
+			return;
+
+		_audioCharger.VolumeDb = VolumeChargerDb;
+		_audioCharger.Play(ChargerMulaiDetik);
+	}
+
+	private void PutarSuaraKritis()
+	{
+		if (_audioKritis == null || _audioKritis.Stream == null)
+			return;
+
+		_audioKritis.VolumeDb = VolumeKritisDb;
+		_audioKritis.Play(KritisMulaiDetik);
+	}
+
+	private void HentikanSuaraKritis()
+	{
+		if (_audioKritis != null && _audioKritis.Playing)
+			_audioKritis.Stop();
+	}
+
+	private void HentikanSemuaSuara()
+	{
+		HentikanSuaraKritis();
+		if (_audioCharger != null && _audioCharger.Playing)
+			_audioCharger.Stop();
+	}
+
+	private void PantauBatasSuara()
+	{
+		if (_audioCharger != null && _audioCharger.Playing && ChargerSelesaiDetik > ChargerMulaiDetik)
+		{
+			if (_audioCharger.GetPlaybackPosition() >= ChargerSelesaiDetik)
+				_audioCharger.Stop();
+		}
+
+		if (_audioKritis != null && _audioKritis.Playing && KritisSelesaiDetik > KritisMulaiDetik)
+		{
+			if (_audioKritis.GetPlaybackPosition() >= KritisSelesaiDetik)
+				_audioKritis.Stop();
+		}
 	}
 
 	public override void _UnhandledInput(InputEvent @event)
@@ -85,6 +163,9 @@ public partial class GameManager : Node
 
 	public override void _Process(double delta)
 	{
+		// Tetap pantau batas detik akhir audio meskipun permainan baru selesai/menang
+		PantauBatasSuara();
+
 		if (!PermainanAktif || SedangPause || PermainanSelesai)
 			return;
 
@@ -109,11 +190,22 @@ public partial class GameManager : Node
 			GD.Print($"[BATERAI] Tersisa: {BateraiSekarang:0.0}%");
 		}
 
-		// Peringatan sekali saat baterai mulai masuk kondisi kritis (< 1%)
+		// Peringatan saat baterai mulai masuk kondisi kritis (< 1%) dan pengulangan berkala
 		if (!_sudahPeringatanKritis && ApakahBateraiKritis)
 		{
 			_sudahPeringatanKritis = true;
+			_waktuJedaKritis = 0f;
 			TampilkanPesan("PERINGATAN: Baterai laptop kritis (di bawah 1%)! Segera cari stopkontak!");
+			PutarSuaraKritis();
+		}
+		else if (_sudahPeringatanKritis && ApakahBateraiKritis && JedaPeringatanKritisDetik > 0f)
+		{
+			_waktuJedaKritis += (float)delta;
+			if (_waktuJedaKritis >= JedaPeringatanKritisDetik)
+			{
+				_waktuJedaKritis = 0f;
+				PutarSuaraKritis();
+			}
 		}
 
 		// Jika baterai habis (0%), picu kondisi kalah
@@ -138,6 +230,7 @@ public partial class GameManager : Node
 		PermainanAktif = false;
 		SedangPause = false;
 		SedangBerlari = false;
+		HentikanSemuaSuara();
 		GetTree().Paused = false;
 		Input.MouseMode = Input.MouseModeEnum.Visible;
 	}
@@ -154,6 +247,8 @@ public partial class GameManager : Node
 			return;
 
 		SedangPause = pause;
+		if (pause)
+			HentikanSuaraKritis();
 		GetTree().Paused = pause;
 		Input.MouseMode = pause ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
 		EmitSignal(SignalName.StatusPauseBerubah, SedangPause);
@@ -233,6 +328,8 @@ public partial class GameManager : Node
 		GetTree().Paused = false;
 		Input.MouseMode = Input.MouseModeEnum.Visible;
 
+		HentikanSuaraKritis();
+		PutarSuaraCharger();
 		TampilkanPesan("BERHASIL! Laptop sedang mengisi daya — kamu MENANG!");
 		EmitSignal(SignalName.PermainanMenang);
 	}
@@ -248,6 +345,7 @@ public partial class GameManager : Node
 		SedangPause = false;
 		SedangBerlari = false;
 		BateraiSekarang = 0f;
+		HentikanSuaraKritis();
 		GetTree().Paused = false;
 		Input.MouseMode = Input.MouseModeEnum.Visible;
 
@@ -271,6 +369,8 @@ public partial class GameManager : Node
 		_sudahPeringatanKritis = false;
 		_bateraiTerakhirDicetak = BateraiAwal;
 		_waktuUpdateHudBaterai = 0f;
+		_waktuJedaKritis = 0f;
+		HentikanSemuaSuara();
 		GetTree().Paused = false;
 
 		EmitSignal(SignalName.ProgresBerubah, JumlahStopkontakDiperiksa, TargetStopkontak);
