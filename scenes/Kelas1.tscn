@@ -17,6 +17,10 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dinding_krem"]
 albedo_color = Color(0.9, 0.86, 0.76, 1)
 
+[sub_resource type="StandardMaterial3D" id="Mat_Plafon"]
+albedo_color = Color(0.97, 0.97, 0.98, 1)
+roughness = 0.85
+
 [sub_resource type="BoxShape3D" id="Box_JendelaKiriCol"]
 size = Vector3(0.2, 1.5, 4.4)
 
@@ -166,9 +170,16 @@ size = Vector3(1.6, 0.05, 0.12)
 material = SubResource("Mat_BingkaiAbu")
 
 [node name="LampuKelas" type="OmniLight3D" parent="." unique_id=1485497225]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 2.9, 5.2)
-light_energy = 2.6
-omni_range = 16.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 3.05, 5.2)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.65
+omni_range = 11.5
+
+[node name="LampuKelasKanan" type="OmniLight3D" parent="." unique_id=1800001020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 3.05, 5.2)
+light_color = Color(1, 0.96, 0.9, 1)
+light_energy = 1.65
+omni_range = 11.5
 
 [node name="MejaDosen" parent="." unique_id=1557296558 instance=ExtResource("2_meja_dosen")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.01, 8.05)
@@ -685,3 +696,9 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.88, 1.12, 7.7)
 
 [node name="BinderCabinet2" parent="DekorasiKelas1" unique_id=1800000919 instance=ExtResource("19_binder2")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.88, 1.12, 7.83)
+
+[node name="Plafon" type="CSGBox3D" parent="." unique_id=1800001021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7, 3.5, 5.2)
+use_collision = true
+size = Vector3(12.6, 0.2, 8)
+material = SubResource("Mat_Plafon")

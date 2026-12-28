@@ -33,6 +33,9 @@ Pencatatan aset dilakukan untuk memenuhi ketentuan GDD:
 | 19 | `bgm_menang_riang.mp3` | Audio / BGM Menang (Lagu Riang) | Musik oleh [Nicholas Panek](https://pixabay.com/users/nickpanek-38266323/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=391310) via [Pixabay](https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=391310) | Pixabay Content License | Layar Menang (`HudController.cs`) |
 | 20 | `bgm_kalah_sedih.mp3` | Audio / BGM Kalah (Lagu Sedih) | Musik oleh [Alex Morgan](https://pixabay.com/users/alex-morgan-54692529/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=578495) via [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=578495) | Pixabay Content License | Layar Kalah (`HudController.cs`) |
 | 21 | `Tiles107_1K-JPG` | Material / Tekstur Lantai Keramik | [Tiles 107](https://ambientcg.com/view?id=Tiles107) oleh [ambientCG](https://ambientcg.com/) | CC0 1.0 Universal / Public Domain | Lantai `Kelas1.tscn`, `Kelas2.tscn` |
+| 22 | `intro.ogv` | Video / Opening Cutscene | Opening Cutscene (ChatGPT & Google Antigravity) | AI-Generated (Penggunaan Proyek) | `Opening.tscn` (`Opening.cs`) |
+| 23 | `mission_complete.ogv` | Video / Victory Cutscene | Victory Cutscene (ChatGPT & Google Antigravity) | AI-Generated (Penggunaan Proyek) | Layar Menang (`HudController.cs`) |
+| 24 | `game_over.ogv` | Video / Defeat Cutscene | Defeat Cutscene (ChatGPT & Google Antigravity) | AI-Generated (Penggunaan Proyek) | Layar Kalah (`HudController.cs`) |
 
 ## Keterangan Lisensi
 
@@ -55,3 +58,6 @@ Pencatatan aset dilakukan untuk memenuhi ketentuan GDD:
 
 5. **Lisensi Belum Diverifikasi**
    - Status lisensi perlu diperiksa pada halaman sumber asli sebelum game didistribusikan.
+
+6. **AI-Generated (Penggunaan Proyek)**
+   - Aset cutscene dibuat menggunakan bantuan ChatGPT & Google Antigravity untuk keperluan proyek game **3% Lagi**.
