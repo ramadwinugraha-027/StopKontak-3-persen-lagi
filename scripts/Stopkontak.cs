@@ -14,14 +14,18 @@ public partial class Stopkontak : Node3D
 	// Opsional: isi jika ingin menentukan nama area secara manual (kosongkan untuk deteksi otomatis)
 	[Export] public string NamaArea = "";
 
+	[Export] public AudioStream SfxInteraksi;
+
 	// Menandai apakah stopkontak ini sudah pernah diperiksa agar tidak dihitung 2 kali
 	public bool SudahDiperiksa { get; private set; } = false;
 
 	private Node3D _chargerNode;
+	private AudioStreamPlayer _audioInteraksi;
 
 	public override void _Ready()
 	{
 		SiapkanAreaInteraksi();
+		SiapkanAudioInteraksi();
 
 		// Jika stopkontak terhubung dengan Charger, sembunyikan dulu di awal game
 		if (PathCharger != null && !PathCharger.IsEmpty)
@@ -30,6 +34,15 @@ public partial class Stopkontak : Node3D
 			if (_chargerNode != null)
 				_chargerNode.Visible = false;
 		}
+	}
+
+	private void SiapkanAudioInteraksi()
+	{
+		_audioInteraksi = new AudioStreamPlayer();
+		_audioInteraksi.Name = "AudioInteraksi";
+		_audioInteraksi.Stream = SfxInteraksi ?? ResourceLoader.Load<AudioStream>("res://assets/audio/sfx_stopkontak.mp3");
+		_audioInteraksi.VolumeDb = -2.0f;
+		AddChild(_audioInteraksi);
 	}
 
 	// Memastikan stopkontak terdeteksi oleh RayCast3D pada Layer 3 (Interactable)
@@ -71,6 +84,9 @@ public partial class Stopkontak : Node3D
 	{
 		if (GameManager.Instance == null || GameManager.Instance.PermainanSelesai)
 			return;
+
+		if (_audioInteraksi != null && _audioInteraksi.Stream != null)
+			_audioInteraksi.Play();
 
 		// Jika ini stopkontak aktif (Stopkontak 15), munculkan charger dan menangkan game
 		if (IsAktif)

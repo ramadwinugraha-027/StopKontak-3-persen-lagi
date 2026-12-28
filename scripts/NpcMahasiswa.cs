@@ -102,8 +102,11 @@ public partial class NpcMahasiswa : CharacterBody3D
 	{
 		for (int i = 0; i < GetSlideCollisionCount(); i++)
 		{
-			if (GetSlideCollision(i).GetCollider() is Player)
+			if (GetSlideCollision(i).GetCollider() is Player pemain)
+			{
+				pemain.TanganiTabrakNpc();
 				return true;
+			}
 		}
 		return false;
 	}

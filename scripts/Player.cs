@@ -12,6 +12,7 @@ public partial class Player : CharacterBody3D
 	[Export] public AudioStream SfxJalan;
 	[Export] public AudioStream SfxLari;
 	[Export] public AudioStream SfxLompat;
+	[Export] public AudioStream SfxTabrakNpc;
 
 	// Pengaturan potongan detik (isi Selesai = 0 jika ingin diputar sampai habis)
 	[Export] public float JalanMulaiDetik = 0f;
@@ -25,6 +26,8 @@ public partial class Player : CharacterBody3D
 	// Pengaturan volume dan tempo suara agar seimbang dengan musik latar (BgmGame)
 	[Export] public float VolumeLangkahDb = -6f;
 	[Export] public float VolumeLompatDb = 0f;
+	[Export] public float VolumeTabrakNpcDb = -2f;
+	[Export] public float JedaSuaraTabrakNpc = 0.85f;
 	[Export] public float KecepatanSuaraJalan = 1.4f;
 	[Export] public float KecepatanSuaraLari = 1.0f;
 
@@ -35,16 +38,21 @@ public partial class Player : CharacterBody3D
 	private AudioStreamPlayer _audioJalan;
 	private AudioStreamPlayer _audioLari;
 	private AudioStreamPlayer _audioLompat;
+	private AudioStreamPlayer _audioTabrakNpc;
+	private float _sisaJedaTabrakNpc = 0f;
+	private bool _sedangMenyentuhNpc = false;
 
 	public override void _Ready()
 	{
 		_kepala = GetNode<Node3D>("Kepala");
 		_gravitasi = (float)ProjectSettings.GetSetting("physics/3d/default_gravity");
 
-		// Siapkan 3 pemutar audio otomatis agar tidak perlu tambah node manual
+		// Siapkan pemutar audio otomatis agar tidak perlu tambah node manual
 		_audioJalan = BuatPemutarAudio("AudioJalan", SfxJalan, VolumeLangkahDb, KecepatanSuaraJalan);
 		_audioLari = BuatPemutarAudio("AudioLari", SfxLari, VolumeLangkahDb, KecepatanSuaraLari);
 		_audioLompat = BuatPemutarAudio("AudioLompat", SfxLompat, VolumeLompatDb, 1.0f);
+		AudioStream streamTabrak = SfxTabrakNpc ?? ResourceLoader.Load<AudioStream>("res://assets/audio/sfx_tabrak_npc.mp3");
+		_audioTabrakNpc = BuatPemutarAudio("AudioTabrakNpc", streamTabrak, VolumeTabrakNpcDb, 1.0f);
 
 		// Mulai permainan dan baterai otomatis saat Player masuk ke Main.tscn
 		if (GameManager.Instance != null)
@@ -138,8 +146,26 @@ public partial class Player : CharacterBody3D
 			kecepatan.Z = Mathf.MoveToward(kecepatan.Z, 0f, kecepatanGerak);
 		}
 
+		if (_sisaJedaTabrakNpc > 0f)
+			_sisaJedaTabrakNpc -= (float)delta;
+
 		Velocity = kecepatan;
 		MoveAndSlide();
+
+		bool menyentuhNpc = false;
+		for (int i = 0; i < GetSlideCollisionCount(); i++)
+		{
+			if (GetSlideCollision(i).GetCollider() is NpcMahasiswa)
+			{
+				menyentuhNpc = true;
+				break;
+			}
+		}
+
+		if (menyentuhNpc)
+			TanganiTabrakNpc();
+		else
+			_sedangMenyentuhNpc = false;
 
 		// Atur efek suara jalan, lari, dan batas akhir suara lompat
 		bool diTanahBergerak = IsOnFloor() && arah != Vector3.Zero;
@@ -180,6 +206,18 @@ public partial class Player : CharacterBody3D
 		{
 			if (_audioLompat.GetPlaybackPosition() >= LompatSelesaiDetik)
 				_audioLompat.Stop();
+		}
+	}
+
+	public void TanganiTabrakNpc()
+	{
+		bool kontakBaru = !_sedangMenyentuhNpc;
+		_sedangMenyentuhNpc = true;
+
+		if (kontakBaru && _sisaJedaTabrakNpc <= 0f && _audioTabrakNpc != null && _audioTabrakNpc.Stream != null)
+		{
+			_audioTabrakNpc.Play();
+			_sisaJedaTabrakNpc = JedaSuaraTabrakNpc;
 		}
 	}
 
