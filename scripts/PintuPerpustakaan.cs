@@ -5,10 +5,15 @@ public partial class PintuPerpustakaan : StaticBody3D
 	// Centang true khusus untuk pintu depan Kelas 1 yang tidak bisa dibuka sampai akhir game
 	[Export] public bool TerkunciPermanen = false;
 
+	// Aset efek suara saat pintu terbuka (otomatis memakai audio pintu default jika kosong)
+	[Export] public AudioStream SfxPintuTerbuka;
+	[Export] public float VolumePintuDb = -7f;
+
 	public bool SudahTerbuka { get; private set; } = false;
 
 	private Node3D _daunPintu;
 	private CollisionShape3D _collider;
+	private AudioStreamPlayer _audioPintu;
 
 	public override void _Ready()
 	{
@@ -17,6 +22,15 @@ public partial class PintuPerpustakaan : StaticBody3D
 
 		_daunPintu = FindChild("door", true, false) as Node3D;
 		_collider = GetNodeOrNull<CollisionShape3D>("CollisionShape3D");
+
+		// Siapkan pemutar suara pintu terbuka
+		AudioStream streamPintu = SfxPintuTerbuka
+			?? ResourceLoader.Load<AudioStream>("res://assets/audio/fletchpike-door-opening-353874.mp3");
+		_audioPintu = new AudioStreamPlayer();
+		_audioPintu.Name = "AudioPintuTerbuka";
+		_audioPintu.Stream = streamPintu;
+		_audioPintu.VolumeDb = VolumePintuDb;
+		AddChild(_audioPintu);
 
 		// Pastikan pintu selalu mulai dalam keadaan tertutup dan terkunci
 		TutupPintuLangsung();
@@ -92,13 +106,16 @@ public partial class PintuPerpustakaan : StaticBody3D
 		GameManager.Instance.TampilkanPesan($"Pintu Perpustakaan terkunci! Periksa {sisa} stopkontak lagi.");
 	}
 
-	// Membuka daun pintu secara halus dan mematikan penghalangnya agar pemain bisa lewat
+	// Membuka daun pintu secara halus, memutar efek suara, dan mematikan penghalang
 	public void BukaPintuOtomatis()
 	{
 		if (SudahTerbuka || TerkunciPermanen)
 			return;
 
 		SudahTerbuka = true;
+
+		if (_audioPintu != null && _audioPintu.Stream != null)
+			_audioPintu.Play();
 
 		if (_collider != null)
 			_collider.SetDeferred(CollisionShape3D.PropertyName.Disabled, true);
