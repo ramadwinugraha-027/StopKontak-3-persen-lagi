@@ -46,18 +46,27 @@ public partial class InteraksiPlayer : RayCast3D
 		if (IsColliding())
 		{
 			Node kena = GetCollider() as Node;
+			Vector3 titikKena = GetCollisionPoint();
 			if (kena != null)
 			{
-				_stopkontakDilihat = kena as Stopkontak ?? kena.GetParent() as Stopkontak;
-				if (_stopkontakDilihat != null)
+				Stopkontak kandidatStopkontak = kena as Stopkontak ?? kena.GetParent() as Stopkontak;
+				if (kandidatStopkontak != null)
 				{
-					teksBaru = _stopkontakDilihat.AmbilTeksPetunjuk();
+					// Pastikan pemain berada di sisi depan stopkontak dan tidak terhalang dinding/lemari/rak
+					if (ApakahDiSisiDepan(kandidatStopkontak) && !TerhalangPenghalang(titikKena, kena))
+					{
+						_stopkontakDilihat = kandidatStopkontak;
+						teksBaru = _stopkontakDilihat.AmbilTeksPetunjuk();
+					}
 				}
 				else
 				{
-					_pintuDilihat = kena as PintuPerpustakaan ?? kena.GetParent() as PintuPerpustakaan;
-					if (_pintuDilihat != null)
+					PintuPerpustakaan kandidatPintu = kena as PintuPerpustakaan ?? kena.GetParent() as PintuPerpustakaan;
+					if (kandidatPintu != null && !TerhalangPenghalang(titikKena, kena))
+					{
+						_pintuDilihat = kandidatPintu;
 						teksBaru = _pintuDilihat.AmbilTeksPetunjuk();
+					}
 				}
 			}
 		}
@@ -69,5 +78,65 @@ public partial class InteraksiPlayer : RayCast3D
 			if (!string.IsNullOrEmpty(teksBaru))
 				GD.Print("[LIHAT] " + teksBaru);
 		}
+	}
+
+	// Mengecek apakah kamera berada di sisi depan stopkontak (bukan di balik dinding)
+	private bool ApakahDiSisiDepan(Stopkontak stopkontak)
+	{
+		Vector3 arahDepan = stopkontak.GlobalTransform.Basis.Z.Normalized();
+		Vector3 arahKeKamera = GlobalPosition - stopkontak.GlobalPosition;
+		return arahDepan.Dot(arahKeKamera) > 0.02f;
+	}
+
+	// Mengecek apakah ada dinding, lemari, rak, atau pintu lain di antara kamera dan objek interaksi
+	private bool TerhalangPenghalang(Vector3 titikTarget, Node colliderTarget)
+	{
+		PhysicsDirectSpaceState3D ruangFisika = GetWorld3D()?.DirectSpaceState;
+		if (ruangFisika == null)
+			return false;
+
+		Godot.Collections.Array<Rid> daftarKecuali = new();
+		if (colliderTarget is CollisionObject3D objekTarget)
+			daftarKecuali.Add(objekTarget.GetRid());
+
+		Node induk = GetParent();
+		while (induk != null)
+		{
+			if (induk is CollisionObject3D badanPemain)
+			{
+				daftarKecuali.Add(badanPemain.GetRid());
+				break;
+			}
+			induk = induk.GetParent();
+		}
+
+		for (int i = 0; i < 6; i++)
+		{
+			PhysicsRayQueryParameters3D query = PhysicsRayQueryParameters3D.Create(GlobalPosition, titikTarget, 1, daftarKecuali);
+			Godot.Collections.Dictionary hasil = ruangFisika.IntersectRay(query);
+			if (hasil.Count == 0)
+				return false;
+
+			Node penghalang = hasil["collider"].As<Node>();
+			if (penghalang is CollisionObject3D objekPenghalang && ApakahFurniturRendah(penghalang))
+			{
+				// Meja dan kursi boleh dilewati pandangan agar stopkontak di balik meja belajar tetap bisa dijangkau
+				daftarKecuali.Add(objekPenghalang.GetRid());
+				continue;
+			}
+
+			return true;
+		}
+
+		return true;
+	}
+
+	// Membedakan meja/kursi rendah dari penghalang tinggi (dinding, lemari, rak buku)
+	private bool ApakahFurniturRendah(Node node)
+	{
+		string namaNode = node.Name.ToString();
+		string namaInduk = node.GetParent()?.Name.ToString() ?? "";
+		return namaNode.StartsWith("Meja") || namaNode.StartsWith("Kursi")
+			|| namaInduk.StartsWith("Meja") || namaInduk.StartsWith("Kursi");
 	}
 }

@@ -45,8 +45,7 @@ public partial class Stopkontak : Node3D
 		AddChild(_audioInteraksi);
 	}
 
-	// Memastikan stopkontak terdeteksi oleh RayCast3D pada Layer 3 (Interactable)
-		// Membuat area deteksi otomatis pada Layer 3 (Interactable) untuk RayCast3D
+	// Membuat area deteksi otomatis pada Layer 3 (Interactable) di sisi depan stopkontak saja agar tidak tembus dinding
 	private void SiapkanAreaInteraksi()
 	{
 		StaticBody3D areaKlik = new StaticBody3D();
@@ -60,8 +59,8 @@ public partial class Stopkontak : Node3D
 		float sz = Mathf.Max(0.1f, Mathf.Abs(skala.Z));
 
 		CollisionShape3D bentuk = new CollisionShape3D();
-		bentuk.Position = new Vector3(0f, 0.45f / sy, 0f);
-		bentuk.Shape = new BoxShape3D { Size = new Vector3(0.75f / sx, 1.85f / sy, 0.70f / sz) };
+		bentuk.Position = new Vector3(0f, 0.45f / sy, 0.18f / sz);
+		bentuk.Shape = new BoxShape3D { Size = new Vector3(0.75f / sx, 1.85f / sy, 0.34f / sz) };
 
 		areaKlik.AddChild(bentuk);
 		AddChild(areaKlik);
