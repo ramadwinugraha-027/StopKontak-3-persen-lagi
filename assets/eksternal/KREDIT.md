@@ -30,6 +30,8 @@ Pencatatan aset dilakukan untuk memenuhi ketentuan GDD:
 | 16 | `running_footsteps` | Audio / SFX (Langkah Kaki Berlari) | [Tile Floor Running Footsteps 97](https://sfxmint.com/sound-effects/footsteps-on-tile) oleh SFXMint | CC0 1.0 | Belum dicatat |
 | 17 | `jumping_sfx` | Audio / SFX (Lompatan) | [YouTube - EFY9TX2Fghg](https://www.youtube.com/watch?v=EFY9TX2Fghg) | Belum diverifikasi | Belum dicatat |
 | 18 | `door_opening` | Audio / SFX (Pintu Dibuka) | [Door Opening - Fletchpike](https://pixabay.com/) via Pixabay | Pixabay Content License | Belum dicatat |
+| 19 | `bgm_menang_riang.mp3` | Audio / BGM Menang (Lagu Riang) | Musik oleh [Nicholas Panek](https://pixabay.com/users/nickpanek-38266323/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=391310) via [Pixabay](https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=391310) | Pixabay Content License | Layar Menang (`HudController.cs`) |
+| 20 | `bgm_kalah_sedih.mp3` | Audio / BGM Kalah (Lagu Sedih) | Musik oleh [Alex Morgan](https://pixabay.com/users/alex-morgan-54692529/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=578495) via [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=578495) | Pixabay Content License | Layar Kalah (`HudController.cs`) |
 
 ## Keterangan Lisensi
 

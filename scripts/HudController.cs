@@ -38,6 +38,7 @@ public partial class HudController : CanvasLayer
 	private Control _overlayPause;
 	private Control _overlayAkhir;
 	private VideoStreamPlayer _videoAkhir;
+	private AudioStreamPlayer _bgmAkhir;
 	private Label _labelSkipAkhir;
 	private PanelContainer _panelAkhir;
 	private Label _labelJudulAkhir;
@@ -404,6 +405,10 @@ public partial class HudController : CanvasLayer
 		_videoAkhir.Finished += TampilkanPanelAkhir;
 		_overlayAkhir.AddChild(_videoAkhir);
 
+		_bgmAkhir = new AudioStreamPlayer();
+		_bgmAkhir.VolumeDb = -8.0f;
+		_overlayAkhir.AddChild(_bgmAkhir);
+
 		_labelSkipAkhir = BuatLabel("Tekan [Spasi] untuk melewati", 16, new Color(0.95f, 0.95f, 0.96f, 0.80f));
 		_labelSkipAkhir.SetAnchorsPreset(Control.LayoutPreset.BottomRight);
 		_labelSkipAkhir.GrowHorizontal = Control.GrowDirection.Begin;
@@ -689,6 +694,17 @@ public partial class HudController : CanvasLayer
 			_labelSubAkhir.Text = "Baterai keburu habis sebelum tugas sempat dikumpulkan.";
 		}
 
+		string jalurBgm = menang
+			? "res://assets/audio/bgm_menang_riang.mp3"
+			: "res://assets/audio/bgm_kalah_sedih.mp3";
+		AudioStream laguAkhir = ResourceLoader.Load<AudioStream>(jalurBgm);
+		if (_bgmAkhir != null && laguAkhir != null)
+		{
+			_bgmAkhir.Stop();
+			_bgmAkhir.Stream = laguAkhir;
+			_bgmAkhir.Play();
+		}
+
 		string jalurVideo = menang
 			? "res://assets/video/mission_complete.ogv"
 			: "res://assets/video/game_over.ogv";
@@ -716,6 +732,7 @@ public partial class HudController : CanvasLayer
 
 	private void SaatKlikMainLagi()
 	{
+		_bgmAkhir?.Stop();
 		GetTree().Paused = false;
 		GameManager.Instance?.ResetPermainan();
 		GetTree().ReloadCurrentScene();
