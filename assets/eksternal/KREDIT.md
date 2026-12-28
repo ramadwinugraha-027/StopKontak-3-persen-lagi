@@ -36,6 +36,8 @@ Pencatatan aset dilakukan untuk memenuhi ketentuan GDD:
 | 22 | `intro.ogv` | Video / Opening Cutscene | Opening Cutscene (ChatGPT & Google Antigravity) | AI-Generated (Penggunaan Proyek) | `Opening.tscn` (`Opening.cs`) |
 | 23 | `mission_complete.ogv` | Video / Victory Cutscene | Victory Cutscene (ChatGPT & Google Antigravity) | AI-Generated (Penggunaan Proyek) | Layar Menang (`HudController.cs`) |
 | 24 | `game_over.ogv` | Video / Defeat Cutscene | Defeat Cutscene (ChatGPT & Google Antigravity) | AI-Generated (Penggunaan Proyek) | Layar Kalah (`HudController.cs`) |
+| 25 | `sfx_tabrak_npc.mp3` | Audio / SFX (Tabrakan NPC) | Efek Suara oleh [Bithuh](https://pixabay.com/users/bithuh-51781213/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=392646) via [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=392646) | Pixabay Content License | `Player.tscn` (`Player.cs`) |
+| 26 | `sfx_stopkontak.mp3` | Audio / SFX (Interaksi Stopkontak) | Efek Suara oleh [DRAGON-STUDIO](https://pixabay.com/users/dragon-studio-38165424/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=472358) via [Pixabay](https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=472358) | Pixabay Content License | `Stopkontak.cs` (Semua Stopkontak) |
 
 ## Keterangan Lisensi
 
