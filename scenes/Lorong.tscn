@@ -10,6 +10,15 @@
 [ext_resource type="PackedScene" path="res://scenes/PapanArah.tscn" id="12_papan_arah"]
 [ext_resource type="PackedScene" path="res://scenes/NpcMahasiswaA.tscn" id="13_npc_a"]
 [ext_resource type="PackedScene" path="res://scenes/NpcMahasiswaB.tscn" id="14_npc_b"]
+[ext_resource type="PackedScene" uid="uid://bx55i2pd6lx4p" path="res://assets/eksternal/cabinet/Cabinet1.glb" id="15_cabinet1"]
+[ext_resource type="PackedScene" uid="uid://dyxkvyj15qm8l" path="res://assets/eksternal/cabinet/Cabinet2.glb" id="16_cabinet2"]
+[ext_resource type="PackedScene" uid="uid://cdjp4dve4mgdg" path="res://assets/eksternal/cork-bulletin-board.glb" id="17_mading"]
+[ext_resource type="PackedScene" uid="uid://dbta8csthhvll" path="res://assets/eksternal/plant/plant1.glb" id="18_plant1"]
+[ext_resource type="PackedScene" uid="uid://fvrx3rd1siy" path="res://assets/eksternal/plant/plant2.glb" id="19_plant2"]
+[ext_resource type="PackedScene" uid="uid://b88uvwcgd32s4" path="res://assets/eksternal/office binder file/binder1.glb" id="20_binder1"]
+[ext_resource type="PackedScene" uid="uid://mk183cx34rw7" path="res://assets/eksternal/office binder file/binder2.glb" id="21_binder2"]
+[ext_resource type="PackedScene" uid="uid://ce0te4kxvkvkc" path="res://assets/eksternal/office binder file/binder3.glb" id="22_binder3"]
+[ext_resource type="PackedScene" uid="uid://cm2thioqrp6vs" path="res://assets/models/rena/lampu_meja.glb" id="23_lampu_meja"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dinding_krem"]
 albedo_color = Color(0.9, 0.86, 0.76, 1)
@@ -33,6 +42,15 @@ size = Vector3(0.93, 1.6, 0.47)
 
 [sub_resource type="BoxShape3D" id="Box_KardusCol"]
 size = Vector3(1.1, 0.9, 1.1)
+
+[sub_resource type="BoxShape3D" id="Box_Cabinet1Col"]
+size = Vector3(0.42, 1.35, 0.65)
+
+[sub_resource type="BoxShape3D" id="Box_Cabinet2Col"]
+size = Vector3(0.92, 1.15, 0.48)
+
+[sub_resource type="BoxShape3D" id="Box_Plant1Col"]
+size = Vector3(0.46, 1.32, 0.46)
 
 [node name="Lorong" type="Node3D" unique_id=1759275780]
 
@@ -598,6 +616,289 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 49.38, 0.01, -0.7)
 [node name="Shape" type="CollisionShape3D" parent="Lemari04/Col" unique_id=937232371]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("Box_LemariCol")
+
+[node name="DaftarLocker" type="Node3D" parent="." unique_id=1800000800]
+
+[node name="LockerBelakang1" parent="DaftarLocker" unique_id=1800000801 instance=ExtResource("7_lemari")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0.01, -2.28)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerBelakang1" unique_id=1800000802]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerBelakang1/Col" unique_id=1800000803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerBelakang2" parent="DaftarLocker" unique_id=1800000804 instance=ExtResource("7_lemari")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0.01, -2.28)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerBelakang2" unique_id=1800000805]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerBelakang2/Col" unique_id=1800000806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerBelakang3" parent="DaftarLocker" unique_id=1800000807 instance=ExtResource("7_lemari")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 0.01, -2.28)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerBelakang3" unique_id=1800000808]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerBelakang3/Col" unique_id=1800000809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerBelakang4" parent="DaftarLocker" unique_id=1800000810 instance=ExtResource("7_lemari")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.2, 0.01, -2.28)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerBelakang4" unique_id=1800000811]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerBelakang4/Col" unique_id=1800000812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerBelakang5" parent="DaftarLocker" unique_id=1800000813 instance=ExtResource("7_lemari")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 0.01, -2.28)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerBelakang5" unique_id=1800000814]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerBelakang5/Col" unique_id=1800000815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerBelakang6" parent="DaftarLocker" unique_id=1800000816 instance=ExtResource("7_lemari")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0.01, -2.28)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerBelakang6" unique_id=1800000817]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerBelakang6/Col" unique_id=1800000818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerBelakang7" parent="DaftarLocker" unique_id=1800000819 instance=ExtResource("7_lemari")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0.01, -2.28)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerBelakang7" unique_id=1800000820]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerBelakang7/Col" unique_id=1800000821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="CabinetBelakang1" parent="DaftarLocker" unique_id=1800000822 instance=ExtResource("16_cabinet2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.2, 0.01, -2.32)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/CabinetBelakang1" unique_id=1800000823]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/CabinetBelakang1/Col" unique_id=1800000824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, 0)
+shape = SubResource("Box_Cabinet2Col")
+
+[node name="CabinetBelakang2" parent="DaftarLocker" unique_id=1800000825 instance=ExtResource("15_cabinet1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.1, 0.01, -2.26)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/CabinetBelakang2" unique_id=1800000826]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/CabinetBelakang2/Col" unique_id=1800000827]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+shape = SubResource("Box_Cabinet1Col")
+
+[node name="CabinetBelakang3" parent="DaftarLocker" unique_id=1800000828 instance=ExtResource("15_cabinet1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.52, 0.01, -2.26)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/CabinetBelakang3" unique_id=1800000829]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/CabinetBelakang3/Col" unique_id=1800000830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+shape = SubResource("Box_Cabinet1Col")
+
+[node name="LockerBelakang8" parent="DaftarLocker" unique_id=1800000831 instance=ExtResource("7_lemari")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.5, 0.01, -2.28)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerBelakang8" unique_id=1800000832]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerBelakang8/Col" unique_id=1800000833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerBelakang9" parent="DaftarLocker" unique_id=1800000834 instance=ExtResource("7_lemari")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.5, 0.01, -2.28)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerBelakang9" unique_id=1800000835]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerBelakang9/Col" unique_id=1800000836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerDepanBaru1" parent="DaftarLocker" unique_id=1800000837 instance=ExtResource("7_lemari")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22.5, 0.01, 0.9)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerDepanBaru1" unique_id=1800000838]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerDepanBaru1/Col" unique_id=1800000839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerDepanBaru2" parent="DaftarLocker" unique_id=1800000840 instance=ExtResource("7_lemari")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 23.5, 0.01, 0.9)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerDepanBaru2" unique_id=1800000841]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerDepanBaru2/Col" unique_id=1800000842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerDepanBaru3" parent="DaftarLocker" unique_id=1800000843 instance=ExtResource("7_lemari")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 29.5, 0.01, 0.9)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerDepanBaru3" unique_id=1800000844]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerDepanBaru3/Col" unique_id=1800000845]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerDepanBaru4" parent="DaftarLocker" unique_id=1800000846 instance=ExtResource("7_lemari")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 30.5, 0.01, 0.9)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerDepanBaru4" unique_id=1800000847]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerDepanBaru4/Col" unique_id=1800000848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerDepanBaru5" parent="DaftarLocker" unique_id=1800000849 instance=ExtResource("7_lemari")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 31.5, 0.01, 0.9)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerDepanBaru5" unique_id=1800000850]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerDepanBaru5/Col" unique_id=1800000851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerDepanBaru6" parent="DaftarLocker" unique_id=1800000852 instance=ExtResource("7_lemari")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 34.1, 0.01, 0.9)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerDepanBaru6" unique_id=1800000853]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerDepanBaru6/Col" unique_id=1800000854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerDepanBaru7" parent="DaftarLocker" unique_id=1800000855 instance=ExtResource("7_lemari")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 35.1, 0.01, 0.9)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerDepanBaru7" unique_id=1800000856]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerDepanBaru7/Col" unique_id=1800000857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="CabinetDepan1" parent="DaftarLocker" unique_id=1800000858 instance=ExtResource("15_cabinet1")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 37.9, 0.01, 0.84)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/CabinetDepan1" unique_id=1800000859]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/CabinetDepan1/Col" unique_id=1800000860]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+shape = SubResource("Box_Cabinet1Col")
+
+[node name="CabinetDepan2" parent="DaftarLocker" unique_id=1800000861 instance=ExtResource("15_cabinet1")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 38.32, 0.01, 0.84)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/CabinetDepan2" unique_id=1800000862]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/CabinetDepan2/Col" unique_id=1800000863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+shape = SubResource("Box_Cabinet1Col")
+
+[node name="LockerDepanBaru8" parent="DaftarLocker" unique_id=1800000864 instance=ExtResource("7_lemari")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 45.5, 0.01, 0.9)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerDepanBaru8" unique_id=1800000865]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerDepanBaru8/Col" unique_id=1800000866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="LockerDepanBaru9" parent="DaftarLocker" unique_id=1800000867 instance=ExtResource("7_lemari")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 46.5, 0.01, 0.9)
+
+[node name="Col" type="StaticBody3D" parent="DaftarLocker/LockerDepanBaru9" unique_id=1800000868]
+
+[node name="Shape" type="CollisionShape3D" parent="DaftarLocker/LockerDepanBaru9/Col" unique_id=1800000869]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Box_LemariCol")
+
+[node name="DekorasiLorong" type="Node3D" parent="." unique_id=1800000990]
+
+[node name="MadingLorong1" parent="DekorasiLorong" unique_id=1800000991 instance=ExtResource("17_mading")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.85, -2.51)
+
+[node name="MadingLorong2" parent="DekorasiLorong" unique_id=1800000992 instance=ExtResource("17_mading")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 1.85, -2.51)
+
+[node name="MadingLorong3" parent="DekorasiLorong" unique_id=1800000993 instance=ExtResource("17_mading")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.0, 1.85, -2.51)
+
+[node name="PlantLorong1" parent="DekorasiLorong" unique_id=1800000994 instance=ExtResource("18_plant1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 0.01, -2.35)
+
+[node name="Col" type="StaticBody3D" parent="DekorasiLorong/PlantLorong1" unique_id=1800000995]
+
+[node name="Shape" type="CollisionShape3D" parent="DekorasiLorong/PlantLorong1/Col" unique_id=1800000996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+shape = SubResource("Box_Plant1Col")
+
+[node name="PlantLorong2" parent="DekorasiLorong" unique_id=1800000997 instance=ExtResource("18_plant1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0.01, 0.92)
+
+[node name="Col" type="StaticBody3D" parent="DekorasiLorong/PlantLorong2" unique_id=1800000998]
+
+[node name="Shape" type="CollisionShape3D" parent="DekorasiLorong/PlantLorong2/Col" unique_id=1800000999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+shape = SubResource("Box_Plant1Col")
+
+[node name="PlantLorong3" parent="DekorasiLorong" unique_id=1800001000 instance=ExtResource("18_plant1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.4, 0.01, -2.35)
+
+[node name="Col" type="StaticBody3D" parent="DekorasiLorong/PlantLorong3" unique_id=1800001001]
+
+[node name="Shape" type="CollisionShape3D" parent="DekorasiLorong/PlantLorong3/Col" unique_id=1800001002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+shape = SubResource("Box_Plant1Col")
+
+[node name="PlantLorong4" parent="DekorasiLorong" unique_id=1800001003 instance=ExtResource("18_plant1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.8, 0.01, -2.35)
+
+[node name="Col" type="StaticBody3D" parent="DekorasiLorong/PlantLorong4" unique_id=1800001004]
+
+[node name="Shape" type="CollisionShape3D" parent="DekorasiLorong/PlantLorong4/Col" unique_id=1800001005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+shape = SubResource("Box_Plant1Col")
+
+[node name="PlantLorong5" parent="DekorasiLorong" unique_id=1800001006 instance=ExtResource("18_plant1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.7, 0.01, -2.35)
+
+[node name="Col" type="StaticBody3D" parent="DekorasiLorong/PlantLorong5" unique_id=1800001007]
+
+[node name="Shape" type="CollisionShape3D" parent="DekorasiLorong/PlantLorong5/Col" unique_id=1800001008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+shape = SubResource("Box_Plant1Col")
+
+[node name="PlantMejaLorong" parent="DekorasiLorong" unique_id=1800001009 instance=ExtResource("19_plant2")]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, 23.38, 0.76, -1.95)
+
+[node name="BinderLorong1" parent="DekorasiLorong" unique_id=1800001010 instance=ExtResource("20_binder1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.65, 0.76, -1.95)
+
+[node name="BinderLorong2" parent="DekorasiLorong" unique_id=1800001011 instance=ExtResource("21_binder2")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22.77, 0.76, -1.95)
+
+[node name="BinderLorong3" parent="DekorasiLorong" unique_id=1800001012 instance=ExtResource("22_binder3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.95, 1.12, -2.32)
+
+[node name="BinderLorong4" parent="DekorasiLorong" unique_id=1800001013 instance=ExtResource("20_binder1")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 30.08, 1.12, -2.32)
+
+[node name="LampuCabinetLorong" parent="DekorasiLorong" unique_id=1800001014 instance=ExtResource("23_lampu_meja")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.42, 1.12, -2.32)
 
 [node name="Rintangan" type="Node3D" parent="." unique_id=1800000301]
 

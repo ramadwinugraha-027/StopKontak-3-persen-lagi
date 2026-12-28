@@ -7,13 +7,18 @@
 [ext_resource type="PackedScene" uid="uid://cjmlcij848kl2" path="res://assets/eksternal/window_small.glb" id="5_jendela"]
 [ext_resource type="PackedScene" uid="uid://desbgu3yqluwc" path="res://assets/eksternal/monitor.glb" id="9_monitor"]
 [ext_resource type="PackedScene" uid="uid://bkqms7a0w68fd" path="res://assets/models/rena/rak_buku.glb" id="10_rak_buku"]
+[ext_resource type="Material" path="res://assets/eksternal/Tiles107/Tiles107_1K-JPG.tres" id="11_tiles107"]
+[ext_resource type="PackedScene" uid="uid://cdjp4dve4mgdg" path="res://assets/eksternal/cork-bulletin-board.glb" id="14_mading"]
+[ext_resource type="PackedScene" uid="uid://dbta8csthhvll" path="res://assets/eksternal/plant/plant1.glb" id="15_plant1"]
+[ext_resource type="PackedScene" uid="uid://fvrx3rd1siy" path="res://assets/eksternal/plant/plant2.glb" id="16_plant2"]
+[ext_resource type="PackedScene" uid="uid://bx55i2pd6lx4p" path="res://assets/eksternal/cabinet/Cabinet1.glb" id="17_cabinet1"]
+[ext_resource type="PackedScene" uid="uid://dyxkvyj15qm8l" path="res://assets/eksternal/cabinet/Cabinet2.glb" id="18_cabinet2"]
+[ext_resource type="PackedScene" uid="uid://b88uvwcgd32s4" path="res://assets/eksternal/office binder file/binder1.glb" id="19_binder1"]
+[ext_resource type="PackedScene" uid="uid://mk183cx34rw7" path="res://assets/eksternal/office binder file/binder2.glb" id="20_binder2"]
+[ext_resource type="PackedScene" uid="uid://ce0te4kxvkvkc" path="res://assets/eksternal/office binder file/binder3.glb" id="21_binder3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dinding_krem"]
 albedo_color = Color(0.9, 0.86, 0.76, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_LantaiKayu"]
-albedo_color = Color(0.42, 0.28, 0.17, 1)
-roughness = 0.65
 
 [sub_resource type="StandardMaterial3D" id="Mat_BingkaiAbu"]
 albedo_color = Color(0.72, 0.74, 0.77, 1)
@@ -34,6 +39,15 @@ size = Vector3(1.04, 1.66, 0.4)
 
 [sub_resource type="BoxShape3D" id="Box_JendelaBelakangCol"]
 size = Vector3(2.2, 1.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="Box_Cabinet1Col"]
+size = Vector3(0.42, 1.35, 0.65)
+
+[sub_resource type="BoxShape3D" id="Box_Cabinet2Col"]
+size = Vector3(0.92, 1.15, 0.48)
+
+[sub_resource type="BoxShape3D" id="Box_Plant1Col"]
+size = Vector3(0.46, 1.32, 0.46)
 
 [node name="Kelas2" type="Node3D" unique_id=534253397]
 
@@ -102,7 +116,7 @@ shape = SubResource("Box_JendelaBelakangCol")
 [node name="LantaiKayu" type="CSGBox3D" parent="." unique_id=1670151655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 0.005, 5.2)
 size = Vector3(12.2, 0.01, 7.6)
-material = SubResource("Mat_LantaiKayu")
+material = ExtResource("11_tiles107")
 
 [node name="BingkaiPapan" type="CSGBox3D" parent="." unique_id=555986453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 1.85, 8.98)
@@ -719,3 +733,71 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 11.58, 0.01, 8.35)
 [node name="Shape" type="CollisionShape3D" parent="RakBuku2/Col" unique_id=1800000212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.83, 0)
 shape = SubResource("Box_RakBukuCol")
+
+[node name="DekorasiKelas2" type="Node3D" parent="." unique_id=1800000930]
+
+[node name="MonitorDosen" parent="DekorasiKelas2" unique_id=1800000931 instance=ExtResource("9_monitor")]
+transform = Transform3D(-0.031, 0, 0, 0, 0.031, 0, 0, 0, -0.031, 5.05, 0.76, 7.96)
+
+[node name="BinderDosen1" parent="DekorasiKelas2" unique_id=1800000933 instance=ExtResource("19_binder1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.68, 0.76, 8.02)
+
+[node name="BinderDosen2" parent="DekorasiKelas2" unique_id=1800000934 instance=ExtResource("20_binder2")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.15, 0.76, 8.0)
+
+[node name="BinderDosen3" parent="DekorasiKelas2" unique_id=1800000935 instance=ExtResource("21_binder3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.27, 0.76, 8.0)
+
+[node name="MadingKelas2" parent="DekorasiKelas2" unique_id=1800000939 instance=ExtResource("14_mading")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 11.71, 1.85, 3.2)
+
+[node name="PlantPojokKiri" parent="DekorasiKelas2" unique_id=1800000940 instance=ExtResource("15_plant1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.01, 8.55)
+
+[node name="Col" type="StaticBody3D" parent="DekorasiKelas2/PlantPojokKiri" unique_id=1800000941]
+
+[node name="Shape" type="CollisionShape3D" parent="DekorasiKelas2/PlantPojokKiri/Col" unique_id=1800000942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+shape = SubResource("Box_Plant1Col")
+
+[node name="PlantPojokKanan" parent="DekorasiKelas2" unique_id=1800000943 instance=ExtResource("15_plant1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.35, 0.01, 2.0)
+
+[node name="Col" type="StaticBody3D" parent="DekorasiKelas2/PlantPojokKanan" unique_id=1800000944]
+
+[node name="Shape" type="CollisionShape3D" parent="DekorasiKelas2/PlantPojokKanan/Col" unique_id=1800000945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+shape = SubResource("Box_Plant1Col")
+
+[node name="CabinetKelas2_1" parent="DekorasiKelas2" unique_id=1800000946 instance=ExtResource("17_cabinet1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 11.5, 0.01, 6.4)
+
+[node name="Col" type="StaticBody3D" parent="DekorasiKelas2/CabinetKelas2_1" unique_id=1800000947]
+
+[node name="Shape" type="CollisionShape3D" parent="DekorasiKelas2/CabinetKelas2_1/Col" unique_id=1800000948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+shape = SubResource("Box_Cabinet1Col")
+
+[node name="CabinetKelas2_2" parent="DekorasiKelas2" unique_id=1800000949 instance=ExtResource("17_cabinet1")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 11.5, 0.01, 6.0)
+
+[node name="Col" type="StaticBody3D" parent="DekorasiKelas2/CabinetKelas2_2" unique_id=1800000950]
+
+[node name="Shape" type="CollisionShape3D" parent="DekorasiKelas2/CabinetKelas2_2/Col" unique_id=1800000951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+shape = SubResource("Box_Cabinet1Col")
+
+[node name="CabinetKelas2_Lebar" parent="DekorasiKelas2" unique_id=1800000952 instance=ExtResource("18_cabinet2")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 10.25, 0.01, 8.68)
+
+[node name="Col" type="StaticBody3D" parent="DekorasiKelas2/CabinetKelas2_Lebar" unique_id=1800000953]
+
+[node name="Shape" type="CollisionShape3D" parent="DekorasiKelas2/CabinetKelas2_Lebar/Col" unique_id=1800000954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, 0)
+shape = SubResource("Box_Cabinet2Col")
+
+[node name="PlantCabinetKelas2" parent="DekorasiKelas2" unique_id=1800000955 instance=ExtResource("16_plant2")]
+transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, 10.45, 1.12, 8.68)
+
+[node name="BinderCabinetKelas2" parent="DekorasiKelas2" unique_id=1800000956 instance=ExtResource("19_binder1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0, 1.12, 8.68)
