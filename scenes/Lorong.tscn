@@ -17,7 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://fvrx3rd1siy" path="res://assets/eksternal/plant/plant2.glb" id="19_plant2"]
 [ext_resource type="PackedScene" uid="uid://b88uvwcgd32s4" path="res://assets/eksternal/office binder file/binder1.glb" id="20_binder1"]
 [ext_resource type="PackedScene" uid="uid://mk183cx34rw7" path="res://assets/eksternal/office binder file/binder2.glb" id="21_binder2"]
-[ext_resource type="PackedScene" uid="uid://ce0te4kxvkvkc" path="res://assets/eksternal/office binder file/binder3.glb" id="22_binder3"]
 [ext_resource type="PackedScene" uid="uid://cm2thioqrp6vs" path="res://assets/models/rena/lampu_meja.glb" id="23_lampu_meja"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dinding_krem"]
@@ -895,7 +894,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.65, 0.76, -1.95)
 [node name="BinderLorong2" parent="DekorasiLorong" unique_id=1800001011 instance=ExtResource("21_binder2")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 22.77, 0.76, -1.95)
 
-[node name="BinderLorong3" parent="DekorasiLorong" unique_id=1800001012 instance=ExtResource("22_binder3")]
+[node name="BinderLorong3" parent="DekorasiLorong" unique_id=1800001012 instance=ExtResource("21_binder2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.95, 1.12, -2.32)
 
 [node name="BinderLorong4" parent="DekorasiLorong" unique_id=1800001013 instance=ExtResource("20_binder1")]
