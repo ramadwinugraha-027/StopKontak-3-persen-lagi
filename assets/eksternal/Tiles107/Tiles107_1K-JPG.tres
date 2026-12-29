@@ -1,9 +1,9 @@
-[gd_resource type="StandardMaterial3D" load_steps=5 format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cq2odfefqdpwd"]
 
-[ext_resource type="Texture2D" path="res://assets/eksternal/Tiles107/Tiles107_1K-JPG_Color.jpg" id="1_color"]
-[ext_resource type="Texture2D" path="res://assets/eksternal/Tiles107/Tiles107_1K-JPG_AmbientOcclusion.jpg" id="2_ao"]
-[ext_resource type="Texture2D" path="res://assets/eksternal/Tiles107/Tiles107_1K-JPG_Roughness.jpg" id="3_roughness"]
-[ext_resource type="Texture2D" path="res://assets/eksternal/Tiles107/Tiles107_1K-JPG_NormalGL.jpg" id="4_normal"]
+[ext_resource type="Texture2D" uid="uid://dou6nkqudmh7u" path="res://assets/eksternal/Tiles107/Tiles107_1K-JPG_Color.jpg" id="1_color"]
+[ext_resource type="Texture2D" uid="uid://dqqxja5pbss1c" path="res://assets/eksternal/Tiles107/Tiles107_1K-JPG_AmbientOcclusion.jpg" id="2_ao"]
+[ext_resource type="Texture2D" uid="uid://cselvu6wlhqql" path="res://assets/eksternal/Tiles107/Tiles107_1K-JPG_Roughness.jpg" id="3_roughness"]
+[ext_resource type="Texture2D" uid="uid://c66q8pcdche22" path="res://assets/eksternal/Tiles107/Tiles107_1K-JPG_NormalGL.jpg" id="4_normal"]
 
 [resource]
 albedo_texture = ExtResource("1_color")

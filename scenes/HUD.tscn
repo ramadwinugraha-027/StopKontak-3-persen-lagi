@@ -1,3 +1,484 @@
 [gd_scene format=3 uid="uid://tumtegna0hm0"]
 
+[ext_resource type="Script" uid="uid://x1xhm2aulcld" path="res://scripts/HudController.cs" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_KartuBaterai"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.11, 0.1, 0.13, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.78, 0.66, 0.35)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BarLatar"]
+bg_color = Color(1, 1, 1, 0.14)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BarIsi"]
+bg_color = Color(0.38, 0.8, 0.49, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_KartuUmum"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.11, 0.1, 0.13, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.78, 0.66, 0.35)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_TitikBidik"]
+bg_color = Color(1, 1, 1, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 0.65)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Petunjuk"]
+content_margin_left = 16.0
+content_margin_top = 7.0
+content_margin_right = 16.0
+content_margin_bottom = 7.0
+bg_color = Color(0.11, 0.1, 0.13, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.98, 0.8, 0.42, 0.65)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Notif"]
+content_margin_left = 18.0
+content_margin_top = 10.0
+content_margin_right = 18.0
+content_margin_bottom = 10.0
+bg_color = Color(0.11, 0.1, 0.13, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.95, 0.74, 0.3, 0.7)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_KartuPause"]
+content_margin_left = 28.0
+content_margin_top = 22.0
+content_margin_right = 28.0
+content_margin_bottom = 22.0
+bg_color = Color(0.11, 0.1, 0.13, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.78, 0.66, 0.35)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_KartuAkhir"]
+content_margin_left = 26.0
+content_margin_top = 16.0
+content_margin_right = 26.0
+content_margin_bottom = 16.0
+bg_color = Color(0.11, 0.1, 0.13, 0.8)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.85, 0.78, 0.66, 0.35)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [node name="HUD" type="CanvasLayer" unique_id=545375942]
+process_mode = 3
+script = ExtResource("1_hud")
+
+[node name="WadahUtama" type="Control" parent="." unique_id=487143158]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WadahHudBermain" type="Control" parent="WadahUtama" unique_id=1797552743]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelBaterai" type="PanelContainer" parent="WadahUtama/WadahHudBermain" unique_id=423238418]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 20.0
+offset_right = 270.0
+offset_bottom = 114.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_KartuBaterai")
+
+[node name="IsiBaterai" type="VBoxContainer" parent="WadahUtama/WadahHudBermain/PanelBaterai" unique_id=404330244]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BarisJudulBaterai" type="HBoxContainer" parent="WadahUtama/WadahHudBermain/PanelBaterai/IsiBaterai" unique_id=1996265035]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="JudulBaterai" type="Label" parent="WadahUtama/WadahHudBermain/PanelBaterai/IsiBaterai/BarisJudulBaterai" unique_id=679813612]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.77, 0.7, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "BATERAI LAPTOP"
+
+[node name="LabelBaterai" type="Label" parent="WadahUtama/WadahHudBermain/PanelBaterai/IsiBaterai/BarisJudulBaterai" unique_id=1949774750]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.96, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 20
+text = "3.0%"
+horizontal_alignment = 2
+
+[node name="BarBaterai" type="ProgressBar" parent="WadahUtama/WadahHudBermain/PanelBaterai/IsiBaterai" unique_id=1458114599]
+custom_minimum_size = Vector2(220, 12)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBox_BarLatar")
+theme_override_styles/fill = SubResource("StyleBox_BarIsi")
+max_value = 3.0
+value = 3.0
+show_percentage = false
+
+[node name="LabelWaktu" type="Label" parent="WadahUtama/WadahHudBermain/PanelBaterai/IsiBaterai" unique_id=1031457493]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.77, 0.7, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "Sisa waktu ~ 04:00"
+
+[node name="LabelKritis" type="Label" parent="WadahUtama/WadahHudBermain/PanelBaterai/IsiBaterai" unique_id=500219373]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.3, 0.28, 1)
+theme_override_font_sizes/font_size = 12
+text = "BATERAI KRITIS! Segera cari stopkontak!"
+
+[node name="PanelProgres" type="PanelContainer" parent="WadahUtama/WadahHudBermain" unique_id=2069197351]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -330.0
+offset_top = 20.0
+offset_right = -22.0
+offset_bottom = 175.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_KartuUmum")
+
+[node name="IsiProgres" type="VBoxContainer" parent="WadahUtama/WadahHudBermain/PanelProgres" unique_id=460647103]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LabelProgres" type="Label" parent="WadahUtama/WadahHudBermain/PanelProgres/IsiProgres" unique_id=473417021]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 18
+text = "Stopkontak: 0/13"
+horizontal_alignment = 2
+
+[node name="WadahChecklist" type="GridContainer" parent="WadahUtama/WadahHudBermain/PanelProgres/IsiProgres" unique_id=589614240]
+layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 3
+columns = 2
+
+[node name="ItemKelas1" type="Label" parent="WadahUtama/WadahHudBermain/PanelProgres/IsiProgres/WadahChecklist" unique_id=1809734688]
+custom_minimum_size = Vector2(126, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 13
+text = "[ ] Kelas 1 (0/2)"
+
+[node name="ItemKelas4" type="Label" parent="WadahUtama/WadahHudBermain/PanelProgres/IsiProgres/WadahChecklist" unique_id=358423513]
+custom_minimum_size = Vector2(126, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 13
+text = "[ ] Kelas 4 (0/2)"
+
+[node name="ItemKelas2" type="Label" parent="WadahUtama/WadahHudBermain/PanelProgres/IsiProgres/WadahChecklist" unique_id=912718584]
+custom_minimum_size = Vector2(126, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 13
+text = "[ ] Kelas 2 (0/2)"
+
+[node name="ItemKelas5" type="Label" parent="WadahUtama/WadahHudBermain/PanelProgres/IsiProgres/WadahChecklist" unique_id=2123025639]
+custom_minimum_size = Vector2(126, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 13
+text = "[ ] Kelas 5 (0/2)"
+
+[node name="ItemKelas3" type="Label" parent="WadahUtama/WadahHudBermain/PanelProgres/IsiProgres/WadahChecklist" unique_id=916420181]
+custom_minimum_size = Vector2(126, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 13
+text = "[ ] Aula (0/2)"
+
+[node name="ItemLorong" type="Label" parent="WadahUtama/WadahHudBermain/PanelProgres/IsiProgres/WadahChecklist" unique_id=179408591]
+custom_minimum_size = Vector2(126, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 13
+text = "[ ] Lorong (0/3)"
+
+[node name="LabelTujuan" type="Label" parent="WadahUtama/WadahHudBermain/PanelProgres/IsiProgres" unique_id=1615395398]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.77, 0.7, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "Tujuan: Periksa ruangan yang belum selesai"
+horizontal_alignment = 2
+
+[node name="WadahCrosshair" type="CenterContainer" parent="WadahUtama/WadahHudBermain" unique_id=1720247441]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitikBidik" type="Panel" parent="WadahUtama/WadahHudBermain/WadahCrosshair" unique_id=662036606]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_TitikBidik")
+
+[node name="WadahPetunjuk" type="CenterContainer" parent="WadahUtama/WadahHudBermain" unique_id=1213198957]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 20.0
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelPetunjuk" type="PanelContainer" parent="WadahUtama/WadahHudBermain/WadahPetunjuk" unique_id=1861107113]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_Petunjuk")
+
+[node name="LabelPetunjuk" type="Label" parent="WadahUtama/WadahHudBermain/WadahPetunjuk/PanelPetunjuk" unique_id=839513547]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.8, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="WadahNotif" type="CenterContainer" parent="WadahUtama/WadahHudBermain" unique_id=1388252628]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 24.0
+offset_bottom = 86.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="PanelNotif" type="PanelContainer" parent="WadahUtama/WadahHudBermain/WadahNotif" unique_id=309527571]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_Notif")
+
+[node name="LabelNotif" type="Label" parent="WadahUtama/WadahHudBermain/WadahNotif/PanelNotif" unique_id=1316295072]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="OverlayPause" type="Control" parent="WadahUtama" unique_id=577574795]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Redup" type="ColorRect" parent="WadahUtama/OverlayPause" unique_id=1965324311]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.03, 0.05, 0.65)
+
+[node name="Tengah" type="CenterContainer" parent="WadahUtama/OverlayPause" unique_id=200207924]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="KartuPause" type="PanelContainer" parent="WadahUtama/OverlayPause/Tengah" unique_id=687764641]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_KartuPause")
+
+[node name="IsiPause" type="VBoxContainer" parent="WadahUtama/OverlayPause/Tengah/KartuPause" unique_id=825171862]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="JudulPause" type="Label" parent="WadahUtama/OverlayPause/Tengah/KartuPause/IsiPause" unique_id=1018024718]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+text = "PERMAINAN DIJEDA"
+horizontal_alignment = 1
+
+[node name="BtnLanjut" type="Button" parent="WadahUtama/OverlayPause/Tengah/KartuPause/IsiPause" unique_id=1201660058]
+custom_minimum_size = Vector2(210, 38)
+layout_mode = 2
+text = "Lanjutkan (Esc)"
+
+[node name="BtnUlang" type="Button" parent="WadahUtama/OverlayPause/Tengah/KartuPause/IsiPause" unique_id=1541021337]
+custom_minimum_size = Vector2(210, 38)
+layout_mode = 2
+text = "Main Lagi"
+
+[node name="OverlayAkhir" type="Control" parent="WadahUtama" unique_id=1070668339]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LatarAkhir" type="ColorRect" parent="WadahUtama/OverlayAkhir" unique_id=843088312]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.03, 0.05, 1)
+
+[node name="VideoAkhir" type="VideoStreamPlayer" parent="WadahUtama/OverlayAkhir" unique_id=642655832]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand = true
+
+[node name="BgmAkhir" type="AudioStreamPlayer" parent="WadahUtama/OverlayAkhir" unique_id=886582350]
+volume_db = -8.0
+
+[node name="LabelSkipAkhir" type="Label" parent="WadahUtama/OverlayAkhir" unique_id=1946958966]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -44.0
+offset_right = -24.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.96, 0.8)
+theme_override_font_sizes/font_size = 16
+text = "Tekan [Spasi] untuk melewati"
+horizontal_alignment = 2
+
+[node name="WadahTombolAkhir" type="CenterContainer" parent="WadahUtama/OverlayAkhir" unique_id=1543024437]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -175.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PanelAkhir" type="PanelContainer" parent="WadahUtama/OverlayAkhir/WadahTombolAkhir" unique_id=707371936]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_KartuAkhir")
+
+[node name="IsiAkhir" type="VBoxContainer" parent="WadahUtama/OverlayAkhir/WadahTombolAkhir/PanelAkhir" unique_id=2145326895]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LabelJudulAkhir" type="Label" parent="WadahUtama/OverlayAkhir/WadahTombolAkhir/PanelAkhir/IsiAkhir" unique_id=126180848]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+
+[node name="LabelSubAkhir" type="Label" parent="WadahUtama/OverlayAkhir/WadahTombolAkhir/PanelAkhir/IsiAkhir" unique_id=1455364909]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.77, 0.7, 0.9)
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+
+[node name="BarisTombolAkhir" type="HBoxContainer" parent="WadahUtama/OverlayAkhir/WadahTombolAkhir/PanelAkhir/IsiAkhir" unique_id=658430342]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="BtnMainLagi" type="Button" parent="WadahUtama/OverlayAkhir/WadahTombolAkhir/PanelAkhir/IsiAkhir/BarisTombolAkhir" unique_id=1494630417]
+custom_minimum_size = Vector2(140, 38)
+layout_mode = 2
+text = "Main Lagi"
+
+[node name="BtnKeluar" type="Button" parent="WadahUtama/OverlayAkhir/WadahTombolAkhir/PanelAkhir/IsiAkhir/BarisTombolAkhir" unique_id=2043633064]
+custom_minimum_size = Vector2(120, 38)
+layout_mode = 2
+text = "Keluar"
