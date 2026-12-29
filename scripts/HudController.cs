@@ -37,17 +37,24 @@ public partial class HudController : CanvasLayer
 	private Control _wadahHudBermain;
 	private Control _overlayPause;
 	private Control _overlayAkhir;
+	private ColorRect _latarAkhir;
 	private VideoStreamPlayer _videoAkhir;
 	private AudioStreamPlayer _bgmAkhir;
 	private Label _labelSkipAkhir;
 	private PanelContainer _panelAkhir;
+	private Label _labelStatusAkhir;
 	private Label _labelJudulAkhir;
 	private Label _labelSubAkhir;
+	private Label _nilaiStatBaterai;
+	private Label _nilaiStatWaktu;
+	private Label _nilaiStatStopkontak;
+	private Label _labelRekorAkhir;
 
 	private Button _btnLanjut;
 	private Button _btnUlang;
 	private Button _btnMainLagi;
-	private Button _btnKeluar;
+	private Button _btnMenuUtama;
+	private bool _hasilAkhirMenang = false;
 
 	private InteraksiPlayer _interaksiPlayer;
 
@@ -100,8 +107,8 @@ public partial class HudController : CanvasLayer
 			_btnUlang.Pressed -= SaatKlikMainLagi;
 		if (_btnMainLagi != null && IsInstanceValid(_btnMainLagi))
 			_btnMainLagi.Pressed -= SaatKlikMainLagi;
-		if (_btnKeluar != null && IsInstanceValid(_btnKeluar))
-			_btnKeluar.Pressed -= SaatKlikKeluar;
+		if (_btnMenuUtama != null && IsInstanceValid(_btnMenuUtama))
+			_btnMenuUtama.Pressed -= SaatKlikMenuUtama;
 	}
 
 	public override void _Input(InputEvent @event)
@@ -178,14 +185,20 @@ public partial class HudController : CanvasLayer
 		_btnUlang = _overlayPause.GetNode<Button>("Tengah/KartuPause/IsiPause/BtnUlang");
 
 		_overlayAkhir = GetNode<Control>("WadahUtama/OverlayAkhir");
+		_latarAkhir = _overlayAkhir.GetNode<ColorRect>("LatarAkhir");
 		_videoAkhir = _overlayAkhir.GetNode<VideoStreamPlayer>("VideoAkhir");
 		_bgmAkhir = _overlayAkhir.GetNode<AudioStreamPlayer>("BgmAkhir");
 		_labelSkipAkhir = _overlayAkhir.GetNode<Label>("LabelSkipAkhir");
 		_panelAkhir = _overlayAkhir.GetNode<PanelContainer>("WadahTombolAkhir/PanelAkhir");
+		_labelStatusAkhir = _panelAkhir.GetNode<Label>("IsiAkhir/BarisKicker/LabelStatusAkhir");
 		_labelJudulAkhir = _panelAkhir.GetNode<Label>("IsiAkhir/LabelJudulAkhir");
 		_labelSubAkhir = _panelAkhir.GetNode<Label>("IsiAkhir/LabelSubAkhir");
+		_nilaiStatBaterai = _panelAkhir.GetNode<Label>("IsiAkhir/BarisStatAkhir/KolomBaterai/NilaiStatBaterai");
+		_nilaiStatWaktu = _panelAkhir.GetNode<Label>("IsiAkhir/BarisStatAkhir/KolomWaktu/NilaiStatWaktu");
+		_nilaiStatStopkontak = _panelAkhir.GetNode<Label>("IsiAkhir/BarisStatAkhir/KolomStopkontak/NilaiStatStopkontak");
+		_labelRekorAkhir = _panelAkhir.GetNode<Label>("IsiAkhir/LabelRekorAkhir");
 		_btnMainLagi = _panelAkhir.GetNode<Button>("IsiAkhir/BarisTombolAkhir/BtnMainLagi");
-		_btnKeluar = _panelAkhir.GetNode<Button>("IsiAkhir/BarisTombolAkhir/BtnKeluar");
+		_btnMenuUtama = _panelAkhir.GetNode<Button>("IsiAkhir/BarisTombolAkhir/BtnMenuUtama");
 	}
 
 	private void HubungkanSinyal()
@@ -209,7 +222,7 @@ public partial class HudController : CanvasLayer
 		_btnLanjut.Pressed += SaatKlikLanjut;
 		_btnUlang.Pressed += SaatKlikMainLagi;
 		_btnMainLagi.Pressed += SaatKlikMainLagi;
-		_btnKeluar.Pressed += SaatKlikKeluar;
+		_btnMenuUtama.Pressed += SaatKlikMenuUtama;
 	}
 
 	private void SinkronkanDataAwal()
@@ -381,27 +394,36 @@ public partial class HudController : CanvasLayer
 
 	private void MulaiLayarAkhir(bool menang)
 	{
+		_hasilAkhirMenang = menang;
 		_overlayPause.Visible = false;
 		_wadahHudBermain.Visible = false;
 
 		GetTree().CurrentScene?.GetNodeOrNull<AudioStreamPlayer>("BgmGame")?.Stop();
 
+		// Latar gelap penuh selama video cutscene diputar
+		_latarAkhir.Color = new Color(0.03f, 0.03f, 0.05f, 1f);
 		_overlayAkhir.Visible = true;
 		_panelAkhir.Visible = false;
 		_labelSkipAkhir.Visible = true;
 
 		if (menang)
 		{
-			_labelJudulAkhir.Text = "MISI SELESAI — LAPTOP TERISI DAYA!";
-			_labelJudulAkhir.AddThemeColorOverride("font_color", _warnaHijau);
+			_labelStatusAkhir.Text = "MISI SELESAI";
+			_labelStatusAkhir.AddThemeColorOverride("font_color", new Color(0.65f, 0.85f, 0.70f, 1f));
+			_labelJudulAkhir.Text = "LAPTOP TERISI DAYA";
 			_labelSubAkhir.Text = "Kamu berhasil menemukan stopkontak aktif tepat waktu.";
+			_btnMainLagi.Text = "MAIN LAGI";
 		}
 		else
 		{
-			_labelJudulAkhir.Text = "GAME OVER — BATERAI LAPTOP HABIS (0%)";
-			_labelJudulAkhir.AddThemeColorOverride("font_color", _warnaMerah);
-			_labelSubAkhir.Text = "Baterai keburu habis sebelum tugas sempat dikumpulkan.";
+			_labelStatusAkhir.Text = "GAME OVER";
+			_labelStatusAkhir.AddThemeColorOverride("font_color", new Color(0.90f, 0.55f, 0.53f, 1f));
+			_labelJudulAkhir.Text = "BATERAI LAPTOP HABIS";
+			_labelSubAkhir.Text = "Baterai mencapai 0% sebelum tugas sempat dikumpulkan.";
+			_btnMainLagi.Text = "COBA LAGI";
 		}
+
+		PerbaruiStatistikLayarAkhir(menang);
 
 		string jalurBgm = menang
 			? "res://assets/audio/bgm_menang_riang.mp3"
@@ -430,15 +452,77 @@ public partial class HudController : CanvasLayer
 		}
 	}
 
+	private void PerbaruiStatistikLayarAkhir(bool menang)
+	{
+		if (GameManager.Instance == null)
+			return;
+
+		GameManager gm = GameManager.Instance;
+		_nilaiStatBaterai.Text = $"{gm.BateraiSekarang:0.0}%";
+		_nilaiStatBaterai.AddThemeColorOverride(
+			"font_color",
+			menang ? new Color(0.51f, 0.83f, 0.59f, 1f) : _warnaMerah
+		);
+		_nilaiStatWaktu.Text = GameManager.FormatWaktu(gm.WaktuBermainDetik);
+		_nilaiStatStopkontak.Text = $"{gm.JumlahStopkontakDiperiksa} / {gm.TargetStopkontak}";
+
+		if (gm.SudahPunyaRekor)
+		{
+			string waktuRekor = GameManager.FormatWaktu(gm.RekorWaktuTercepat);
+			string teksRekor = $"Rekor Terbaik: {gm.RekorBateraiTerbaik:0.0}% ({waktuRekor})";
+			if (menang && gm.ApakahRekorBaru)
+			{
+				_labelRekorAkhir.Text = $"{teksRekor}  —  Rekor Baru";
+				_labelRekorAkhir.AddThemeColorOverride("font_color", _warnaEmas);
+			}
+			else
+			{
+				_labelRekorAkhir.Text = teksRekor;
+				_labelRekorAkhir.AddThemeColorOverride("font_color", _warnaTeksRedup);
+			}
+			_labelRekorAkhir.Visible = true;
+		}
+		else
+		{
+			_labelRekorAkhir.Visible = false;
+		}
+	}
+
 	private void TampilkanPanelAkhir()
 	{
 		_labelSkipAkhir.Visible = false;
+
+		// Sembunyikan video dan buat latar menjadi semi-transparan agar ruangan 3D terlihat samar di belakang
+		if (_videoAkhir != null)
+			_videoAkhir.Visible = false;
+
+		if (_latarAkhir != null)
+		{
+			_latarAkhir.Color = _hasilAkhirMenang
+				? new Color(0.04f, 0.04f, 0.05f, 0.82f)
+				: new Color(0.08f, 0.03f, 0.04f, 0.85f);
+		}
+
+		_panelAkhir.Modulate = new Color(1f, 1f, 1f, 0f);
 		_panelAkhir.Visible = true;
+		Tween animasi = CreateTween();
+		animasi.TweenProperty(_panelAkhir, "modulate:a", 1f, 0.35f);
 	}
 
 	private void SaatKlikLanjut() => GameManager.Instance?.SetPause(false);
 
-	private void SaatKlikKeluar() => GetTree().Quit();
+	private void SaatKlikMenuUtama()
+	{
+		_bgmAkhir?.Stop();
+		GameManager.Instance?.HentikanPermainan();
+
+		// Otomatis ke MainMenu.tscn jika sudah dibuat, atau kembali ke main_scene project (Opening.tscn)
+		string jalurMenu = ResourceLoader.Exists("res://scenes/MainMenu.tscn")
+			? "res://scenes/MainMenu.tscn"
+			: ProjectSettings.GetSetting("application/run/main_scene", "res://scenes/Opening.tscn").AsString();
+
+		GetTree().ChangeSceneToFile(jalurMenu);
+	}
 
 	private void SaatKlikMainLagi()
 	{

@@ -48,6 +48,14 @@ public partial class GameManager : Node
 	public bool PermainanSelesai { get; private set; } = false;
 	public bool SedangBerlari { get; set; } = false;
 
+	// Waktu tempuh permainan dan rekor terbaik (disimpan lokal di user://highscore.cfg)
+	private const string JalurFileRekor = "user://highscore.cfg";
+	public float WaktuBermainDetik { get; private set; } = 0f;
+	public bool SudahPunyaRekor { get; private set; } = false;
+	public float RekorBateraiTerbaik { get; private set; } = 0f;
+	public float RekorWaktuTercepat { get; private set; } = 0f;
+	public bool ApakahRekorBaru { get; private set; } = false;
+
 	private bool _sudahPeringatanKritis = false;
 	private float _bateraiTerakhirDicetak = 3.0f;
 	private float _waktuUpdateHudBaterai = 0f;
@@ -83,6 +91,7 @@ public partial class GameManager : Node
 		// Tetap aktif saat game di-pause agar tombol Esc bisa dipakai untuk melanjutkan
 		ProcessMode = ProcessModeEnum.Always;
 		SiapkanAudioSistem();
+		MuatRekorTerbaik();
 	}
 
 	private void SiapkanAudioSistem()
@@ -140,6 +149,9 @@ public partial class GameManager : Node
 
 		if (!PermainanAktif || SedangPause || PermainanSelesai)
 			return;
+
+		// Hitung durasi waktu bermain aktif
+		WaktuBermainDetik += (float)delta;
 
 		// Hitung pengurangan baterai per detik (lebih cepat sedikit saat berlari)
 		float lajuDasar = BateraiAwal / Mathf.Max(1f, DurasiBateraiDetik);
@@ -301,6 +313,7 @@ public partial class GameManager : Node
 		Input.MouseMode = Input.MouseModeEnum.Visible;
 
 		HentikanSuaraKritis();
+		PerbaruiRekorJikaLebihBaik();
 		TampilkanPesan("BERHASIL! Laptop sedang mengisi daya — kamu MENANG!");
 		EmitSignal(SignalName.PermainanMenang);
 	}
@@ -337,6 +350,8 @@ public partial class GameManager : Node
 		SedangPause = false;
 		SedangBerlari = false;
 		BateraiSekarang = BateraiAwal;
+		WaktuBermainDetik = 0f;
+		ApakahRekorBaru = false;
 		_sudahPeringatanKritis = false;
 		_bateraiTerakhirDicetak = BateraiAwal;
 		_waktuUpdateHudBaterai = 0f;
@@ -347,5 +362,53 @@ public partial class GameManager : Node
 		EmitSignal(SignalName.ProgresBerubah, JumlahStopkontakDiperiksa, TargetStopkontak);
 		EmitSignal(SignalName.BateraiBerubah, BateraiSekarang, false);
 		EmitSignal(SignalName.StatusPauseBerubah, false);
+	}
+
+	// Memuat rekor terbaik dari penyimpanan lokal Godot
+	private void MuatRekorTerbaik()
+	{
+		ConfigFile berkas = new ConfigFile();
+		if (berkas.Load(JalurFileRekor) != Error.Ok)
+			return;
+
+		SudahPunyaRekor = (bool)berkas.GetValue("rekor", "ada", false);
+		RekorBateraiTerbaik = (float)berkas.GetValue("rekor", "baterai", 0f);
+		RekorWaktuTercepat = (float)berkas.GetValue("rekor", "waktu", 0f);
+	}
+
+	// Menyimpan rekor terbaik ke penyimpanan lokal Godot
+	private void SimpanRekorTerbaik()
+	{
+		ConfigFile berkas = new ConfigFile();
+		berkas.SetValue("rekor", "ada", SudahPunyaRekor);
+		berkas.SetValue("rekor", "baterai", RekorBateraiTerbaik);
+		berkas.SetValue("rekor", "waktu", RekorWaktuTercepat);
+		berkas.Save(JalurFileRekor);
+	}
+
+	// Membandingkan hasil kemenangan dengan rekor sebelumnya (prioritas sisa baterai, lalu waktu tercepat)
+	private void PerbaruiRekorJikaLebihBaik()
+	{
+		bool lebihBaik = !SudahPunyaRekor
+			|| BateraiSekarang > RekorBateraiTerbaik + 0.01f
+			|| (Mathf.Abs(BateraiSekarang - RekorBateraiTerbaik) <= 0.01f && WaktuBermainDetik < RekorWaktuTercepat);
+
+		ApakahRekorBaru = lebihBaik;
+		if (lebihBaik)
+		{
+			SudahPunyaRekor = true;
+			RekorBateraiTerbaik = BateraiSekarang;
+			RekorWaktuTercepat = WaktuBermainDetik;
+			SimpanRekorTerbaik();
+		}
+	}
+
+	// Mengubah jumlah detik menjadi format mm:ss untuk tampilan HUD dan layar akhir
+	public static string FormatWaktu(float totalDetik)
+	{
+		int detikBulat = Mathf.Max(0, Mathf.FloorToInt(totalDetik));
+		int menit = detikBulat / 60;
+		int detik = detikBulat % 60;
+		return $"{menit:00}:{detik:00}";
 	}
 }
