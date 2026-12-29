@@ -41,7 +41,7 @@ public partial class Stopkontak : Node3D
 		_audioInteraksi = new AudioStreamPlayer();
 		_audioInteraksi.Name = "AudioInteraksi";
 		_audioInteraksi.Stream = SfxInteraksi ?? ResourceLoader.Load<AudioStream>("res://assets/audio/sfx_stopkontak.mp3");
-		_audioInteraksi.VolumeDb = -2.0f;
+		_audioInteraksi.VolumeDb = -6.0f;
 		AddChild(_audioInteraksi);
 	}
 

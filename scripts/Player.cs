@@ -2,8 +2,8 @@ using Godot;
 
 public partial class Player : CharacterBody3D
 {
-	[Export] public float KecepatanJalan = 4.5f;
-	[Export] public float KecepatanLari = 7.2f;
+	[Export] public float KecepatanJalan = 3.8f;
+	[Export] public float KecepatanLari = 6.0f;
 	[Export] public float KekuatanLompat = 4.8f;
 	[Export] public float SensitivitasMouse = 0.002f;
 
@@ -28,7 +28,7 @@ public partial class Player : CharacterBody3D
 	[Export] public float VolumeLompatDb = 0f;
 	[Export] public float VolumeTabrakNpcDb = -2f;
 	[Export] public float JedaSuaraTabrakNpc = 0.85f;
-	[Export] public float KecepatanSuaraJalan = 1.4f;
+	[Export] public float KecepatanSuaraJalan = 1.25f;
 	[Export] public float KecepatanSuaraLari = 1.0f;
 
 	private Node3D _kepala;
@@ -131,10 +131,6 @@ public partial class Player : CharacterBody3D
 		bool sedangLari = Input.IsActionPressed("sprint") && arah != Vector3.Zero;
 		float kecepatanGerak = sedangLari ? KecepatanLari : KecepatanJalan;
 
-		// Laporkan status berlari ke GameManager untuk pengurangan baterai tambahan
-		if (GameManager.Instance != null)
-			GameManager.Instance.SedangBerlari = sedangLari;
-
 		if (arah != Vector3.Zero)
 		{
 			kecepatan.X = arah.X * kecepatanGerak;
@@ -149,8 +145,18 @@ public partial class Player : CharacterBody3D
 		if (_sisaJedaTabrakNpc > 0f)
 			_sisaJedaTabrakNpc -= (float)delta;
 
+		Vector3 posisiSebelum = GlobalPosition;
 		Velocity = kecepatan;
 		MoveAndSlide();
+
+		// Ukur perpindahan horizontal nyata agar suara langkah & status lari mati saat tertahan dinding/objek
+		Vector2 gerakNyataXZ = new Vector2(GlobalPosition.X - posisiSebelum.X, GlobalPosition.Z - posisiSebelum.Z);
+		float kecepatanNyata = delta > 0.0 ? gerakNyataXZ.Length() / (float)delta : 0f;
+		bool benarBenarBergerak = arah != Vector3.Zero && kecepatanNyata > 0.35f;
+
+		// Laporkan status berlari ke GameManager hanya jika karakter benar-benar berpindah tempat
+		if (GameManager.Instance != null)
+			GameManager.Instance.SedangBerlari = sedangLari && benarBenarBergerak;
 
 		bool menyentuhNpc = false;
 		for (int i = 0; i < GetSlideCollisionCount(); i++)
@@ -167,8 +173,8 @@ public partial class Player : CharacterBody3D
 		else
 			_sedangMenyentuhNpc = false;
 
-		// Atur efek suara jalan, lari, dan batas akhir suara lompat
-		bool diTanahBergerak = IsOnFloor() && arah != Vector3.Zero;
+		// Atur efek suara jalan, lari, dan batas akhir suara lompat berdasarkan gerak nyata di lantai
+		bool diTanahBergerak = IsOnFloor() && benarBenarBergerak;
 		AturSuaraLoop(_audioJalan, diTanahBergerak && !sedangLari, JalanMulaiDetik, JalanSelesaiDetik);
 		AturSuaraLoop(_audioLari, diTanahBergerak && sedangLari, LariMulaiDetik, LariSelesaiDetik);
 		PantauBatasSuaraLompat();
