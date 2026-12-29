@@ -17,7 +17,6 @@
 [ext_resource type="PackedScene" uid="uid://dyxkvyj15qm8l" path="res://assets/eksternal/cabinet/Cabinet2.glb" id="16_cabinet2"]
 [ext_resource type="PackedScene" uid="uid://b88uvwcgd32s4" path="res://assets/eksternal/office binder file/binder1.glb" id="17_binder1"]
 [ext_resource type="PackedScene" uid="uid://mk183cx34rw7" path="res://assets/eksternal/office binder file/binder2.glb" id="18_binder2"]
-[ext_resource type="PackedScene" uid="uid://ce0te4kxvkvkc" path="res://assets/eksternal/office binder file/binder3.glb" id="19_binder3"]
 [ext_resource type="PackedScene" uid="uid://dc5f3eu2s4858" path="res://assets/models/rama/lemari.glb" id="20_lemari"]
 [ext_resource type="PackedScene" uid="uid://cdjp4dve4mgdg" path="res://assets/eksternal/cork-bulletin-board.glb" id="21_corkboard"]
 
@@ -1873,7 +1872,7 @@ shape = SubResource("Box_KursiCol")
 [node name="TanamanMejaPanjang" parent="MejaDanKursiBelajar" unique_id=1900002556 instance=ExtResource("10_plant2")]
 transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, 16.8, 0.76, -1.95)
 
-[node name="BinderMejaPanjang" parent="MejaDanKursiBelajar" unique_id=1900002557 instance=ExtResource("19_binder3")]
+[node name="BinderMejaPanjang" parent="MejaDanKursiBelajar" unique_id=1900002557 instance=ExtResource("17_binder1")]
 transform = Transform3D(0.9903, 0, 0.1392, 0, 1, 0, -0.1392, 0, 0.9903, 16.8, 0.76, -2.75)
 
 [node name="MejaZona2_Utara_Meja" parent="MejaDanKursiBelajar" unique_id=1900002558 instance=ExtResource("2_meja_belajar_2")]
@@ -2023,7 +2022,7 @@ shape = SubResource("Box_KursiCol")
 [node name="MejaZona2_Selatan2_Lampu" parent="MejaDanKursiBelajar" unique_id=1900002606 instance=ExtResource("3_lampu_meja")]
 transform = Transform3D(-0.8192, 0, -0.5736, 0, 1, 0, 0.5736, 0, -0.8192, 18.86, 0.75, 2.27)
 
-[node name="MejaZona2_Selatan2_Binder" parent="MejaDanKursiBelajar" unique_id=1900002607 instance=ExtResource("19_binder3")]
+[node name="MejaZona2_Selatan2_Binder" parent="MejaDanKursiBelajar" unique_id=1900002607 instance=ExtResource("17_binder1")]
 transform = Transform3D(0.9511, 0, 0.309, 0, 1, 0, -0.309, 0, 0.9511, 18.16, 0.76, 2.4)
 
 [node name="MejaTengah1_Meja" parent="MejaDanKursiBelajar" unique_id=1900002608 instance=ExtResource("2_meja_belajar_2")]
@@ -2173,7 +2172,7 @@ shape = SubResource("Box_KursiCol")
 [node name="MejaBarat_Lampu" parent="MejaDanKursiBelajar" unique_id=1900002656 instance=ExtResource("3_lampu_meja")]
 transform = Transform3D(-0.8192, 0, -0.5736, 0, 1, 0, 0.5736, 0, -0.8192, -11.34, 0.75, -0.33)
 
-[node name="MejaBarat_Binder" parent="MejaDanKursiBelajar" unique_id=1900002657 instance=ExtResource("19_binder3")]
+[node name="MejaBarat_Binder" parent="MejaDanKursiBelajar" unique_id=1900002657 instance=ExtResource("17_binder1")]
 transform = Transform3D(0.9511, 0, 0.309, 0, 1, 0, -0.309, 0, 0.9511, -12.04, 0.76, -0.2)
 
 [node name="MejaBerlampu_Tujuan" parent="MejaDanKursiBelajar" unique_id=1900002658 instance=ExtResource("2_meja_belajar_2")]
@@ -2284,7 +2283,7 @@ shape = SubResource("Box_KursiCol")
 [node name="TanamanMejaPanjangTujuan" parent="MejaDanKursiBelajar" unique_id=1900002693 instance=ExtResource("10_plant2")]
 transform = Transform3D(0.28, 0, 0, 0, 0.28, 0, 0, 0, 0.28, -26.6, 0.76, -0.55)
 
-[node name="BinderMejaPanjangTujuan" parent="MejaDanKursiBelajar" unique_id=1900002694 instance=ExtResource("19_binder3")]
+[node name="BinderMejaPanjangTujuan" parent="MejaDanKursiBelajar" unique_id=1900002694 instance=ExtResource("17_binder1")]
 transform = Transform3D(0.9848, 0, -0.1736, 0, 1, 0, 0.1736, 0, 0.9848, -25.8, 0.76, -0.55)
 
 [node name="Rintangan" type="Node3D" parent="." unique_id=1497468184]
@@ -2510,7 +2509,7 @@ transform = Transform3D(-1.0000354, 0, -8.7425875e-08, 0, 1, 0, 8.7425875e-08, 0
 [node name="Binder_CabinetUtara" parent="Dekorasi" unique_id=1900002767 instance=ExtResource("17_binder1")]
 transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -12.5, 1.12, -3.72)
 
-[node name="Binder_CabinetSelatan" parent="Dekorasi" unique_id=1900002768 instance=ExtResource("19_binder3")]
+[node name="Binder_CabinetSelatan" parent="Dekorasi" unique_id=1900002768 instance=ExtResource("17_binder1")]
 transform = Transform3D(0.9703, 0, -0.2419, 0, 1, 0, 0.2419, 0, 0.9703, -10, 1.12, 3.74)
 
 [node name="Plant_MasukUtara" parent="Dekorasi" unique_id=1900002769 instance=ExtResource("10_plant2")]

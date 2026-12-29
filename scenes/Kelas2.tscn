@@ -15,7 +15,6 @@
 [ext_resource type="PackedScene" uid="uid://dyxkvyj15qm8l" path="res://assets/eksternal/cabinet/Cabinet2.glb" id="18_cabinet2"]
 [ext_resource type="PackedScene" uid="uid://b88uvwcgd32s4" path="res://assets/eksternal/office binder file/binder1.glb" id="19_binder1"]
 [ext_resource type="PackedScene" uid="uid://mk183cx34rw7" path="res://assets/eksternal/office binder file/binder2.glb" id="20_binder2"]
-[ext_resource type="PackedScene" uid="uid://ce0te4kxvkvkc" path="res://assets/eksternal/office binder file/binder3.glb" id="21_binder3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dinding_krem"]
 albedo_color = Color(0.9, 0.86, 0.76, 1)
@@ -755,7 +754,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.68, 0.76, 8.02)
 [node name="BinderDosen2" parent="DekorasiKelas2" unique_id=1800000934 instance=ExtResource("20_binder2")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.15, 0.76, 8.0)
 
-[node name="BinderDosen3" parent="DekorasiKelas2" unique_id=1800000935 instance=ExtResource("21_binder3")]
+[node name="BinderDosen3" parent="DekorasiKelas2" unique_id=1800000935 instance=ExtResource("19_binder1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.27, 0.76, 8.0)
 
 [node name="MadingKelas2" parent="DekorasiKelas2" unique_id=1800000939 instance=ExtResource("14_mading")]
