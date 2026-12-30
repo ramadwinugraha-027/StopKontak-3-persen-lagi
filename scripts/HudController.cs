@@ -52,6 +52,7 @@ public partial class HudController : CanvasLayer
 
 	private Button _btnLanjut;
 	private Button _btnUlang;
+	private Button _btnMenuPause;
 	private Button _btnMainLagi;
 	private Button _btnMenuUtama;
 	private bool _hasilAkhirMenang = false;
@@ -105,6 +106,8 @@ public partial class HudController : CanvasLayer
 			_btnLanjut.Pressed -= SaatKlikLanjut;
 		if (_btnUlang != null && IsInstanceValid(_btnUlang))
 			_btnUlang.Pressed -= SaatKlikMainLagi;
+		if (_btnMenuPause != null && IsInstanceValid(_btnMenuPause))
+			_btnMenuPause.Pressed -= SaatKlikMenuUtama;
 		if (_btnMainLagi != null && IsInstanceValid(_btnMainLagi))
 			_btnMainLagi.Pressed -= SaatKlikMainLagi;
 		if (_btnMenuUtama != null && IsInstanceValid(_btnMenuUtama))
@@ -183,6 +186,7 @@ public partial class HudController : CanvasLayer
 		_overlayPause = GetNode<Control>("WadahUtama/OverlayPause");
 		_btnLanjut = _overlayPause.GetNode<Button>("Tengah/KartuPause/IsiPause/BtnLanjut");
 		_btnUlang = _overlayPause.GetNode<Button>("Tengah/KartuPause/IsiPause/BtnUlang");
+		_btnMenuPause = _overlayPause.GetNodeOrNull<Button>("Tengah/KartuPause/IsiPause/BtnMenuPause");
 
 		_overlayAkhir = GetNode<Control>("WadahUtama/OverlayAkhir");
 		_latarAkhir = _overlayAkhir.GetNode<ColorRect>("LatarAkhir");
@@ -221,6 +225,8 @@ public partial class HudController : CanvasLayer
 		_videoAkhir.Finished += TampilkanPanelAkhir;
 		_btnLanjut.Pressed += SaatKlikLanjut;
 		_btnUlang.Pressed += SaatKlikMainLagi;
+		if (_btnMenuPause != null)
+			_btnMenuPause.Pressed += SaatKlikMenuUtama;
 		_btnMainLagi.Pressed += SaatKlikMainLagi;
 		_btnMenuUtama.Pressed += SaatKlikMenuUtama;
 	}

@@ -403,14 +403,43 @@ text = "PERMAINAN DIJEDA"
 horizontal_alignment = 1
 
 [node name="BtnLanjut" type="Button" parent="WadahUtama/OverlayPause/Tengah/KartuPause/IsiPause" unique_id=1201660058]
-custom_minimum_size = Vector2(210, 38)
+custom_minimum_size = Vector2(220, 40)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.09, 0.08, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.09, 0.08, 0.1, 1)
+theme_override_colors/font_pressed_color = Color(0.09, 0.08, 0.1, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBox_TombolUtama")
+theme_override_styles/hover = SubResource("StyleBox_TombolUtamaHover")
+theme_override_styles/pressed = SubResource("StyleBox_TombolUtamaHover")
 text = "Lanjutkan (Esc)"
 
 [node name="BtnUlang" type="Button" parent="WadahUtama/OverlayPause/Tengah/KartuPause/IsiPause" unique_id=1541021337]
-custom_minimum_size = Vector2(210, 38)
+custom_minimum_size = Vector2(220, 40)
 layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.91, 0.87, 0.82, 1)
+theme_override_colors/font_hover_color = Color(1, 0.98, 0.95, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.98, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBox_TombolSekunder")
+theme_override_styles/hover = SubResource("StyleBox_TombolSekunderHover")
+theme_override_styles/pressed = SubResource("StyleBox_TombolSekunderHover")
 text = "Main Lagi"
+
+[node name="BtnMenuPause" type="Button" parent="WadahUtama/OverlayPause/Tengah/KartuPause/IsiPause" unique_id=1960000201]
+custom_minimum_size = Vector2(220, 40)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.91, 0.87, 0.82, 1)
+theme_override_colors/font_hover_color = Color(1, 0.98, 0.95, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.98, 0.95, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBox_TombolSekunder")
+theme_override_styles/hover = SubResource("StyleBox_TombolSekunderHover")
+theme_override_styles/pressed = SubResource("StyleBox_TombolSekunderHover")
+text = "Menu Utama"
 
 [node name="OverlayAkhir" type="Control" parent="WadahUtama" unique_id=1070668339]
 visible = false
@@ -616,6 +645,7 @@ alignment = 1
 [node name="BtnMainLagi" type="Button" parent="WadahUtama/OverlayAkhir/WadahTombolAkhir/PanelAkhir/IsiAkhir/BarisTombolAkhir" unique_id=1494630417]
 custom_minimum_size = Vector2(164, 42)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.09, 0.08, 0.1, 1)
 theme_override_colors/font_hover_color = Color(0.09, 0.08, 0.1, 1)
 theme_override_colors/font_pressed_color = Color(0.09, 0.08, 0.1, 1)
@@ -628,6 +658,7 @@ text = "MAIN LAGI"
 [node name="BtnMenuUtama" type="Button" parent="WadahUtama/OverlayAkhir/WadahTombolAkhir/PanelAkhir/IsiAkhir/BarisTombolAkhir" unique_id=2043633064]
 custom_minimum_size = Vector2(164, 42)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(0.91, 0.87, 0.82, 1)
 theme_override_colors/font_hover_color = Color(1, 0.98, 0.95, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.98, 0.95, 1)
