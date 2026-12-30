@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" path="res://scripts/MainMenu.cs" id="1_menu"]
 [ext_resource type="Texture2D" path="res://assets/ui/main_menu/main_menu_bg.jpg" id="2_bg"]
-[ext_resource type="Texture2D" path="res://assets/ui/main_menu/icon_play.svg" id="3_play"]
-[ext_resource type="Texture2D" path="res://assets/ui/main_menu/icon_exit.svg" id="4_exit"]
-[ext_resource type="AudioStream" path="res://assets/ui/main_menu/sfx_ui_hover.wav" id="5_sfx_hover"]
 [ext_resource type="AudioStream" uid="uid://d0rysmos0p0i5" path="res://assets/audio/monkeys_spinning_monkeys.mp3" id="7_bgm_menu"]
 
 [sub_resource type="SystemFont" id="Font_ModernBold"]
@@ -120,17 +117,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/separation = 12
 alignment = 1
-
-[node name="Ikon" type="TextureRect" parent="BgTexture/BtnMulai/Isi"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("3_play")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="Teks" type="Label" parent="BgTexture/BtnMulai/Isi"]
 layout_mode = 2
@@ -167,17 +154,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/separation = 12
 alignment = 1
-
-[node name="Ikon" type="TextureRect" parent="BgTexture/BtnKeluar/Isi"]
-custom_minimum_size = Vector2(24, 24)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("4_exit")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="Teks" type="Label" parent="BgTexture/BtnKeluar/Isi"]
 layout_mode = 2
@@ -199,10 +176,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
-
-[node name="SfxHover" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("5_sfx_hover")
-volume_db = -8.0
 
 [node name="BgmMenu" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("7_bgm_menu")

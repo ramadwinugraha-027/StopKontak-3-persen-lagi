@@ -8,7 +8,6 @@ public partial class MainMenu : Control
 	private Button _btnMulai;
 	private Button _btnKeluar;
 	private ColorRect _fadeOverlay;
-	private AudioStreamPlayer _sfxHover;
 	private AudioStreamPlayer _bgmMenu;
 
 	private readonly Dictionary<Button, Tween> _tweenTombol = new();
@@ -23,7 +22,6 @@ public partial class MainMenu : Control
 		_btnMulai = GetNode<Button>("BgTexture/BtnMulai");
 		_btnKeluar = GetNode<Button>("BgTexture/BtnKeluar");
 		_fadeOverlay = GetNode<ColorRect>("FadeOverlay");
-		_sfxHover = GetNode<AudioStreamPlayer>("SfxHover");
 		_bgmMenu = GetNode<AudioStreamPlayer>("BgmMenu");
 
 		if (_bgmMenu.Stream is AudioStreamMP3 mp3)
@@ -84,7 +82,6 @@ public partial class MainMenu : Control
 		if (_sedangTransisi)
 			return;
 
-		_sfxHover?.Play();
 		AnimasiTombol(tombol, new Vector2(1.03f, 1.03f), new Color(1.14f, 1.14f, 1.14f, 1f), 0.14f);
 	}
 
